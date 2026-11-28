@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2F4F6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="단타 도우미">
+<title>단타 도우미</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%88%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#F2F4F6;
+    --card:#FFFFFF;
+    --text:#191F28;
+    --sub:#6B7684;
+    --muted:#98A2AE;
+    --line:#E8EBEF;
+    --soft:#F7F8FA;
+    --up:#F04452;
+    --up-soft:#FFF0F1;
+    --down:#3182F6;
+    --down-soft:#EBF3FE;
+    --dark:#191F28;
+    --radius:22px;
+    --shadow:0 1px 2px rgba(25,31,40,.04), 0 8px 24px -18px rgba(25,31,40,.28);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none !important}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,"Segoe UI",sans-serif;
+    font-size:16px;line-height:1.5;letter-spacing:-.012em;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  .app{max-width:780px;margin:0 auto;padding:calc(6px + env(safe-area-inset-top)) 18px calc(56px + env(safe-area-inset-bottom))}
+
+  /* ---------- header ---------- */
+  .app-header{padding:10px 2px 4px}
+  .header-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:flex;align-items:center;gap:11px;min-width:0}
+  .brand-mark{
+    width:42px;height:42px;border-radius:14px;flex:0 0 auto;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--dark);color:#fff;font-size:19px;
+    box-shadow:0 6px 16px -8px rgba(25,31,40,.6);
+  }
+  .brand-text h1{margin:0;font-size:19px;font-weight:800;letter-spacing:-.03em;line-height:1.25}
+  .brand-text p{margin:1px 0 0;font-size:12.5px;color:var(--muted);font-weight:600}
+  .header-date{
+    font-size:13px;font-weight:700;color:var(--sub);
+    background:#fff;border:1px solid var(--line);border-radius:999px;
+    padding:8px 13px;white-space:nowrap;box-shadow:var(--shadow);
+  }
+
+  /* ---------- tabs ---------- */
+  .tabbar{
+    position:sticky;top:0;z-index:30;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:4px;
+    margin:14px 0 20px;padding:5px;
+    background:rgba(242,244,246,.88);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    border-radius:999px;border:1px solid rgba(25,31,40,.05);
+  }
+  .tab{
+    -webkit-appearance:none;appearance:none;border:0;background:transparent;
+    font-family:inherit;color:var(--sub);font-size:13.5px;font-weight:700;letter-spacing:-.02em;
+    padding:12px 4px;min-height:48px;border-radius:999px;
+    display:flex;align-items:center;justify-content:center;gap:5px;
+    cursor:pointer;transition:background .18s ease,color .18s ease,box-shadow .18s ease;
+  }
+  .tab .ico{font-size:15px;line-height:1;filter:saturate(.9)}
+  .tab.active{background:#fff;color:var(--text);box-shadow:0 3px 12px rgba(25,31,40,.10)}
+  .tab:active{transform:scale(.985)}
+
+  /* ---------- layout bits ---------- */
+  .panel{display:none;animation:fade .22s ease}
+  .panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:2px 2px 14px}
+  .section-head h2{margin:0;font-size:20px;font-weight:800;letter-spacing:-.035em}
+  .section-head .sub{margin:3px 0 0;font-size:13px;color:var(--muted);font-weight:600}
+
+  .card{
+    background:var(--card);border-radius:var(--radius);padding:20px;
+    border:1px solid rgba(25,31,40,.035);box-shadow:var(--shadow);
+  }
+  .card-list{display:flex;flex-direction:column;gap:14px}
+  .card-title{margin:0 0 4px;font-size:16px;font-weight:800;letter-spacing:-.03em}
+  .card-sub{margin:2px 0 0;font-size:12.5px;color:var(--muted);font-weight:600}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    -webkit-appearance:none;appearance:none;font-family:inherit;border:0;cursor:pointer;
+    border-radius:15px;font-weight:800;font-size:15px;letter-spacing:-.02em;
+    padding:15px 18px;min-height:52px;transition:transform .12s ease,opacity .18s ease,background .18s ease;
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn.block{width:100%}
+  .btn.primary{background:var(--dark);color:#fff;box-shadow:0 10px 22px -12px rgba(25,31,40,.7)}
+  .btn.ghost{background:var(--soft);color:var(--text);border:1px solid var(--line)}
+  .btn.up{background:var(--up);color:#fff;box-shadow:0 10px 22px -14px rgba(240,68,82,.9)}
+  .btn.sm{padding:11px 15px;min-height:44px;font-size:13.5px;border-radius:13px}
+  .btn.danger{color:var(--up)}
+  .btn[disabled]{opacity:.45;pointer-events:none}
+
+  /* ---------- notice ---------- */
+  .notice{
+    display:flex;gap:9px;align-items:flex-start;
+    background:#FFF9E6;border:1px solid #F6E6AE;color:#7A5B00;
+    border-radius:16px;padding:12px 14px;font-size:12.5px;font-weight:600;line-height:1.45;
+    margin-bottom:14px;
+  }
+  .notice .n-ico{font-size:14px;line-height:1.3}
+
+  /* ---------- stock card ---------- */
+  .stock-card{padding:20px}
+  .stock-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .stock-name-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .stock-name-row h3{margin:0;font-size:19px;font-weight:800;letter-spacing:-.035em}
+  .badge-sample{
+    font-size:11px;font-weight:800;letter-spacing:-.01em;color:#8A6D00;
+    background:#FFF1BF;border-radius:7px;padding:3px 7px;
+  }
+  .stock-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:7px;font-size:12.5px;color:var(--muted);font-weight:600}
+  .chip-market{background:#EEF1F4;color:#4E5968;border-radius:7px;padding:3px 8px;font-size:11.5px;font-weight:800}
+  .chip-market.kosdaq{background:#EAF2FE;color:#1B64DA}
+  .dot{color:#CBD2D9}
+
+  .buy-hero{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    margin-top:16px;background:var(--dark);border-radius:18px;padding:16px 18px;color:#fff;
+  }
+  .buy-hero .lbl{font-size:12.5px;font-weight:700;color:#B0B8C1;letter-spacing:-.01em}
+  .buy-hero .val{display:flex;align-items:baseline;gap:4px}
+  .buy-hero .val strong{font-size:clamp(24px,7vw,30px);font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+  .buy-hero .val span{font-size:13px;font-weight:700;color:#B0B8C1}
+
+  .price-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:2px;
+    margin-top:10px;background:var(--soft);border-radius:18px;padding:6px;border:1px solid var(--line);
+  }
+  .price-cell{padding:12px 6px 11px;text-align:center;border-radius:14px}
+  .price-cell .lbl{display:block;font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:-.01em;margin-bottom:5px}
+  .price-cell .num{display:flex;align-items:baseline;justify-content:center;gap:2px;font-variant-numeric:tabular-nums}
+  .price-cell .num strong{font-size:clamp(16px,4.6vw,19px);font-weight:800;letter-spacing:-.035em}
+  .price-cell .num em{font-style:normal;font-size:11px;font-weight:700;color:var(--muted)}
+  .price-cell .pct{display:block;margin-top:3px;font-size:11.5px;font-weight:800;letter-spacing:-.01em}
+  .is-up{color:var(--up)}
+  .is-down{color:var(--down)}
+  .price-cell.up-bg{background:var(--up-soft)}
+  .price-cell.down-bg{background:var(--down-soft)}
+
+  .info-block{margin-top:14px;padding:13px 15px;border-radius:15px;background:var(--soft);border:1px solid var(--line)}
+  .info-block .k{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:var(--sub);margin-bottom:4px;letter-spacing:-.01em}
+  .info-block p{margin:0;font-size:14px;line-height:1.52;color:#333D4B;font-weight:500;letter-spacing:-.015em}
+  .info-block.risk{background:#FBFCFD}
+  .info-block.risk .k{color:#8A94A6}
+
+  .stock-card .btn.block{margin-top:16px}
+
+  /* ---------- 가격 근거 ---------- */
+  .basis{margin-top:14px;border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden}
+  .basis-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:11px 14px;background:var(--soft);border-bottom:1px solid var(--line)}
+  .basis-head .t{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--sub);letter-spacing:-.01em}
+  .basis-head .t b{color:var(--text);font-size:12.5px}
+  .basis-head .t .lbl-src{font-weight:700;color:var(--muted);font-size:11px}
+  .basis-sr{display:flex;gap:6px;flex-wrap:wrap}
+  .basis-sr span{font-size:11px;font-weight:800;border-radius:7px;padding:3px 7px;background:#fff;border:1px solid var(--line);font-variant-numeric:tabular-nums}
+  .basis-sum{margin:0;padding:11px 14px 3px;font-size:12.5px;line-height:1.52;color:#333D4B;font-weight:600;letter-spacing:-.01em}
+  .basis-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);margin-top:10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  @media (max-width:430px){.basis-stats{grid-template-columns:repeat(2,1fr)}}
+  .basis-stat{background:#fff;padding:9px 6px}
+  .basis-stat .k{display:block;font-size:10.5px;font-weight:700;color:var(--muted);margin-bottom:2px;letter-spacing:-.01em}
+  .basis-stat .v{font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .basis-rows{padding:3px 14px 5px}
+  .basis-row{display:flex;gap:9px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line)}
+  .basis-row:last-child{border-bottom:0;padding-bottom:7px}
+  .basis-row .tag{flex:0 0 auto;min-width:52px;margin-top:1px;font-size:11px;font-weight:800;border-radius:7px;padding:3px 7px;text-align:center;background:var(--soft);color:var(--sub);border:1px solid var(--line);letter-spacing:-.01em}
+  .basis-row .tag.buy{background:var(--dark);color:#fff;border-color:var(--dark)}
+  .basis-row .tag.stop{background:var(--down-soft);color:#1B64DA;border-color:#D5E6FC}
+  .basis-row .tag.tp{background:var(--up-soft);color:#C92A38;border-color:#FBD9DC}
+  .basis-row .body{min-width:0;flex:1}
+  .basis-row .px{font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+  .basis-row .why{margin:2px 0 0;font-size:12px;line-height:1.46;color:var(--sub);font-weight:600;letter-spacing:-.01em}
+  .basis-news{padding:10px 14px 11px;background:#FBFCFD;border-top:1px solid var(--line)}
+  .basis-news .k{font-size:11px;font-weight:800;color:var(--muted);margin-bottom:5px;letter-spacing:-.01em}
+  .basis-news ul{margin:0;padding:0;list-style:none}
+  .basis-news li{position:relative;padding-left:11px;font-size:12px;line-height:1.5;color:#4E5968;font-weight:600;letter-spacing:-.01em}
+  .basis-news li + li{margin-top:3px}
+  .basis-news li:before{content:"";position:absolute;left:0;top:7px;width:4px;height:4px;border-radius:50%;background:#C6CDD5}
+  .basis-src{padding:0 14px 11px;font-size:11px;color:var(--muted);font-weight:600;background:#FBFCFD;letter-spacing:-.01em}
+
+  /* ---------- paste panel ---------- */
+  .paste-panel{margin-bottom:16px}
+  .paste-panel textarea{
+    width:100%;min-height:170px;resize:vertical;border:1.5px solid var(--line);
+    background:var(--soft);border-radius:15px;padding:14px;font-size:13px;line-height:1.55;
+    font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace;color:var(--text);
+  }
+  .paste-panel textarea:focus{outline:none;border-color:var(--dark);background:#fff}
+  details.schema{margin-top:10px}
+  details.schema summary{
+    cursor:pointer;font-size:13px;font-weight:700;color:var(--sub);
+    padding:10px 0;list-style:none;
+  }
+  details.schema summary::-webkit-details-marker{display:none}
+  details.schema summary:before{content:"▸ ";color:var(--muted)}
+  details.schema[open] summary:before{content:"▾ "}
+  pre.schema-code{
+    margin:0;background:#0F141B;color:#D8E0EA;border-radius:14px;padding:14px;
+    font-size:11.5px;line-height:1.6;overflow-x:auto;font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+  }
+  .row-btns{display:flex;gap:9px;margin-top:12px}
+  .row-btns .btn{flex:1}
+  .err{margin:10px 0 0;font-size:13px;font-weight:700;color:var(--up)}
+
+  /* ---------- calculator ---------- */
+  .calc-layout{display:flex;flex-direction:column;gap:14px}
+  .field{display:block;margin-top:16px}
+  .field:first-of-type{margin-top:12px}
+  .field > .lab{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+  .field > .lab span{font-size:13px;font-weight:800;color:var(--sub);letter-spacing:-.015em}
+  .field > .lab small{font-size:11.5px;font-weight:700;color:var(--muted)}
+  .input{
+    width:100%;-webkit-appearance:none;appearance:none;
+    border:1.5px solid var(--line);background:var(--soft);border-radius:15px;
+    padding:15px 16px;font-size:17px;font-weight:800;letter-spacing:-.025em;color:var(--text);
+    font-family:inherit;min-height:56px;font-variant-numeric:tabular-nums;
+  }
+  .input::placeholder{color:#B9C0C9;font-weight:600}
+  .input:focus{outline:none;border-color:var(--dark);background:#fff;box-shadow:0 0 0 4px rgba(25,31,40,.05)}
+  .input.won{padding-right:44px;background-image:none}
+  .input-wrap{position:relative}
+  .input-wrap .suffix{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:14px;font-weight:700;color:var(--muted);pointer-events:none}
+  .quick-row{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap}
+  .quick{
+    -webkit-appearance:none;appearance:none;font-family:inherit;cursor:pointer;
+    flex:1 1 0;min-width:74px;border:1px solid var(--line);background:#fff;color:var(--sub);
+    font-size:13.5px;font-weight:800;border-radius:12px;padding:11px 6px;min-height:44px;
+    transition:.15s;
+  }
+  .quick.active{background:var(--dark);color:#fff;border-color:var(--dark)}
+  .quick:active{transform:scale(.97)}
+
+  .pct-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:0}
+  .pct-toggle{
+    -webkit-appearance:none;appearance:none;font-family:inherit;cursor:pointer;
+    border:1px solid var(--line);background:#fff;border-radius:12px;
+    font-size:14px;font-weight:800;padding:11px 14px;min-height:46px;color:var(--sub);
+    font-variant-numeric:tabular-nums;transition:.15s;
+  }
+  .pct-toggle.on{background:var(--down-soft);border-color:#BFD8FB;color:#1B64DA}
+  .pct-toggle.on.up{background:var(--up-soft);border-color:#FFC9CE;color:#D6323F}
+  .pct-toggle:active{transform:scale(.97)}
+  .pct-line{display:flex;align-items:center;gap:9px;margin-top:9px}
+  .pct-line .input{flex:1;min-height:52px;font-size:16px}
+
+  .check{
+    display:flex;align-items:center;gap:10px;margin-top:18px;padding:14px 15px;
+    background:var(--soft);border:1px solid var(--line);border-radius:15px;cursor:pointer;
+  }
+  .check input{
+    -webkit-appearance:none;appearance:none;margin:0;width:24px;height:24px;flex:0 0 auto;
+    border:2px solid #C6CED8;border-radius:8px;background:#fff;position:relative;cursor:pointer;
+  }
+  .check input:checked{background:var(--dark);border-color:var(--dark)}
+  .check input:checked:after{
+    content:"";position:absolute;left:6px;top:2.5px;width:6px;height:11px;
+    border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(42deg);
+  }
+  .check .lab-txt{font-size:14px;font-weight:700;letter-spacing:-.02em}
+  .check .lab-sub{display:block;font-size:11.5px;font-weight:600;color:var(--muted);margin-top:1px}
+
+  /* result */
+  .calc-result{padding:20px 18px}
+  .result-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .result-top .lbl{font-size:12.5px;font-weight:800;color:var(--muted);letter-spacing:-.01em}
+  .qty-hero{display:flex;align-items:baseline;gap:4px;margin-top:4px}
+  .qty-hero strong{font-size:clamp(30px,9vw,38px);font-weight:800;letter-spacing:-.045em;line-height:1.05;font-variant-numeric:tabular-nums}
+  .qty-hero span{font-size:15px;font-weight:800;color:var(--sub)}
+  .invested{margin-top:6px;font-size:13px;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums}
+  .fee-pill{
+    font-size:11.5px;font-weight:800;color:#4E5968;background:#EEF1F4;
+    border-radius:999px;padding:6px 11px;white-space:nowrap;
+  }
+  .result-split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+  .rs{border-radius:18px;padding:15px 14px}
+  .rs.down{background:var(--down-soft)}
+  .rs.up{background:var(--up-soft)}
+  .rs .lbl{font-size:12px;font-weight:800;letter-spacing:-.01em;color:var(--sub)}
+  .rs.down .lbl{color:#4A7BC8}
+  .rs.up .lbl{color:#C4404C}
+  .rs .num{display:flex;align-items:baseline;gap:2px;margin-top:5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .rs .num strong{font-size:clamp(21px,6.1vw,28px);font-weight:800;letter-spacing:-.045em;line-height:1.05;flex:0 0 auto}
+  .rs .num em{font-style:normal;font-size:12px;font-weight:800;color:var(--muted);flex:0 0 auto}
+  .rs .pct{display:block;font-size:12.5px;font-weight:800;margin-top:3px}
+  .rs .amt{display:block;margin-top:9px;padding-top:9px;border-top:1px dashed rgba(25,31,40,.12);font-size:13.5px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .rs .amt small{font-size:11px;font-weight:700;color:var(--muted);margin-right:3px}
+
+  .rr-row{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin-top:14px;padding:15px 16px;background:var(--soft);border-radius:16px;border:1px solid var(--line);
+  }
+  .rr-row .lbl{font-size:13px;font-weight:800;color:var(--sub)}
+  .rr-row strong{font-size:clamp(19px,5.4vw,23px);font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+  .tiny{margin:11px 2px 0;font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.5}
+  .calc-result .btn.block{margin-top:16px}
+
+  /* ---------- journal ---------- */
+  .summary{padding:20px 18px}
+  .sum-heroes{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+  .winrate .lbl,.netbox .lbl{font-size:12.5px;font-weight:800;color:var(--muted)}
+  .netbox .hero-sm strong{display:block;margin-top:6px;font-size:clamp(19px,5.6vw,25px);font-weight:800;letter-spacing:-.045em;line-height:1.15;font-variant-numeric:tabular-nums;word-break:keep-all}
+  .netbox .sub{margin-top:7px;font-size:12.5px;font-weight:700;color:var(--muted)}
+  .winrate .hero{display:flex;align-items:baseline;gap:3px;margin-top:2px}
+  .winrate .hero strong{font-size:clamp(40px,12vw,52px);font-weight:800;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+  .winrate .hero span{font-size:20px;font-weight:800;color:var(--sub)}
+  .winrate .sub{margin-top:7px;font-size:12.5px;font-weight:700;color:var(--sub)}
+  .summary-stats{
+    display:grid;grid-template-columns:1fr 1fr;gap:9px;
+    margin-top:16px;padding-top:14px;border-top:1px solid var(--line);
+  }
+  .stat{background:var(--soft);border-radius:14px;padding:12px 14px}
+  .stat .k{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:3px}
+  .stat .v{font-size:16.5px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+
+  .toolbar{display:flex;align-items:center;gap:7px;margin:18px 0 14px;flex-wrap:wrap;row-gap:8px}
+  .filter-group{display:flex;gap:6px;flex-wrap:wrap}
+  .toolbar-actions{display:flex;gap:6px;margin-left:auto}
+  .filter{
+    -webkit-appearance:none;appearance:none;font-family:inherit;cursor:pointer;flex:0 0 auto;
+    border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;
+    font-size:13px;font-weight:800;padding:10px 15px;min-height:42px;transition:.15s;
+  }
+  .filter.active{background:var(--dark);color:#fff;border-color:var(--dark)}
+  .toolbar .spacer{flex:1 0 6px}
+  .icon-btn{
+    -webkit-appearance:none;appearance:none;font-family:inherit;cursor:pointer;flex:0 0 auto;
+    border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;
+    font-size:12.5px;font-weight:800;padding:10px 13px;min-height:42px;white-space:nowrap;
+  }
+
+  .add-form{margin-bottom:14px}
+  .add-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .add-grid .field{margin-top:0}
+  .add-grid .field.full{grid-column:1 / -1}
+
+  .trade-card{padding:17px 18px}
+  .trade-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .trade-top h4{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.03em}
+  .trade-meta{margin-top:4px;font-size:12.5px;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+  .status{font-size:11.5px;font-weight:800;border-radius:8px;padding:4px 9px;white-space:nowrap}
+  .status.open{background:#EEF1F4;color:#4E5968}
+  .status.win{background:var(--up-soft);color:#D6323F}
+  .status.loss{background:var(--down-soft);color:#1B64DA}
+  .trade-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;background:var(--soft);border-radius:15px;padding:12px 8px;border:1px solid var(--line)}
+  .trade-nums .col{text-align:center}
+  .trade-nums .k{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:3px}
+  .trade-nums .v{font-size:15px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .trade-actions{display:flex;gap:8px;margin-top:13px;align-items:center}
+  .trade-actions .input{flex:1;min-height:46px;font-size:15px;padding:10px 13px}
+  .trade-actions .btn{flex:0 0 auto;min-height:46px;padding:11px 14px;font-size:13.5px}
+
+  .empty{text-align:center;padding:44px 20px;color:var(--muted)}
+  .empty .e-ico{font-size:34px;display:block;margin-bottom:10px;opacity:.7}
+  .empty p{margin:0;font-size:14px;font-weight:600;line-height:1.55}
+  .empty .btn{margin-top:16px}
+
+  .footer-note{margin:26px 4px 0;font-size:11.5px;line-height:1.6;color:#A6AEB8;text-align:center;font-weight:600}
+
+  /* ---------- mini result bar (mobile) ---------- */
+  .mini-result{
+    position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));
+    display:none;align-items:center;justify-content:space-between;gap:10px;
+    width:calc(100% - 24px);max-width:740px;margin:0 auto;padding:12px 15px;
+    border:0;border-radius:18px;cursor:pointer;z-index:40;
+    background:rgba(25,31,40,.96);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    box-shadow:0 16px 36px -14px rgba(0,0,0,.5);
+    font-family:inherit;color:#fff;text-align:left;
+  }
+  .mini-result.show{display:flex}
+  .mini-result .mr{display:flex;flex-direction:column;gap:1px;min-width:0}
+  .mini-result em{font-style:normal;font-size:10.5px;font-weight:800;color:#98A2AE;letter-spacing:-.01em}
+  .mini-result b{font-size:16px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .mini-result b.is-up{color:#FF727F}
+  .mini-result b.is-down{color:#74ACFF}
+  .mini-result .mr-go{font-size:11px;font-weight:800;color:#98A2AE;white-space:nowrap}
+
+  /* ---------- toast ---------- */
+  #toast{
+    position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,20px);
+    background:rgba(25,31,40,.94);color:#fff;font-size:13.5px;font-weight:700;letter-spacing:-.02em;
+    padding:13px 18px;border-radius:14px;z-index:100;opacity:0;pointer-events:none;
+    transition:opacity .22s ease,transform .22s ease;max-width:calc(100vw - 40px);
+    box-shadow:0 12px 30px -10px rgba(0,0,0,.4);text-align:center;
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ---------- desktop ---------- */
+  @media (min-width:860px){
+    .app{max-width:880px;padding-left:26px;padding-right:26px;padding-bottom:70px}
+    #candList{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+    #candList > .card:only-child{grid-column:1 / -1}
+    .brand-text h1{font-size:21px}
+    .tab{font-size:14.5px}
+    .calc-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+    .calc-inputs{display:flex;flex-direction:column;gap:14px}
+    .calc-result{position:sticky;top:84px}
+    .summary{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:center}
+    .summary-stats{grid-template-columns:1fr 1fr;margin-top:0;padding-top:0;border-top:0;border-left:1px solid var(--line);padding-left:26px}
+    .mini-result{display:none !important}
+    .trade-nums{grid-template-columns:repeat(3,1fr)}
+    .stock-card{padding:22px}
+  }
+  @media (max-width:360px){
+    .app{padding-left:13px;padding-right:13px}
+    .tab{font-size:12.5px;gap:3px}
+    .tab .ico{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="app-header">
+    <div class="header-row">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">📈</div>
+        <div class="brand-text">
+          <h1>단타 도우미</h1>
+          <p>후보 보기 · 손익 계산 · 매매 복기</p>
+        </div>
+      </div>
+      <div class="header-date" id="todayBadge">오늘</div>
+    </div>
+  </header>
+
+  <nav class="tabbar" role="tablist" aria-label="메뉴">
+    <button class="tab active" role="tab" aria-selected="true" aria-controls="panel-candidates" data-tab="candidates">
+      <span class="ico" aria-hidden="true">🎯</span><span>종목 후보</span>
+    </button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="panel-calc" data-tab="calc">
+      <span class="ico" aria-hidden="true">🧮</span><span>손절·익절</span>
+    </button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="panel-journal" data-tab="journal">
+      <span class="ico" aria-hidden="true">📒</span><span>매매일지</span>
+    </button>
+  </nav>
+
+  <main class="content">
+
+    <!-- ================= TAB 1 : 종목 후보 ================= -->
+    <section class="panel active" id="panel-candidates" role="tabpanel" aria-labelledby="tab-candidates">
+
+      <div class="section-head">
+        <div>
+          <h2>오늘의 후보</h2>
+          <p class="sub" id="candSummary">불러오는 중…</p>
+        </div>
+        <button class="btn ghost sm" id="openPaste" type="button">데이터 붙여넣기</button>
+      </div>
+
+      <div class="notice" id="sampleNotice">
+        <span class="n-ico" aria-hidden="true">ⓘ</span>
+        <span><b>[예시 데이터]</b> 배지가 붙은 카드는 화면 구조를 보여주기 위한 가짜 데이터예요. 실제 시세나 추천이 아니니 숫자 그대로 매매하면 안 됩니다. 종목이 채워지면 이 안내는 자동으로 사라져요.</span>
+      </div>
+
+      <div class="paste-panel card" id="pastePanel" hidden>
+        <h3 class="card-title">데이터 붙여넣기 (JSON)</h3>
+        <p class="card-sub">AI가 보내준 대괄호 [ ] 배열을 그대로 붙여넣고 적용하면 목록이 바뀌어요.</p>
+        <label class="field">
+          <span class="lab"><span>JSON 배열</span><small>붙여넣기 후 적용</small></span>
+          <textarea id="jsonInput" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder='[{"name":"삼성전자","buy":71000,"stopPct":-4,"target1Pct":6}]'></textarea>
+        </label>
+        <details class="schema">
+          <summary>입력 형식 보기</summary>
+          <pre class="schema-code">[
+  {
+    "name": "삼성전자",
+    "code": "005930",
+    "market": "코스피",
+    "asOf": "11-28 09:30",
+    "thesis": "외국인 3일 연속 순매수, 거래량 2배",
+    "risk": "전고점 저항, 환율 급등 시 수급 이탈",
+    "buy": 71000,
+    "stopPct": -4,
+    "target1Pct": 6,
+    "target2Pct": 12,
+    "priceBasis": {
+      "summary": "왜 이 자리를 매수 검토가로 잡았는지 한 줄",
+      "support": 69500,
+      "resistance": 72500,
+      "prevClose": 70200,
+      "prevHigh": 71800,
+      "prevLow": 69800,
+      "volume": "2.0배",
+      "levels": [
+        {"label":"매수","kind":"buy","price":71000,"reason":"근거"},
+        {"label":"손절","kind":"stop","price":68200,"reason":"근거"},
+        {"label":"1차 목표","kind":"tp","price":75300,"reason":"근거"}
+      ],
+      "news": ["뉴스·수급 근거 1", "뉴스·수급 근거 2"],
+      "source": "근거 출처"
+    }
+  }
+]
+
+· 가격을 직접 넣고 싶으면 stopPct 대신 "stop": 68000 처럼 원 단위로 넣어도 됩니다.
+· target1 / target2 도 원 단위로 넣을 수 있어요.
+· market 은 "코스피" 또는 "코스닥".
+· priceBasis 는 없어도 카드가 뜹니다(가격 근거 칸만 빠져요). kind 는 buy / stop / tp.</pre>
+        </details>
+        <p class="err" id="jsonErr" hidden></p>
+        <div class="row-btns">
+          <button class="btn primary" id="applyJson" type="button">적용하기</button>
+          <button class="btn ghost" id="cancelPaste" type="button">닫기</button>
+        </div>
+      </div>
+
+      <div id="candList" class="card-list"></div>
+
+      <p class="footer-note">종목 후보는 <b>data/picks.json</b>에서 페이지를 열 때마다 자동으로 불러옵니다.<br>계산기·매매일지 기록은 이 기기 브라우저에만 저장돼요.<br>본 페이지는 정보 정리용이며 투자 권유가 아닙니다.</p>
+    </section>
+
+    <!-- ================= TAB 2 : 계산기 ================= -->
+    <section class="panel" id="panel-calc" role="tabpanel" aria-labelledby="tab-calc">
+      <div class="section-head">
+        <div>
+          <h2>손절·익절 계산기</h2>
+          <p class="sub">금액과 가격을 넣으면 수량과 손익이 바로 나와요</p>
+        </div>
+      </div>
+
+      <div class="calc-layout">
+        <div class="calc-inputs">
+
+          <div class="card">
+            <h3 class="card-title">1. 종목과 금액</h3>
+            <label class="field">
+              <span class="lab"><span>종목명</span><small>선택 입력</small></span>
+              <input class="input" id="cName" type="text" placeholder="예: 삼성전자" autocomplete="off">
+            </label>
+
+            <label class="field">
+              <span class="lab"><span>투자 금액</span><small>원</small></span>
+              <div class="input-wrap">
+                <input class="input won" id="cAmount" type="text" inputmode="numeric" value="3,000,000" autocomplete="off">
+                <span class="suffix">원</span>
+              </div>
+            </label>
+            <div class="quick-row" id="amountQuick">
+              <button class="quick" type="button" data-amt="1000000">100만</button>
+              <button class="quick" type="button" data-amt="3000000">300만</button>
+              <button class="quick" type="button" data-amt="5000000">500만</button>
+            </div>
+
+            <label class="field">
+              <span class="lab"><span>매수 단가</span><small>원</small></span>
+              <div class="input-wrap">
+                <input class="input won" id="cEntry" type="text" inputmode="numeric" placeholder="0" autocomplete="off">
+                <span class="suffix">원</span>
+              </div>
+            </label>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">2. 손절과 익절</h3>
+            <p class="card-sub">비율을 고르면 가격이 자동으로 계산돼요</p>
+
+            <div class="field" style="margin-top:16px">
+              <span class="lab"><span>손절 비율</span><small>매수가 아래</small></span>
+              <div class="pct-row" id="stopPresets">
+                <button class="pct-toggle on" type="button" data-stop="-3">-3%</button>
+                <button class="pct-toggle" type="button" data-stop="-4">-4%</button>
+                <button class="pct-toggle" type="button" data-stop="-5">-5%</button>
+                <button class="pct-toggle" type="button" data-stop="manual">직접입력</button>
+              </div>
+              <div class="pct-line">
+                <input class="input" id="cStop" type="number" inputmode="decimal" step="0.1" value="-3">
+                <span style="font-size:14px;font-weight:800;color:var(--muted)">%</span>
+              </div>
+            </div>
+
+            <div class="field" style="margin-top:16px">
+              <span class="lab"><span>익절 비율</span><small>매수가 위</small></span>
+              <div class="pct-row" id="targetPresets">
+                <button class="pct-toggle on up" type="button" data-target="6">+6%</button>
+                <button class="pct-toggle up" type="button" data-target="10">+10%</button>
+                <button class="pct-toggle up" type="button" data-target="15">+15%</button>
+                <button class="pct-toggle up" type="button" data-target="manual">직접입력</button>
+              </div>
+              <div class="pct-line">
+                <input class="input" id="cTarget" type="number" inputmode="decimal" step="0.1" value="6">
+                <span style="font-size:14px;font-weight:800;color:var(--muted)">%</span>
+              </div>
+            </div>
+
+            <label class="check">
+              <input type="checkbox" id="cFee" checked>
+              <span class="lab-txt">왕복 수수료·세금 0.25% 반영
+                <span class="lab-sub">수수료·거래세 빼고 순수익으로 계산해요</span>
+              </span>
+            </label>
+          </div>
+
+        </div>
+
+        <div class="card calc-result" id="calcResult" aria-live="polite">
+          <div class="result-top">
+            <div>
+              <span class="lbl">매수 수량</span>
+              <div class="qty-hero"><strong id="rQty">0</strong><span>주</span></div>
+              <div class="invested" id="rInvested">실투자금 0원</div>
+            </div>
+            <span class="fee-pill" id="rFeePill">수수료 포함</span>
+          </div>
+
+          <div class="result-split">
+            <div class="rs down">
+              <span class="lbl">손절가</span>
+              <div class="num"><strong class="is-down" id="rStop">0</strong><em>원</em></div>
+              <span class="pct is-down" id="rStopPct">-3.0%</span>
+              <span class="amt" id="rLoss"><small>예상 손실</small><b class="is-down">0원</b></span>
+            </div>
+            <div class="rs up">
+              <span class="lbl">목표 익절가</span>
+              <div class="num"><strong class="is-up" id="rTarget">0</strong><em>원</em></div>
+              <span class="pct is-up" id="rTargetPct">+6.0%</span>
+              <span class="amt" id="rGain"><small>예상 순수익</small><b class="is-up">0원</b></span>
+            </div>
+          </div>
+
+          <div class="rr-row">
+            <span class="lbl">손익비</span>
+            <strong id="rRR">–</strong>
+          </div>
+          <p class="tiny" id="rNote">금액과 매수 단가를 입력하면 바로 계산돼요.</p>
+
+          <button class="btn primary block" id="addToJournal" type="button">매매일지에 추가</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 3 : 매매일지 ================= -->
+    <section class="panel" id="panel-journal" role="tabpanel" aria-labelledby="tab-journal">
+      <div class="section-head">
+        <div>
+          <h2>매매일지</h2>
+          <p class="sub">청산한 거래로 승률을 복기해요</p>
+        </div>
+        <button class="btn ghost sm" id="openAdd" type="button">＋ 직접 추가</button>
+      </div>
+
+      <div class="card summary">
+        <div class="sum-heroes">
+          <div class="winrate">
+            <span class="lbl">승률</span>
+            <div class="hero"><strong id="jWin">–</strong><span id="jWinPct">%</span></div>
+            <div class="sub" id="jWinSub">청산 0건</div>
+          </div>
+          <div class="netbox">
+            <span class="lbl">누적 순손익</span>
+            <div class="hero-sm"><strong id="jNet">0원</strong></div>
+            <div class="sub" id="jNetSub">수수료 반영</div>
+          </div>
+        </div>
+        <div class="summary-stats">
+          <div class="stat"><span class="k">총 거래</span><span class="v" id="jCount">0건</span></div>
+          <div class="stat"><span class="k">평균 수익률</span><span class="v" id="jAvg">0.0%</span></div>
+        </div>
+      </div>
+
+      <div class="add-form card" id="addForm" hidden>
+        <h3 class="card-title">거래 직접 추가</h3>
+        <p class="card-sub">계산기를 거치지 않고 이미 산 종목을 기록할 때</p>
+        <div class="add-grid">
+          <label class="field full">
+            <span class="lab"><span>종목명</span></span>
+            <input class="input" id="jName" type="text" placeholder="예: 삼성전자" autocomplete="off">
+          </label>
+          <label class="field">
+            <span class="lab"><span>매수 단가</span><small>원</small></span>
+            <input class="input" id="jEntry" type="text" inputmode="numeric" placeholder="0">
+          </label>
+          <label class="field">
+            <span class="lab"><span>수량</span><small>주</small></span>
+            <input class="input" id="jQty" type="text" inputmode="numeric" placeholder="0">
+          </label>
+          <label class="field">
+            <span class="lab"><span>매수일</span></span>
+            <input class="input" id="jDate" type="date">
+          </label>
+          <label class="field">
+            <span class="lab"><span>손절가</span><small>선택</small></span>
+            <input class="input" id="jStop" type="text" inputmode="numeric" placeholder="0">
+          </label>
+        </div>
+        <div class="row-btns">
+          <button class="btn primary" id="saveManual" type="button">저장</button>
+          <button class="btn ghost" id="cancelManual" type="button">취소</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-group" role="group" aria-label="거래 필터">
+          <button class="filter active" type="button" data-filter="all">전체</button>
+          <button class="filter" type="button" data-filter="open">보유중</button>
+          <button class="filter" type="button" data-filter="closed">청산</button>
+        </div>
+        <div class="toolbar-actions">
+          <button class="icon-btn" id="exportBtn" type="button">백업 저장</button>
+          <button class="icon-btn" id="importBtn" type="button">불러오기</button>
+          <input type="file" id="importFile" accept="application/json,.json" hidden>
+        </div>
+      </div>
+
+      <div id="tradeList" class="card-list"></div>
+
+      <p class="footer-note">청산 손익에는 왕복 비용 0.25%가 반영됩니다.<br>기록은 이 브라우저에만 저장돼요.</p>
+    </section>
+
+  </main>
+</div>
+
+<button class="mini-result" id="miniResult" type="button" aria-hidden="true">
+  <span class="mr"><em>손절가</em><b class="is-down" id="mStop">—</b></span>
+  <span class="mr"><em>목표가</em><b class="is-up" id="mTarget">—</b></span>
+  <span class="mr"><em>손익비</em><b id="mRR">—</b></span>
+  <span class="mr-go">결과 보기 ↓</span>
+</button>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============ 저장소 키 ============ */
+  var LS_CAND = 'stockHelper.candidates.v1';
+  var LS_TRADE = 'stockHelper.trades.v1';
+  var LS_CALC = 'stockHelper.calc.v1';
+
+  /* ============ 유틸 ============ */
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function num(v) {
+    if (v === null || v === undefined || v === '') return NaN;
+    if (typeof v === 'number') return isFinite(v) ? v : NaN;
+    var n = parseFloat(String(v).replace(/[^0-9.\-]/g, ''));
+    return isFinite(n) ? n : NaN;
+  }
+  function fmt(n) {
+    if (!isFinite(n)) return '0';
+    return Math.round(n).toLocaleString('ko-KR');
+  }
+  function fmt1(n) {
+    if (!isFinite(n)) return '0.0';
+    return (Math.round(n * 10) / 10).toFixed(1);
+  }
+  function signed(n) { return (n > 0 ? '+' : '') + fmt(n); }
+  function signed1(n) { return (n > 0 ? '+' : '') + fmt1(n); }
+  function todayISO() {
+    var d = new Date();
+    var m = ('0' + (d.getMonth() + 1)).slice(-2);
+    var day = ('0' + d.getDate()).slice(-2);
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+  function shortDate(iso) {
+    if (!iso) return todayISO().slice(5).replace('-', '.');
+    var p = String(iso).split('-');
+    if (p.length >= 3) return p[1] + '.' + p[2];
+    return iso;
+  }
+  function uid() {
+    return 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  }
+  function load(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      var v = JSON.parse(raw);
+      return v === null || v === undefined ? fallback : v;
+    } catch (e) { return fallback; }
+  }
+  function save(key, v) {
+    try { localStorage.setItem(key, JSON.stringify(v)); return true; }
+    catch (e) { return false; }
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
+  }
+
+  /* 호가 단위 반올림 (한국 주식 호가 체계) */
+  function tickSize(p) {
+    if (p < 2000) return 1;
+    if (p < 5000) return 5;
+    if (p < 20000) return 10;
+    if (p < 50000) return 50;
+    if (p < 200000) return 100;
+    if (p < 500000) return 500;
+    return 1000;
+  }
+  function roundTick(p) {
+    if (!isFinite(p) || p <= 0) return 0;
+    var t = tickSize(p);
+    return Math.max(t, Math.round(p / t) * t);
+  }
+
+  var FEE_RATE = 0.0025; // 왕복 수수료·세금 0.25%
+
+  /* ============ 예시 데이터 ============ */
+  var SAMPLE = [
+    {
+      id: 'seed-1', sample: true,
+      name: '삼성전자', code: '005930', market: '코스피', asOf: '11.28 09:30',
+      thesis: '외국인 3일 연속 순매수, HBM 수주 확대 보도로 거래량 평소 2배 (예시)',
+      risk: '전고점 저항대 근접. 환율 급등 시 외국인 수급 이탈 주의 (예시)',
+      buy: 71000, stopPct: -4, target1Pct: 6, target2Pct: 12,
+      priceBasis: {
+        summary: '전일 종가(70,200원)에서 -1.1% 눌린 자리이면서 5일선과 전일 저가대가 겹치는 구간이라 매수 검토가로 잡았습니다.',
+        support: 69500, resistance: 72500,
+        prevClose: 70200, prevHigh: 71800, prevLow: 69800, volume: '2.0배',
+        levels: [
+          { label: '매수', kind: 'buy', price: 71000, reason: '전일 고가(71,800) 아래로 살짝 되돌린 자리. 지지 69,500 위에서 지지 확인 후 접근하는 기준가입니다.' },
+          { label: '손절', kind: 'stop', price: 68200, reason: '1차 지지 69,500을 깨고 전일 저가(69,800) 아래로 마감하면 추세 훼손으로 보고 -4%에서 정리합니다.' },
+          { label: '1차 목표', kind: 'tp', price: 75300, reason: '저항 72,500을 거래량과 함께 넘으면 다음 저항대 75,000 직전까지 열려 +6%로 잡았습니다.' },
+          { label: '2차 목표', kind: 'tp', price: 79500, reason: '72,500이 지지로 바뀌면 52주 고점 부근까지 여유가 있어 +12%를 2차 목표로 둡니다.' }
+        ],
+        news: ['외국인 3일 연속 순매수 — 예시: 증권사 수급 리포트 요약', 'HBM 수주 확대 보도 — 예시: 11/27 산업부 기사', '거래량 전일 대비 2.0배 — 예시: 장중 체결 강도 상위'],
+        source: '예시 데이터 (실제 시세 아님)'
+      }
+    },
+    {
+      id: 'seed-2', sample: true,
+      name: '알테오젠', code: '196170', market: '코스닥', asOf: '11.28 09:30',
+      thesis: '글로벌 제약사 기술수출 재료, 개장 후 거래량 3배 급증 (예시)',
+      risk: '재료 소멸 시 급락 패턴. 공매도 잔고 증가 구간 (예시)',
+      buy: 320000, stopPct: -5, target1Pct: 8, target2Pct: 15,
+      priceBasis: {
+        summary: '전일 고가(322,000원) 아래에서 숨 고르는 자리이고, 1차 지지 305,000원까지가 손실 폭이 가장 짧은 구간이라 매수 검토가로 잡았습니다.',
+        support: 305000, resistance: 330000,
+        prevClose: 312500, prevHigh: 322000, prevLow: 309000, volume: '3.1배',
+        levels: [
+          { label: '매수', kind: 'buy', price: 320000, reason: '전일 고가(322,000) 바로 아래. 거래량 3배 급증이 유지되는지 보면서 지지 305,000 위에서만 접근합니다.' },
+          { label: '손절', kind: 'stop', price: 304000, reason: '1차 지지 305,000과 전일 저가(309,000)를 모두 이탈하면 재료 소멸로 보고 -5%에서 정리합니다.' },
+          { label: '1차 목표', kind: 'tp', price: 345500, reason: '저항 330,000을 넘기면 매물대가 비어 있어 다음 저항까지 여유가 있고, +8% 지점을 1차 목표로 둡니다.' },
+          { label: '2차 목표', kind: 'tp', price: 368000, reason: '330,000 안착 후 재료가 이어질 때 전고점 부근까지 열려 +15%를 2차 목표로 둡니다.' }
+        ],
+        news: ['글로벌 제약사 기술수출 재료 — 예시: 11/27 공시 요약', '개장 후 거래량 3.1배 — 예시: 장초 체결 강도 상위', '공매도 잔고 증가 — 예시: 11/26 잔고 공시'],
+        source: '예시 데이터 (실제 시세 아님)'
+      }
+    }
+  ];
+
+  /* ============ 후보 데이터 정규화 ============ */
+  function pctSwing(v, negative) {
+    var n = num(v);
+    if (!isFinite(n)) return NaN;
+    if (negative) return n > 0 ? -n : n;
+    return n < 0 ? -n : n;
+  }
+  function normalizeCandidate(raw, idx) {
+    if (!raw || typeof raw !== 'object') return null;
+    var buy = num(raw.buy !== undefined ? raw.buy : (raw.buyPrice !== undefined ? raw.buyPrice : raw.price));
+    if (!isFinite(buy) || buy <= 0) return null;
+
+    var name = String(raw.name || raw.stockName || raw.title || '').trim() || '이름 없음';
+    var out = {
+      id: raw.id ? String(raw.id) : ('c' + idx + '-' + uid()),
+      sample: raw.sample === true,
+      name: name,
+      code: raw.code ? String(raw.code).trim() : '',
+      market: raw.market ? String(raw.market).trim() : '코스피',
+      asOf: raw.asOf ? String(raw.asOf) : '',
+      thesis: raw.thesis ? String(raw.thesis) : (raw.news ? String(raw.news) : ''),
+      risk: raw.risk ? String(raw.risk) : '',
+      buy: buy
+    };
+
+    // 손절
+    var stopP = num(raw.stop !== undefined ? raw.stop : (raw.stopPrice !== undefined ? raw.stopPrice : raw.sl));
+    var stopPct = pctSwing(raw.stopPct !== undefined ? raw.stopPct : (raw.stopRate !== undefined ? raw.stopRate : raw.slPct), true);
+    if (isFinite(stopP) && stopP > 0) {
+      out.stop = roundTick(stopP);
+      out.stopPct = (out.stop / buy - 1) * 100;
+    } else if (isFinite(stopPct)) {
+      out.stop = roundTick(buy * (1 + stopPct / 100));
+      out.stopPct = (out.stop / buy - 1) * 100;
+    } else {
+      out.stop = 0; out.stopPct = 0;
+    }
+
+    // 1차 목표
+    var t1P = num(raw.target1 !== undefined ? raw.target1 : raw.tp1);
+    var t1Pct = pctSwing(raw.target1Pct !== undefined ? raw.target1Pct : (raw.targetPct !== undefined ? raw.targetPct : raw.tp1Pct), false);
+    if (isFinite(t1P) && t1P > 0) {
+      out.target1 = roundTick(t1P);
+      out.target1Pct = (out.target1 / buy - 1) * 100;
+    } else if (isFinite(t1Pct)) {
+      out.target1 = roundTick(buy * (1 + t1Pct / 100));
+      out.target1Pct = (out.target1 / buy - 1) * 100;
+    } else {
+      out.target1 = 0; out.target1Pct = 0;
+    }
+
+    // 2차 목표
+    var t2P = num(raw.target2 !== undefined ? raw.target2 : raw.tp2);
+    var t2Pct = pctSwing(raw.target2Pct !== undefined ? raw.target2Pct : raw.tp2Pct, false);
+    if (isFinite(t2P) && t2P > 0) {
+      out.target2 = roundTick(t2P);
+      out.target2Pct = (out.target2 / buy - 1) * 100;
+    } else if (isFinite(t2Pct)) {
+      out.target2 = roundTick(buy * (1 + t2Pct / 100));
+      out.target2Pct = (out.target2 / buy - 1) * 100;
+    } else {
+      out.target2 = 0; out.target2Pct = 0;
+    }
+
+    // 가격 근거
+    var b = raw.priceBasis || raw.basis;
+    if (b && typeof b === 'object') {
+      var nb = {
+        summary: b.summary ? String(b.summary) : '',
+        support: num(b.support),
+        resistance: num(b.resistance),
+        prevClose: num(b.prevClose !== undefined ? b.prevClose : b.close),
+        prevHigh: num(b.prevHigh !== undefined ? b.prevHigh : b.high),
+        prevLow: num(b.prevLow !== undefined ? b.prevLow : b.low),
+        volume: b.volume !== undefined && b.volume !== null ? String(b.volume) : (b.volumeNote ? String(b.volumeNote) : ''),
+        news: Array.isArray(b.news) ? b.news.map(function (x) { return String(x); }) : (b.news ? [String(b.news)] : []),
+        levels: [],
+        source: b.source ? String(b.source) : ''
+      };
+      if (Array.isArray(b.levels)) {
+        b.levels.forEach(function (l) {
+          if (!l || typeof l !== 'object') return;
+          nb.levels.push({
+            label: String(l.label || '기준'),
+            kind: String(l.kind || '').toLowerCase(),
+            price: num(l.price),
+            reason: String(l.reason || '')
+          });
+        });
+      }
+      out.priceBasis = nb;
+    }
+
+    return out;
+  }
+
+  var state = {
+    candidates: [],
+    trades: [],
+    filter: 'all'
+  };
+
+  /* ============ 날짜 배지 ============ */
+  (function badge() {
+    var d = new Date();
+    var days = ['일', '월', '화', '수', '목', '금', '토'];
+    $('#todayBadge').textContent = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + days[d.getDay()] + ')';
+  })();
+
+  /* ============ 탭 ============ */
+  function setTab(name) {
+    $$('.tab').forEach(function (t) {
+      var on = t.getAttribute('data-tab') === name;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    $$('.panel').forEach(function (p) {
+      p.classList.toggle('active', p.id === 'panel-' + name);
+    });
+    calcTabActive = (name === 'calc');
+    window.scrollTo(0, 0);
+    setTimeout(updateMini, 260);
+  }
+
+  /* 모바일 결과 미니바 */
+  var calcTabActive = false;
+  var resultInView = true;
+  function updateMini() {
+    var bar = $('#miniResult');
+    if (!bar) return;
+    var narrow = window.matchMedia('(max-width: 859px)').matches;
+    var show = calcTabActive && narrow && !resultInView;
+    bar.classList.toggle('show', show);
+    bar.setAttribute('aria-hidden', show ? 'false' : 'true');
+  }
+  function initMini() {
+    var target = $('#calcResult');
+    var bar = $('#miniResult');
+    if (!target || !bar) return;
+    if (typeof IntersectionObserver === 'function') {
+      new IntersectionObserver(function (entries) {
+        resultInView = entries[0].isIntersecting;
+        updateMini();
+      }, { threshold: 0.12 }).observe(target);
+    }
+    bar.addEventListener('click', function () {
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    window.addEventListener('scroll', updateMini, { passive: true });
+    window.addEventListener('resize', updateMini);
+  }
+  $$('.tab').forEach(function (t) {
+    t.addEventListener('click', function () { setTab(t.getAttribute('data-tab')); });
+  });
+
+  /* ============ 탭1: 후보 렌더 ============ */
+  function wonPx(n) {
+    return isFinite(n) && n > 0 ? fmt(n) + '원' : '—';
+  }
+  function basisBlock(b) {
+    if (!b) return '';
+    var sr = '';
+    if (isFinite(b.support) && b.support > 0) sr += '<span class="is-down">지지 ' + fmt(b.support) + '</span>';
+    if (isFinite(b.resistance) && b.resistance > 0) sr += '<span class="is-up">저항 ' + fmt(b.resistance) + '</span>';
+
+    var cells = [];
+    if (isFinite(b.prevClose) && b.prevClose > 0) cells.push(['전일 종가', fmt(b.prevClose) + '원', '']);
+    if (isFinite(b.prevHigh) && b.prevHigh > 0) cells.push(['전일 고가', fmt(b.prevHigh) + '원', 'is-up']);
+    if (isFinite(b.prevLow) && b.prevLow > 0) cells.push(['전일 저가', fmt(b.prevLow) + '원', 'is-down']);
+    if (b.volume) cells.push(['거래량', esc(b.volume), '']);
+    var stats = cells.map(function (x) {
+      return '<div class="basis-stat"><span class="k">' + x[0] + '</span><span class="v ' + x[2] + '">' + x[1] + '</span></div>';
+    }).join('');
+
+    var rows = (b.levels || []).map(function (l) {
+      var cls = l.kind === 'stop' ? 'stop' : (l.kind === 'buy' ? 'buy' : 'tp');
+      return '<div class="basis-row">' +
+        '<span class="tag ' + cls + '">' + esc(l.label) + '</span>' +
+        '<div class="body"><span class="px">' + wonPx(l.price) + '</span>' +
+        (l.reason ? '<p class="why">' + esc(l.reason) + '</p>' : '') +
+        '</div></div>';
+    }).join('');
+
+    var news = (b.news || []).filter(function (x) { return x && String(x).trim(); }).map(function (x) {
+      return '<li>' + esc(x) + '</li>';
+    }).join('');
+
+    return '<div class="basis">' +
+      '<div class="basis-head">' +
+        '<span class="t">📐 <b>가격 근거</b><span class="lbl-src">왜 이 가격인가</span></span>' +
+        (sr ? '<span class="basis-sr">' + sr + '</span>' : '') +
+      '</div>' +
+      (b.summary ? '<p class="basis-sum">' + esc(b.summary) + '</p>' : '') +
+      (stats ? '<div class="basis-stats">' + stats + '</div>' : '') +
+      (rows ? '<div class="basis-rows">' + rows + '</div>' : '') +
+      (news ? '<div class="basis-news"><div class="k">뉴스·수급 근거</div><ul>' + news + '</ul></div>' : '') +
+      (b.source ? '<div class="basis-src">근거 출처 · ' + esc(b.source) + '</div>' : '') +
+    '</div>';
+  }
+
+  function candidateCard(c, idx) {
+    var marketCls = (c.market || '').indexOf('코스닥') >= 0 ? ' kosdaq' : '';
+    var hasPct = isFinite(c.stopPct) && c.stopPct !== 0;
+
+    return '' +
+      '<article class="card stock-card" data-cand="' + esc(c.id) + '">' +
+        '<div class="stock-top">' +
+          '<div style="min-width:0">' +
+            '<div class="stock-name-row">' +
+              '<h3>' + esc(c.name) + '</h3>' +
+              (c.sample ? '<span class="badge-sample">[예시 데이터]</span>' : '') +
+            '</div>' +
+            '<div class="stock-meta">' +
+              '<span class="chip-market' + marketCls + '">' + esc(c.market || '코스피') + '</span>' +
+              (c.code ? '<span class="dot">·</span><span>' + esc(c.code) + '</span>' : '') +
+              (c.asOf ? '<span class="dot">·</span><span>' + esc(c.asOf) + '</span>' : '') +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="buy-hero">' +
+          '<span class="lbl">매수 검토가</span>' +
+          '<span class="val"><strong>' + fmt(c.buy) + '</strong><span>원</span></span>' +
+        '</div>' +
+
+        '<div class="price-grid">' +
+          '<div class="price-cell down-bg">' +
+            '<span class="lbl">손절가</span>' +
+            '<span class="num"><strong class="is-down">' + (c.stop > 0 ? fmt(c.stop) : '—') + '</strong><em>' + (c.stop > 0 ? '원' : '') + '</em></span>' +
+            '<span class="pct is-down">' + (hasPct ? fmt1(c.stopPct) + '%' : '—') + '</span>' +
+          '</div>' +
+          '<div class="price-cell up-bg">' +
+            '<span class="lbl">1차 목표</span>' +
+            '<span class="num"><strong class="is-up">' + (c.target1 > 0 ? fmt(c.target1) : '—') + '</strong><em>' + (c.target1 > 0 ? '원' : '') + '</em></span>' +
+            '<span class="pct is-up">' + (c.target1Pct ? '+' + fmt1(c.target1Pct) + '%' : '—') + '</span>' +
+          '</div>' +
+          '<div class="price-cell">' +
+            '<span class="lbl">2차 목표</span>' +
+            '<span class="num"><strong class="is-up">' + (c.target2 > 0 ? fmt(c.target2) : '—') + '</strong><em>' + (c.target2 > 0 ? '원' : '') + '</em></span>' +
+            '<span class="pct is-up">' + (c.target2Pct ? '+' + fmt1(c.target2Pct) + '%' : '—') + '</span>' +
+          '</div>' +
+        '</div>' +
+
+        (c.thesis ? '<div class="info-block"><div class="k"><span aria-hidden="true">📰</span>핵심 재료</div><p>' + esc(c.thesis) + '</p></div>' : '') +
+        (c.risk ? '<div class="info-block risk"><div class="k"><span aria-hidden="true">⚠️</span>리스크 주의</div><p>' + esc(c.risk) + '</p></div>' : '') +
+        (c.priceBasis ? basisBlock(c.priceBasis) : '') +
+
+        '<button class="btn primary block" type="button" data-act="to-calc" data-idx="' + idx + '">계산기로 보내기</button>' +
+      '</article>';
+  }
+
+  function renderCandidates() {
+    var list = $('#candList');
+    var n = state.candidates.length;
+
+    $('#candSummary').textContent = summaryText();
+
+    if (!n) {
+      $('#sampleNotice').hidden = true;
+      list.innerHTML =
+        '<div class="card"><div class="empty">' +
+          '<span class="e-ico" aria-hidden="true">🗂️</span>' +
+          '<p>아직 후보가 없어요.<br>AI가 준 JSON을 붙여넣어 채워보세요.</p>' +
+          '<button class="btn primary" type="button" id="emptyPaste">데이터 붙여넣기</button>' +
+        '</div></div>';
+      var btn = $('#emptyPaste');
+      if (btn) btn.addEventListener('click', openPaste);
+      return;
+    }
+
+    var anySample = state.candidates.some(function (c) { return c.sample; });
+    $('#sampleNotice').hidden = !anySample;
+    list.innerHTML = state.candidates.map(candidateCard).join('');
+
+    $$('[data-act="to-calc"]', list).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var idx = Number(b.getAttribute('data-idx'));
+        sendToCalc(state.candidates[idx]);
+      });
+    });
+  }
+
+  function sendToCalc(c) {
+    if (!c) return;
+    $('#cName').value = c.name || '';
+    $('#cEntry').value = fmt(c.buy);
+    var sp = isFinite(c.stopPct) && c.stopPct !== 0 ? c.stopPct : -3;
+    $('#cStop').value = Math.round(sp);
+    var tp = isFinite(c.target1Pct) && c.target1Pct !== 0 ? c.target1Pct : 6;
+    $('#cTarget').value = Math.round(tp);
+    syncPresets();
+    compute();
+    saveCalc();
+    setTab('calc');
+    toast(c.name + ' 계산기로 보냈어요');
+  }
+
+  /* ============ JSON 붙여넣기 ============ */
+  function openPaste() {
+    $('#pastePanel').hidden = false;
+    $('#jsonErr').hidden = true;
+    $('#openPaste').setAttribute('aria-expanded', 'true');
+    var ta = $('#jsonInput');
+    setTimeout(function () { ta.focus(); }, 60);
+  }
+  function closePaste() {
+    $('#pastePanel').hidden = true;
+    $('#openPaste').setAttribute('aria-expanded', 'false');
+  }
+  $('#openPaste').addEventListener('click', function () {
+    if ($('#pastePanel').hidden) openPaste(); else closePaste();
+  });
+  $('#cancelPaste').addEventListener('click', closePaste);
+
+  $('#applyJson').addEventListener('click', function () {
+    var raw = $('#jsonInput').value.trim();
+    var errEl = $('#jsonErr');
+    if (!raw) {
+      errEl.textContent = 'JSON을 붙여넣어 주세요.';
+      errEl.hidden = false;
+      return;
+    }
+    var data;
+    try {
+      data = JSON.parse(raw);
+    } catch (e) {
+      errEl.textContent = 'JSON 형식이 올바르지 않아요. 대괄호 [ ] 와 쉼표를 확인해 주세요.';
+      errEl.hidden = false;
+      return;
+    }
+    if (data && !Array.isArray(data)) {
+      if (Array.isArray(data.candidates)) data = data.candidates;
+      else data = [data];
+    }
+    if (!Array.isArray(data)) {
+      errEl.textContent = '배열 형태([ {…}, {…} ])로 넣어 주세요.';
+      errEl.hidden = false;
+      return;
+    }
+    var mapped = [];
+    for (var i = 0; i < data.length; i++) {
+      var c = normalizeCandidate(data[i], i);
+      if (c) mapped.push(c);
+    }
+    if (!mapped.length) {
+      errEl.textContent = '적용할 종목이 없어요. 각 항목에 name과 buy(매수 단가)가 필요합니다.';
+      errEl.hidden = false;
+      return;
+    }
+    state.candidates = mapped;
+    remoteState = { status: 'paste', updated: '' };
+    save(LS_CAND, state.candidates);
+    renderCandidates();
+    closePaste();
+    $('#jsonInput').value = '';
+    toast(mapped.length + '개 종목을 불러왔어요');
+  });
+
+  /* ============ 계산기 ============ */
+  var calcEls = {};
+
+  function readCalc() {
+    var amount = num($('#cAmount').value);
+    var entry = num($('#cEntry').value);
+    var stopPct = num($('#cStop').value);
+    var targetPct = num($('#cTarget').value);
+    return {
+      name: $('#cName').value.trim(),
+      amount: isFinite(amount) ? amount : 0,
+      entry: isFinite(entry) ? entry : 0,
+      stopPct: isFinite(stopPct) ? stopPct : -3,
+      targetPct: isFinite(targetPct) ? targetPct : 6,
+      fee: $('#cFee').checked
+    };
+  }
+
+  function setMini(stopTxt, targetTxt, rrTxt) {
+    $('#mStop').textContent = stopTxt;
+    $('#mTarget').textContent = targetTxt;
+    $('#mRR').textContent = rrTxt;
+  }
+
+  function compute() {
+    var v = readCalc();
+    var note = $('#rNote');
+
+    if (!v.entry || v.entry <= 0) {
+      $('#rQty').textContent = '0';
+      $('#rInvested').textContent = '실투자금 0원';
+      $('#rStop').textContent = '0';
+      $('#rStopPct').textContent = fmt1(v.stopPct) + '%';
+      $('#rTarget').textContent = '0';
+      $('#rTargetPct').textContent = '+' + fmt1(v.targetPct) + '%';
+      $('#rLoss').innerHTML = '<small>예상 손실</small><b class="is-down">0원</b>';
+      $('#rGain').innerHTML = '<small>예상 순수익</small><b class="is-up">0원</b>';
+      $('#rRR').textContent = '–';
+      $('#rFeePill').textContent = v.fee ? '수수료 포함' : '수수료 미포함';
+      note.textContent = '금액과 매수 단가를 입력하면 바로 계산돼요.';
+      setMini('—', '—', '—');
+      return;
+    }
+
+    var qty = Math.floor(v.amount / v.entry);
+    if (!isFinite(qty) || qty < 0) qty = 0;
+    var invested = qty * v.entry;
+    var fee = v.fee ? invested * FEE_RATE : 0;
+
+    var stopPrice = roundTick(v.entry * (1 + v.stopPct / 100));
+    var targetPrice = roundTick(v.entry * (1 + v.targetPct / 100));
+    if (stopPrice >= v.entry) stopPrice = v.entry; // 손절이 매수가 위면 0% 처리
+    if (targetPrice <= v.entry) targetPrice = v.entry;
+
+    var loss = (v.entry - stopPrice) * qty + fee;
+    var gain = (targetPrice - v.entry) * qty - fee;
+    if (loss < 0) loss = 0;
+
+    var rr = loss > 0 ? gain / loss : 0;
+    var realStopPct = (stopPrice / v.entry - 1) * 100;
+    var realTargetPct = (targetPrice / v.entry - 1) * 100;
+
+    $('#rQty').textContent = fmt(qty);
+    $('#rInvested').textContent = '실투자금 ' + fmt(invested) + '원';
+    $('#rStop').textContent = fmt(stopPrice);
+    $('#rStopPct').textContent = fmt1(realStopPct) + '%';
+    $('#rTarget').textContent = fmt(targetPrice);
+    $('#rTargetPct').textContent = '+' + fmt1(realTargetPct) + '%';
+    $('#rLoss').innerHTML = '<small>예상 손실</small><b class="is-down">' + signed(-loss) + '원</b>';
+    $('#rGain').innerHTML = '<small>예상 순수익</small><b class="is-up">' + signed(gain) + '원</b>';
+    $('#rRR').textContent = rr > 0 ? '1 : ' + fmt1(rr) : '–';
+    $('#rFeePill').textContent = v.fee ? '수수료 포함 0.25%' : '수수료 미포함';
+
+    setMini(fmt(stopPrice) + '원', fmt(targetPrice) + '원', rr > 0 ? '1 : ' + fmt1(rr) : '–');
+
+    if (qty === 0) {
+      note.textContent = '투자 금액이 1주 가격보다 적어서 0주예요. 금액을 늘려보세요.';
+    } else {
+      var parts = [];
+      parts.push('호가 단위로 맞춘 가격 : 입력 ' + fmt1(v.stopPct) + '% → 실제 ' + fmt1(realStopPct) + '%');
+      parts.push(v.fee ? '왕복 비용 ' + fmt(fee) + '원 빼고 계산' : '수수료·세금 빼지 않음');
+      note.textContent = parts.join(' · ');
+    }
+  }
+
+  function syncPresets() {
+    var sp = num($('#cStop').value);
+    var tp = num($('#cTarget').value);
+    $$('#stopPresets .pct-toggle').forEach(function (b) {
+      var val = b.getAttribute('data-stop');
+      b.classList.toggle('on', val !== 'manual' && isFinite(sp) && Math.abs(Number(val) - sp) < 0.001);
+    });
+    $$('#targetPresets .pct-toggle').forEach(function (b) {
+      var val = b.getAttribute('data-target');
+      b.classList.toggle('on', val !== 'manual' && isFinite(tp) && Math.abs(Number(val) - tp) < 0.001);
+    });
+  }
+
+  function saveCalc() {
+    save(LS_CALC, readCalc());
+  }
+
+  $$('#stopPresets .pct-toggle').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var val = b.getAttribute('data-stop');
+      if (val === 'manual') { $('#cStop').focus(); $('#cStop').select && $('#cStop').select(); }
+      else { $('#cStop').value = val; }
+      syncPresets(); compute(); saveCalc();
+    });
+  });
+  $$('#targetPresets .pct-toggle').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var val = b.getAttribute('data-target');
+      if (val === 'manual') { $('#cTarget').focus(); }
+      else { $('#cTarget').value = val; }
+      syncPresets(); compute(); saveCalc();
+    });
+  });
+
+  $$('#amountQuick .quick').forEach(function (b) {
+    b.addEventListener('click', function () {
+      $('#cAmount').value = fmt(Number(b.getAttribute('data-amt')));
+      markAmountQuick();
+      compute(); saveCalc();
+    });
+  });
+  function markAmountQuick() {
+    var a = num($('#cAmount').value);
+    $$('#amountQuick .quick').forEach(function (b) {
+      b.classList.toggle('active', Math.abs(Number(b.getAttribute('data-amt')) - a) < 1);
+    });
+  }
+
+  ['#cAmount', '#cEntry', '#cStop', '#cTarget', '#cName'].forEach(function (sel) {
+    $(sel).addEventListener('input', function () {
+      if (sel === '#cStop' || sel === '#cTarget') syncPresets();
+      if (sel === '#cAmount') markAmountQuick();
+      compute(); saveCalc();
+    });
+  });
+  $('#cFee').addEventListener('change', function () { compute(); saveCalc(); });
+
+  // 금액 입력란 콤마 정리
+  $('#cAmount').addEventListener('blur', function () {
+    var v = num(this.value);
+    if (isFinite(v) && v > 0) this.value = fmt(v);
+  });
+  $('#cEntry').addEventListener('blur', function () {
+    var v = num(this.value);
+    if (isFinite(v) && v > 0) this.value = fmt(v);
+  });
+
+  /* ============ 매매일지 ============ */
+  function tradeCalc(t) {
+    var invested = t.entry * t.qty;
+    var fee = invested * (t.fee === false ? 0 : FEE_RATE);
+    if (t.status === 'closed' && isFinite(t.exit) && t.exit > 0) {
+      var gross = (t.exit - t.entry) * t.qty;
+      var net = gross - fee;
+      var retPct = invested > 0 ? (net / invested) * 100 : 0;
+      return { invested: invested, fee: fee, net: net, retPct: retPct, win: net > 0 };
+    }
+    return { invested: invested, fee: fee, net: 0, retPct: 0, win: false };
+  }
+
+  function renderJournal() {
+    var trades = state.trades;
+    var closed = trades.filter(function (t) { return t.status === 'closed'; });
+    var wins = closed.filter(function (t) { return tradeCalc(t).win; });
+    var netSum = closed.reduce(function (s, t) { return s + tradeCalc(t).net; }, 0);
+    var retSum = closed.reduce(function (s, t) { return s + tradeCalc(t).retPct; }, 0);
+    var winRate = closed.length ? (wins.length / closed.length) * 100 : 0;
+    var avgRet = closed.length ? retSum / closed.length : 0;
+
+    $('#jWin').textContent = closed.length ? String(Math.round(winRate)) : '–';
+    $('#jWinPct').style.display = closed.length ? '' : 'none';
+    $('#jWin').style.color = !closed.length ? 'var(--text)' : (winRate >= 50 ? 'var(--up)' : 'var(--down)');
+    $('#jWinSub').textContent = closed.length
+      ? '청산 ' + closed.length + '건 중 ' + wins.length + '건 익절'
+      : '청산 0건';
+    $('#jCount').textContent = trades.length + '건';
+    $('#jNet').textContent = signed(netSum) + '원';
+    $('#jNet').className = netSum > 0 ? 'is-up' : (netSum < 0 ? 'is-down' : '');
+    $('#jNetSub').textContent = closed.length ? '청산 ' + closed.length + '건 기준 · 수수료 반영' : '청산한 거래가 없어요';
+    $('#jAvg').textContent = signed1(avgRet) + '%';
+    $('#jAvg').className = 'v ' + (avgRet > 0 ? 'is-up' : (avgRet < 0 ? 'is-down' : ''));
+
+    var list = $('#tradeList');
+    var filtered = trades.filter(function (t) {
+      return state.filter === 'all' ? true : t.status === state.filter;
+    });
+    filtered = filtered.slice().sort(function (a, b) {
+      if (a.status !== b.status) return a.status === 'open' ? -1 : 1;
+      return String(b.entryDate || '').localeCompare(String(a.entryDate || ''));
+    });
+
+    if (!filtered.length) {
+      list.innerHTML =
+        '<div class="card"><div class="empty">' +
+          '<span class="e-ico" aria-hidden="true">🧾</span>' +
+          '<p>' + (trades.length ? '이 필터에 해당하는 거래가 없어요.' : '아직 기록이 없어요.<br>계산기에서 「매매일지에 추가」를 눌러보세요.') + '</p>' +
+        '</div></div>';
+      return;
+    }
+
+    list.innerHTML = filtered.map(function (t) {
+      var c = tradeCalc(t);
+      var isOpen = t.status === 'open';
+      var stopTxt = t.stop > 0 ? fmt(t.stop) : '—';
+      var targetTxt = t.target > 0 ? fmt(t.target) : '—';
+
+      var nums;
+      var actions = '';
+
+      if (isOpen) {
+        nums =
+          '<div class="col"><span class="k">매수가</span><span class="v">' + fmt(t.entry) + '</span></div>' +
+          '<div class="col"><span class="k">손절가</span><span class="v is-down">' + stopTxt + '</span></div>' +
+          '<div class="col"><span class="k">목표가</span><span class="v is-up">' + targetTxt + '</span></div>';
+        actions =
+          '<div class="trade-actions">' +
+            '<input class="input" type="text" inputmode="numeric" placeholder="청산가" aria-label="청산가" data-exit="' + esc(t.id) + '">' +
+            '<button class="btn primary" type="button" data-close="' + esc(t.id) + '">청산</button>' +
+            '<button class="btn ghost danger" type="button" data-del="' + esc(t.id) + '">삭제</button>' +
+          '</div>';
+      } else {
+        nums =
+          '<div class="col"><span class="k">매수가</span><span class="v">' + fmt(t.entry) + '</span></div>' +
+          '<div class="col"><span class="k">청산가</span><span class="v">' + fmt(t.exit) + '</span></div>' +
+          '<div class="col"><span class="k">손익</span><span class="v ' + (c.net > 0 ? 'is-up' : (c.net < 0 ? 'is-down' : '')) + '">' +
+            signed1(c.retPct) + '%</span></div>';
+        actions =
+          '<div class="trade-actions">' +
+            '<span style="flex:1;font-size:13px;font-weight:800;color:' + (c.net > 0 ? 'var(--up)' : (c.net < 0 ? 'var(--down)' : 'var(--sub)')) + ';font-variant-numeric:tabular-nums">' +
+              signed(c.net) + '원 <span style="font-weight:700;color:var(--muted);font-size:11.5px">(수수료 반영)</span>' +
+            '</span>' +
+            '<button class="btn ghost danger sm" type="button" data-del="' + esc(t.id) + '">삭제</button>' +
+          '</div>';
+      }
+
+      var statusCls = isOpen ? 'open' : (c.win ? 'win' : 'loss');
+      var statusTxt = isOpen ? '보유중' : (c.win ? '익절' : '손절');
+
+      return '' +
+        '<article class="card trade-card" data-trade="' + esc(t.id) + '">' +
+          '<div class="trade-top">' +
+            '<div style="min-width:0">' +
+              '<h4>' + esc(t.name || '이름 없음') + '</h4>' +
+              '<div class="trade-meta">' + shortDate(t.entryDate) + ' 매수 · ' + fmt(t.qty) + '주 · ' + fmt(t.invested) + '원' +
+                (isOpen ? '' : ' · ' + shortDate(t.exitDate) + ' 청산') + '</div>' +
+            '</div>' +
+            '<span class="status ' + statusCls + '">' + statusTxt + '</span>' +
+          '</div>' +
+          '<div class="trade-nums">' + nums + '</div>' +
+          actions +
+        '</article>';
+    }).join('');
+
+    $$('[data-close]', list).forEach(function (b) {
+      b.addEventListener('click', function () { closeTrade(b.getAttribute('data-close')); });
+    });
+    $$('[data-del]', list).forEach(function (b) {
+      b.addEventListener('click', function () { askDelete(b.getAttribute('data-del'), b); });
+    });
+    $$('[data-exit]', list).forEach(function (inp) {
+      inp.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          closeTrade(inp.getAttribute('data-exit'));
+        }
+      });
+    });
+  }
+
+  function addTrade(t) {
+    var calc = tradeCalc(t);
+    t.invested = calc.invested;
+    state.trades.push(t);
+    save(LS_TRADE, state.trades);
+    renderJournal();
+  }
+
+  function closeTrade(id) {
+    var t = state.trades.filter(function (x) { return x.id === id; })[0];
+    if (!t) return;
+    var inp = $('[data-exit="' + id + '"]');
+    var exit = inp ? num(inp.value) : NaN;
+    if (!isFinite(exit) || exit <= 0) {
+      toast('청산가를 숫자로 입력해 주세요');
+      if (inp) inp.focus();
+      return;
+    }
+    t.exit = exit;
+    t.exitDate = todayISO();
+    t.status = 'closed';
+    save(LS_TRADE, state.trades);
+    renderJournal();
+    var c = tradeCalc(t);
+    toast((t.name || '거래') + ' 청산 완료 · ' + signed1(c.retPct) + '% (' + signed(c.net) + '원)');
+  }
+
+  var delTimers = {};
+  function askDelete(id, btn) {
+    if (delTimers[id]) {
+      clearTimeout(delTimers[id]);
+      delete delTimers[id];
+      state.trades = state.trades.filter(function (x) { return x.id !== id; });
+      save(LS_TRADE, state.trades);
+      renderJournal();
+      toast('삭제했어요');
+      return;
+    }
+    var old = btn.textContent;
+    btn.textContent = '한 번 더!';
+    btn.style.color = '#fff';
+    btn.style.background = 'var(--up)';
+    btn.style.borderColor = 'var(--up)';
+    delTimers[id] = setTimeout(function () {
+      delete delTimers[id];
+      btn.textContent = old;
+      btn.style.color = '';
+      btn.style.background = '';
+      btn.style.borderColor = '';
+    }, 3000);
+  }
+
+  /* 계산기 → 일지 */
+  $('#addToJournal').addEventListener('click', function () {
+    var v = readCalc();
+    if (!v.entry || v.entry <= 0) { toast('매수 단가를 먼저 입력해 주세요'); $('#cEntry').focus(); return; }
+    var qty = Math.floor(v.amount / v.entry);
+    if (qty < 1) { toast('투자 금액이 1주 값보다 적어요'); $('#cAmount').focus(); return; }
+
+    var trade = {
+      id: uid(),
+      name: v.name || '이름 없음',
+      entry: v.entry,
+      qty: qty,
+      stop: roundTick(v.entry * (1 + v.stopPct / 100)),
+      target: roundTick(v.entry * (1 + v.targetPct / 100)),
+      entryDate: todayISO(),
+      fee: v.fee,
+      status: 'open',
+      exit: null,
+      exitDate: null
+    };
+    addTrade(trade);
+    setTab('journal');
+    toast('매매일지에 추가했어요 · ' + qty + '주');
+  });
+
+  /* 직접 추가 */
+  $('#openAdd').addEventListener('click', function () {
+    var f = $('#addForm');
+    f.hidden = !f.hidden;
+    if (!f.hidden) {
+      $('#jDate').value = todayISO();
+      setTimeout(function () { $('#jName').focus(); }, 60);
+    }
+  });
+  $('#cancelManual').addEventListener('click', function () { $('#addForm').hidden = true; });
+
+  $('#saveManual').addEventListener('click', function () {
+    var name = $('#jName').value.trim();
+    var entry = num($('#jEntry').value);
+    var qty = num($('#jQty').value);
+    var stop = num($('#jStop').value);
+    var date = $('#jDate').value || todayISO();
+
+    if (!name) { toast('종목명을 입력해 주세요'); $('#jName').focus(); return; }
+    if (!isFinite(entry) || entry <= 0) { toast('매수 단가를 확인해 주세요'); $('#jEntry').focus(); return; }
+    if (!isFinite(qty) || qty < 1) { toast('수량을 확인해 주세요'); $('#jQty').focus(); return; }
+
+    addTrade({
+      id: uid(),
+      name: name,
+      entry: entry,
+      qty: Math.floor(qty),
+      stop: isFinite(stop) && stop > 0 ? stop : 0,
+      target: 0,
+      entryDate: date,
+      fee: true,
+      status: 'open',
+      exit: null,
+      exitDate: null
+    });
+    $('#jName').value = ''; $('#jEntry').value = ''; $('#jQty').value = ''; $('#jStop').value = '';
+    $('#addForm').hidden = true;
+    toast('거래를 추가했어요');
+  });
+
+  /* 필터 */
+  $$('.filter').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.filter = b.getAttribute('data-filter');
+      $$('.filter').forEach(function (x) { x.classList.toggle('active', x === b); });
+      renderJournal();
+    });
+  });
+
+  /* 백업 / 복원 */
+  $('#exportBtn').addEventListener('click', function () {
+    var payload = {
+      app: 'stock-helper',
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      candidates: state.candidates,
+      trades: state.trades
+    };
+    try {
+      var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = '매매일지_백업_' + todayISO() + '.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+      toast('백업 파일을 저장했어요');
+    } catch (e) {
+      toast('백업 저장에 실패했어요');
+    }
+  });
+
+  $('#importBtn').addEventListener('click', function () { $('#importFile').click(); });
+
+  $('#importFile').addEventListener('change', function (e) {
+    var file = e.target.files && e.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var data = JSON.parse(String(reader.result));
+        var added = 0;
+        if (data && Array.isArray(data.trades)) {
+          var known = {};
+          state.trades.forEach(function (t) { known[t.id] = true; });
+          data.trades.forEach(function (t) {
+            if (!t || !t.id || known[t.id]) return;
+            if (!isFinite(num(t.entry)) || num(t.entry) <= 0) return;
+            state.trades.push(t);
+            known[t.id] = true;
+            added++;
+          });
+          save(LS_TRADE, state.trades);
+        }
+        if (data && Array.isArray(data.candidates) && data.candidates.length) {
+          var cands = [];
+          data.candidates.forEach(function (c, i) {
+            var n = normalizeCandidate(c, i);
+            if (n) cands.push(n);
+          });
+          if (cands.length) { state.candidates = cands; save(LS_CAND, state.candidates); renderCandidates(); }
+        }
+        renderJournal();
+        toast(added ? added + '건 불러왔어요' : '새로 추가할 기록이 없어요');
+      } catch (err) {
+        toast('파일을 읽을 수 없어요 (JSON 확인)');
+      }
+      e.target.value = '';
+    };
+    reader.readAsText(file);
+  });
+
+  /* ============ data/picks.json 자동 불러오기 ============ */
+  var PICKS_URL = 'data/picks.json';
+  var remoteState = { status: 'loading', updated: '' };
+
+  function summaryText() {
+    var n = state.candidates.length;
+    if (!n) {
+      return remoteState.status === 'fail'
+        ? '자동 불러오기 실패 — 붙여넣기로 채워보세요'
+        : '등록된 종목이 없어요';
+    }
+    var parts = [n + '개 종목'];
+    if (remoteState.status === 'ok') parts.push(remoteState.updated ? '업데이트 ' + remoteState.updated : '최신 데이터 자동 반영');
+    else if (remoteState.status === 'paste') parts.push('붙여넣은 데이터');
+    else if (remoteState.status === 'fail') parts.push('자동 불러오기 실패 · 붙여넣기 사용');
+    parts.push('카드를 눌러 계산으로');
+    return parts.join(' · ');
+  }
+
+  function picksToArray(data) {
+    if (Array.isArray(data)) return data;
+    if (data && Array.isArray(data.picks)) return data.picks;
+    if (data && Array.isArray(data.candidates)) return data.candidates;
+    return [];
+  }
+
+  function loadPicks() {
+    if (typeof fetch !== 'function') { remoteState = { status: 'fail', updated: '' }; return; }
+    var url = PICKS_URL + '?t=' + Date.now();
+    fetch(url, { cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        var list = picksToArray(data);
+        var mapped = [];
+        for (var i = 0; i < list.length; i++) {
+          var c = normalizeCandidate(list[i], i);
+          if (c) mapped.push(c);
+        }
+        if (!mapped.length) throw new Error('empty');
+        state.candidates = mapped;
+        save(LS_CAND, state.candidates);
+        var label = data && (data.updatedLabel || data.updatedAt) ? String(data.updatedLabel || data.updatedAt) : '';
+        remoteState = { status: 'ok', updated: label };
+        renderCandidates();
+      })
+      .catch(function () {
+        remoteState = { status: 'fail', updated: '' };
+        if (state.candidates.length) renderCandidates();
+      });
+  }
+
+  /* ============ 초기화 ============ */
+  function init() {
+    var stored = load(LS_CAND, null);
+    if (Array.isArray(stored)) {
+      state.candidates = stored.map(function (c, i) { return normalizeCandidate(c, i); }).filter(Boolean);
+    } else {
+      state.candidates = SAMPLE.map(function (c, i) { return normalizeCandidate(c, i); }).filter(Boolean);
+      save(LS_CAND, state.candidates);
+    }
+
+    var trades = load(LS_TRADE, []);
+    state.trades = Array.isArray(trades) ? trades.filter(function (t) { return t && t.id && t.entry; }) : [];
+
+    // 계산기 복원
+    var saved = load(LS_CALC, null);
+    if (saved && typeof saved === 'object' && isFinite(num(saved.entry)) && num(saved.entry) > 0) {
+      $('#cName').value = saved.name || '';
+      $('#cAmount').value = fmt(num(saved.amount) || 3000000);
+      $('#cEntry').value = fmt(num(saved.entry));
+      $('#cStop').value = isFinite(num(saved.stopPct)) ? num(saved.stopPct) : -3;
+      $('#cTarget').value = isFinite(num(saved.targetPct)) ? num(saved.targetPct) : 6;
+      $('#cFee').checked = saved.fee !== false;
+    } else if (state.candidates.length) {
+      var first = state.candidates[0];
+      $('#cName').value = first.name || '';
+      $('#cEntry').value = fmt(first.buy);
+      $('#cStop').value = isFinite(first.stopPct) && first.stopPct ? Math.round(first.stopPct) : -3;
+      $('#cTarget').value = isFinite(first.target1Pct) && first.target1Pct ? Math.round(first.target1Pct) : 6;
+    }
+
+    syncPresets();
+    markAmountQuick();
+    compute();
+    renderCandidates();
+    renderJournal();
+    initMini();
+    loadPicks();
+
+    $('#jDate').value = todayISO();
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
