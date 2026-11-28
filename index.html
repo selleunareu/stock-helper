@@ -174,9 +174,8 @@
   .basis-sr{display:flex;gap:6px;flex-wrap:wrap}
   .basis-sr span{font-size:11px;font-weight:800;border-radius:7px;padding:3px 7px;background:#fff;border:1px solid var(--line);font-variant-numeric:tabular-nums}
   .basis-sum{margin:0;padding:11px 14px 3px;font-size:12.5px;line-height:1.52;color:#333D4B;font-weight:600;letter-spacing:-.01em}
-  .basis-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);margin-top:10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  @media (max-width:430px){.basis-stats{grid-template-columns:repeat(2,1fr)}}
-  .basis-stat{background:#fff;padding:9px 6px}
+  .basis-stats{display:flex;flex-wrap:wrap;gap:1px;background:var(--line);margin-top:10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .basis-stat{background:#fff;padding:9px 6px;flex:1 1 0;min-width:74px;text-align:center}
   .basis-stat .k{display:block;font-size:10.5px;font-weight:700;color:var(--muted);margin-bottom:2px;letter-spacing:-.01em}
   .basis-stat .v{font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
   .basis-rows{padding:3px 14px 5px}
@@ -1193,7 +1192,7 @@
 
     return '<div class="basis">' +
       '<div class="basis-head">' +
-        '<span class="t">📐 <b>가격 근거</b><span class="lbl-src">왜 이 가격인가</span></span>' +
+        '<span class="t">📐 <b>가격 근거</b></span>' +
         (sr ? '<span class="basis-sr">' + sr + '</span>' : '') +
       '</div>' +
       (b.summary ? '<p class="basis-sum">' + esc(b.summary) + '</p>' : '') +
@@ -1291,9 +1290,9 @@
     $('#cName').value = c.name || '';
     $('#cEntry').value = fmt(c.buy);
     var sp = isFinite(c.stopPct) && c.stopPct !== 0 ? c.stopPct : -3;
-    $('#cStop').value = Math.round(sp);
+    $('#cStop').value = Math.round(sp * 10) / 10;
     var tp = isFinite(c.target1Pct) && c.target1Pct !== 0 ? c.target1Pct : 6;
-    $('#cTarget').value = Math.round(tp);
+    $('#cTarget').value = Math.round(tp * 10) / 10;
     syncPresets();
     compute();
     saveCalc();
