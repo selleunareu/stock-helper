@@ -368,6 +368,33 @@ body.sheet-open .toast{bottom:auto;top:calc(68px + env(safe-area-inset-top));}
 .feed-btn b{font-size:9px;color:#8a4a1a;}
 .feed-btn[hidden]{display:none;}
 
+/* ── 축사 먹이 3종 (🌾 건초 · 🥣 사료 · 🍵 녹차) ── */
+.feed-box{position:relative;margin:2px 0 8px;padding:7px 8px 8px;background:#f3e3bd;border:2px solid #b98d4e;box-shadow:inset 0 0 0 1px #fff6dc;}
+.feed-fx-layer{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:visible;}
+.feed-fx-layer i{position:absolute;font-style:normal;font-size:14px;line-height:1;opacity:0;animation:feedFly .95s ease-out forwards;text-shadow:0 1px 0 rgba(255,255,255,.7);}
+.feed-fx-tag{position:absolute;left:50%;top:44%;padding:2px 8px;font-size:11.5px;line-height:1.25;color:#1f5a12;background:#fffbe6;border:2px solid #1c0f0a;box-shadow:0 2px 0 #1c0f0a;white-space:nowrap;opacity:0;animation:feedTag 1.1s ease-out forwards;}
+@keyframes feedFly{0%{opacity:0;transform:translate(-50%,6px) scale(.6);}18%{opacity:1;transform:translate(-50%,-4px) scale(1.15);}100%{opacity:0;transform:translate(-50%,-44px) scale(1);}}
+@keyframes feedTag{0%{opacity:0;transform:translate(-50%,4px) scale(.7);}15%{opacity:1;transform:translate(-50%,-10px) scale(1.08);}72%{opacity:1;transform:translate(-50%,-34px) scale(1);}100%{opacity:0;transform:translate(-50%,-48px) scale(.95);}}
+.feed-box-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2px 6px;margin-bottom:5px;font-size:10.5px;line-height:1.35;color:#5b3a22;}
+.feed-box-head b{font-size:11px;color:#3a2418;}
+.feed-box-head span{font-weight:normal;color:#8a4a1a;font-size:10px;}
+.feed-row{display:flex;gap:6px;align-items:stretch;}
+.feed-opt{flex:1 1 0;min-width:0;min-height:58px;padding:5px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:2px solid #1c0f0a;border-radius:0;box-shadow:0 3px 0 #1c0f0a;cursor:pointer;color:#3a2418;line-height:1.2;touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
+.feed-opt .fo-name{font-size:11.5px;font-weight:bold;white-space:nowrap;}
+.feed-opt .fo-cost{font-size:10px;font-weight:bold;color:#8a4a1a;white-space:nowrap;}
+.feed-opt .fo-eff{font-size:9.5px;font-weight:bold;color:#2f6a1c;white-space:nowrap;}
+.feed-opt.hay{background:linear-gradient(180deg,#fff6d6 0%,#f3dd9a 100%);}
+.feed-opt.feed{background:linear-gradient(180deg,#ffe9c4 0%,#f3c97e 100%);}
+.feed-opt.tea{background:linear-gradient(180deg,#e9f6d8 0%,#bfe39a 100%);box-shadow:0 3px 0 #2e5a18;}
+.feed-opt.tea .fo-eff{color:#1f5a12;}
+.feed-opt:active{transform:translateY(2px);box-shadow:0 1px 0 #1c0f0a;}
+.feed-opt.short{filter:grayscale(.6) brightness(.9);}
+.feed-crop{width:100%;margin-top:6px;min-height:44px;padding:5px 8px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 5px;font-size:10.5px;line-height:1.25;color:#3a2418;background:#fbf0d2;border:2px dashed #8a5a34;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.feed-crop b{font-size:10px;color:#8a4a1a;}
+.feed-crop:active{transform:translateY(1px);}
+.barn-card.feed-focus{animation:feedFocus 1s ease-out 2;}
+@keyframes feedFocus{0%{box-shadow:0 3px 0 #c9a45f,0 0 0 0 rgba(255,190,60,.95);}45%{box-shadow:0 3px 0 #c9a45f,0 0 0 5px rgba(255,190,60,.8);}100%{box-shadow:0 3px 0 #c9a45f,0 0 0 0 rgba(255,190,60,0);}}
+
 /* ── 축사 관리 시트 ── */
 .barn-card{padding:9px 10px;margin-bottom:10px;background:#fbf0d2;border:2px solid #8a5a34;box-shadow:0 3px 0 #c9a45f;}
 .barn-card.locked{filter:grayscale(.55) brightness(.94);}
@@ -405,6 +432,11 @@ body.sheet-open .toast{bottom:auto;top:calc(68px + env(safe-area-inset-top));}
   .seed-chip{min-width:78px;padding:4px 6px 4px 4px;}
   .dock-btn{font-size:10px;gap:1px;padding:3px 1px;}
   .dock-btn .di{width:16px;height:16px;}
+  .feed-opt{min-height:54px;padding:4px 1px;gap:0;}
+  .feed-opt .fo-name{font-size:10.5px;}
+  .feed-opt .fo-cost{font-size:9.5px;}
+  .feed-opt .fo-eff{font-size:8.5px;}
+  .feed-crop{font-size:10px;padding:4px 6px;}
 }
 </style>
 <style id="bf-gate-style">
@@ -656,9 +688,9 @@ html.bf-locked .bf-lock,.bf-lock.bf-show{display:flex;}
       <button type="button" class="lot-btn locked" id="lotChicken" data-lot="chicken">🔒 Lv.10</button>
       <button type="button" class="lot-btn locked" id="lotDuck" data-lot="duck">🔒 Lv.13</button>
       <button type="button" class="lot-btn locked" id="lotQuail" data-lot="quail">🔒 Lv.16</button>
-      <button type="button" class="feed-btn" id="feedChicken" data-feed="chicken" hidden><span>🍚 먹이</span><b>-15초</b></button>
-      <button type="button" class="feed-btn" id="feedDuck" data-feed="duck" hidden><span>🍚 먹이</span><b>-15초</b></button>
-      <button type="button" class="feed-btn" id="feedQuail" data-feed="quail" hidden><span>🍚 먹이</span><b>-15초</b></button>
+      <button type="button" class="feed-btn" id="feedChicken" data-feed="chicken" hidden aria-label="꼬꼬 닭장에 먹이 3종 주기 — 누르면 먹이를 고르는 창이 열려요"><span>🍽 먹이</span><b>3종 고르기</b></button>
+      <button type="button" class="feed-btn" id="feedDuck" data-feed="duck" hidden aria-label="뒤뚱 오리집에 먹이 3종 주기 — 누르면 먹이를 고르는 창이 열려요"><span>🍽 먹이</span><b>3종 고르기</b></button>
+      <button type="button" class="feed-btn" id="feedQuail" data-feed="quail" hidden aria-label="콩콩 메추리집에 먹이 3종 주기 — 누르면 먹이를 고르는 창이 열려요"><span>🍽 먹이</span><b>3종 고르기</b></button>
     </div>
 
     <div class="rb-bubble" id="rbBubble" role="status"></div>
@@ -1173,6 +1205,7 @@ function loadState(){
       if (typeof bms.at === 'number' && isFinite(bms.at) && bms.at > 0) bmd.at = bms.at;
       if (typeof bms.extra === 'number' && isFinite(bms.extra)) bmd.extra = Math.min(bmdef.adultMax - 1, Math.max(0, Math.floor(bms.extra)));
       if (typeof bms.petAt === 'number' && isFinite(bms.petAt)) bmd.petAt = bms.petAt;
+      if (typeof bms.xpBonus === 'number' && isFinite(bms.xpBonus)) bmd.xpBonus = Math.min(99, Math.max(0, Math.floor(bms.xpBonus)));
       if (Array.isArray(bms.inc)) {
         for (var bii = 0; bii < bms.inc.length && bmd.inc.length < INC_SLOTS; bii++) {
           var bie = bms.inc[bii];
@@ -3257,6 +3290,13 @@ function heartBurst(x, y){
       0.8, i % 2 ? '#f4a8bb' : '#ff7d9c', 3);
   }
 }
+/* 🍵 녹차: 반짝이는 연초록 잎 + 연한 녹차빛 파티클 */
+function leafBurst(x, y){
+  for (var i = 0; i < 14; i++){
+    addPart(x + (Math.random() * 30 - 15), y + (Math.random() * 14 - 7), Math.random() * 46 - 23, -34 - Math.random() * 34, 110,
+      0.75 + Math.random() * 0.35, ['#9be36a', '#63c24e', '#d9f7a8', '#fff6b0'][i % 4], i % 3 === 0 ? 3 : 2);
+  }
+}
 
 /* ═══════════════ 토끼: 축 처진 귀 롭이어가 마당을 걷는다 ═══════════════ */
 var RB = {
@@ -4248,7 +4288,15 @@ function onPlotTap(i){
    · 새끼는 바로 팔거나 먹이를 주고 키워 어른으로 판매 / 축사에 두기
    ═══════════════════════════════════════════════════════════════ */
 var INC_MS = 45000, GROW_MS = 60000, INC_SLOTS = 2, BABY_MAX = 12;
-var FEED_MS = 15000, PET_MS = 5000, PET_CD = 20000, FEED_COIN = 8;
+var PET_MS = 5000, PET_CD = 20000;
+/* 먹이 3종: 가격·효과 차등 (시간 단축 + 녹차는 다음 알/성장 XP 보너스) */
+var FEEDS = {
+  hay:  { key:'hay',  emoji:'🌾', name:'건초', coin:8,  ms:12000, xp:0, cls:'hay',  tip:'가성비 기본' },
+  feed: { key:'feed', emoji:'🥣', name:'사료', coin:20, ms:30000, xp:0, cls:'feed', tip:'든든한 중급' },
+  tea:  { key:'tea',  emoji:'🍵', name:'녹차', coin:45, ms:60000, xp:5, cls:'tea',  tip:'프리미엄 · 다음 알/성장 XP +5' }
+};
+var FEED_KEYS = ['hay', 'feed', 'tea'];
+var FEED_CROP_MS = 12000;   /* 창고 작물 1개로 대신 주기 (-12초) */
 var BARNS = {
   chicken: { key:'chicken', upKey:'coop', item:'egg', questId:'egg2', lv:10, cost:300, ms:40000,
              name:'꼬꼬 닭장', emoji:'🐔', animal:'닭', babyName:'병아리', babyEmoji:'🐣', adultEmoji:'🐔',
@@ -4282,9 +4330,9 @@ var barnBg = document.createElement('canvas');
 
 function freshBarn(){
   return {
-    chicken: { at: 0, extra: 0, inc: [], babies: [], petAt: 0 },
-    duck:    { at: 0, extra: 0, inc: [], babies: [], petAt: 0 },
-    quail:   { at: 0, extra: 0, inc: [], babies: [], petAt: 0 }
+    chicken: { at: 0, extra: 0, inc: [], babies: [], petAt: 0, xpBonus: 0 },
+    duck:    { at: 0, extra: 0, inc: [], babies: [], petAt: 0, xpBonus: 0 },
+    quail:   { at: 0, extra: 0, inc: [], babies: [], petAt: 0, xpBonus: 0 }
   };
 }
 function barnOfItem(item){
@@ -4353,6 +4401,8 @@ function processBarn(now, quiet){
       if (!b.g && b.growAt <= now){
         b.g = 1; changed = true;
         msgs.push(B.babyEmoji + ' ' + B.babyName + '이(가) 어른 ' + B.animal + '이 되었어요! 축사에 두거나 팔 수 있어요!');
+        var gx = takeBarnXpBonus(key);   /* 🍵 녹차 보너스: 다음 성장 XP에 합산 */
+        if (gx > 0){ addXp(gx); save.xp(); msgs.push('🍵 녹차 보너스! ' + B.babyName + ' 성장 XP +' + gx); }
         if (!quiet){ SFX.ready(); sparkleBurst(L.nestX, L.houseY - 20, 10); }
       }
     }
@@ -4388,48 +4438,133 @@ function hasRunningTimer(key){
   for (var j = 0; j < st.babies.length; j++) if (!st.babies[j].g && st.babies[j].growAt > now) return true;
   return false;
 }
-/* 먹이 값: 가진 작물 1개(값싼 것부터) → 없으면 코인 8개 */
-function feedCost(){
+/* 작물 먹이: 가진 작물 1개(값싼 것부터) → 건초 대신 -12초 */
+function feedCostCrop(){
   for (var i = 0; i < CROP_KEYS.length; i++){
     var k = CROP_KEYS[i];
     if ((state.inv[k] || 0) > 0) return { type: 'crop', key: k, text: CROPS[k].emoji + ' ' + CROPS[k].name + ' 1개' };
   }
-  if (state.coins >= FEED_COIN) return { type: 'coin', amount: FEED_COIN, text: '🪙 ' + FEED_COIN };
   return null;
 }
-function feedBarn(key, btn){
+/* 🍵 녹차 보너스: 대기 중인 XP 보너스 조회·소진 */
+function barnXpBonus(key){ return (state.barn[key] && state.barn[key].xpBonus) ? state.barn[key].xpBonus : 0; }
+function takeBarnXpBonus(key){
+  var b = barnXpBonus(key);
+  if (b > 0) state.barn[key].xpBonus = 0;
+  return b;
+}
+/* 먹이 주기: kind = 'hay' | 'feed' | 'tea' | 'crop' */
+function feedBarn(key, kind, btn){
   if (!barnBuilt(key)) return;
   var B = BARNS[key], L = BARN_LOT[key], now = Date.now();
+  kind = kind || 'hay';
+  var F = FEEDS[kind] || null;
+  if (!F && kind !== 'crop'){ kind = 'hay'; F = FEEDS.hay; }
   if (!hasRunningTimer(key)){
     SFX.error();
     toast(B.emoji + ' ' + B.name + ' — 지금은 줄 수 있는 시간이 없어요' + (barnAdults(key) < 2 ? ' (성체가 2마리 이상이면 알을 낳아요!)' : ''), 2000);
     return;
   }
-  var cost = feedCost();
-  if (!cost){
-    SFX.error();
-    toast('먹이로 줄 작물이 없고 코인도 ' + FEED_COIN + '개보다 적어요 🪙 — 작물 하나 또는 코인 ' + FEED_COIN + '개가 필요해요', 2100);
-    return;
-  }
-  if (cost.type === 'crop'){
-    state.inv[cost.key]--;
-    if (state.inv[cost.key] <= 0) delete state.inv[cost.key];
-    save.inv();
-  } else {
-    state.coins -= FEED_COIN;
+  var costText, ms, xpGain = 0;
+  if (F){
+    if (state.coins < F.coin){
+      SFX.error();
+      toast(B.emoji + ' ' + B.name + '에 ' + F.emoji + ' ' + F.name + '을(를) 주려면 코인이 ' + (F.coin - state.coins) + '개 더 필요해요 🪙 (' + F.coin + '🪙 · ' + F.tip + ')', 2200);
+      return;
+    }
+    state.coins -= F.coin;
     save.coins();
+    costText = F.emoji + ' ' + F.name + ' ' + F.coin + '🪙';
+    ms = F.ms;
+    xpGain = F.xp || 0;
+  } else {
+    var cc = feedCostCrop();
+    if (!cc){
+      SFX.error();
+      toast(B.emoji + ' ' + B.name + ' — 먹이로 줄 작물이 없어요 🧺 건초 8🪙부터 시작해 보세요', 2100);
+      return;
+    }
+    state.inv[cc.key]--;
+    if (state.inv[cc.key] <= 0) delete state.inv[cc.key];
+    save.inv();
+    costText = cc.text;
+    ms = FEED_CROP_MS;
   }
-  reduceBarnTimers(key, FEED_MS);
+  reduceBarnTimers(key, ms);
+  if (xpGain > 0){
+    state.barn[key].xpBonus = Math.min(99, (state.barn[key].xpBonus || 0) + xpGain);
+  }
   barnSave(key);
   processBarn(now);
   SFX.harvest();
+  if (xpGain > 0) setTimeout(function(){ SFX.ready(); }, 130);
   var sc = vToScreen(L.bx, 196);
-  floatText(sc.x, sc.y - 20, '🤍 -15초', 'green');
-  if (PAGE === 'barn') heartBurst(L.bx, 188);
-  rabbitSay('냠냠~ -15초 🤍', 1400);
+  var sec = Math.round(ms / 1000);
+  if (kind === 'tea'){
+    floatText(sc.x, sc.y - 20, '🍵 -' + sec + '초', 'green');
+    floatText(sc.x, sc.y - 2, 'XP +' + xpGain + ' 보너스!', 'xp small', 150, 1100);
+    if (PAGE === 'barn'){ leafBurst(L.bx, 186); heartBurst(L.bx, 180); }
+    rabbitSay('녹차 한 잔~ -' + sec + '초 🍵💚', 1500);
+    toast(B.emoji + ' ' + B.name + '에 🍵 녹차를 줬어요! (' + costText + ') → 남은 시간 -' + sec + '초 · 다음 알/성장 XP +' + xpGain + ' 보너스!', 2400);
+  } else if (kind === 'feed'){
+    floatText(sc.x, sc.y - 20, '🥣 -' + sec + '초', 'green');
+    if (PAGE === 'barn') heartBurst(L.bx, 188);
+    rabbitSay('냠냠~ -' + sec + '초 🥣', 1400);
+    toast(B.emoji + ' ' + B.name + '에 🥣 사료를 줬어요! (' + costText + ') → 남은 시간 -' + sec + '초', 1900);
+  } else {
+    floatText(sc.x, sc.y - 20, (F ? '🌾' : '🧺') + ' -' + sec + '초', 'green');
+    if (PAGE === 'barn') heartBurst(L.bx, 188);
+    rabbitSay('냠냠~ -' + sec + '초 🤍', 1400);
+    toast(B.emoji + ' ' + B.name + '에 ' + (F ? '🌾 건초' : '작물') + '를 줬어요! (' + costText + ') → 남은 시간 -' + sec + '초', 1900);
+  }
   refreshAll();
   renderBarnUI();
-  toast(B.emoji + ' ' + B.name + '에 먹이를 줬어요! (' + cost.text + ') → 남은 시간 -15초', 1900);
+  if (state.sheet === 'barn'){
+    tickBarnSheet(Date.now());
+    sheetFeedFx(key, kind, F, sec);
+  }
+}
+/* 먹이를 준 직후 시트 카드 위에 뜨는 잎·하트·효과 배지 (녹차는 초록 잎+하트) */
+function sheetFeedFx(key, kind, F, sec){
+  var box = document.querySelector('[data-feedbox="' + key + '"]');
+  if (!box) return;
+  var old = box.querySelector('.feed-fx-layer');
+  if (old && old.parentNode) old.parentNode.removeChild(old);
+  var layer = document.createElement('div');
+  layer.className = 'feed-fx-layer';
+  var icons = kind === 'tea' ? ['🍃', '✨', '💚', '🍃', '✨', '🍵'] : (kind === 'feed' ? ['🥣', '✨', '🧡', '✨'] : ['🌾', '🤍', '✨', '🤍']);
+  for (var i = 0; i < icons.length; i++){
+    var s = document.createElement('i');
+    s.textContent = icons[i];
+    s.style.left = (14 + i * (72 / Math.max(1, icons.length - 1))) + '%';
+    s.style.top = (kind === 'tea' ? 24 : 34) + '%';
+    s.style.animationDelay = (i * 50) + 'ms';
+    if (kind === 'tea' && i % 2 === 0) s.style.fontSize = '17px';
+    layer.appendChild(s);
+  }
+  var tag = document.createElement('b');
+  tag.className = 'feed-fx-tag';
+  tag.textContent = kind === 'tea' ? ('🍵 -' + sec + '초 · XP +' + (F ? F.xp : 5))
+    : kind === 'feed' ? ('🥣 -' + sec + '초')
+    : (kind === 'crop' ? ('🧺 -' + sec + '초') : ('🌾 -' + sec + '초'));
+  layer.appendChild(tag);
+  box.appendChild(layer);
+  setTimeout(function(){ if (layer.parentNode) layer.parentNode.removeChild(layer); }, 1700);
+}
+/* 캔버스 마당 먹이 버튼 → 해당 축사 카드의 먹이 3종으로 바로 열기 */
+function openBarnFeedSheet(key){
+  openSheet('barn');
+  setTimeout(function(){
+    var card = document.getElementById('barnCard-' + key);
+    var body = document.getElementById('sheetBody');
+    if (!card || !body) return;
+    var top = card.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop - 6;
+    body.scrollTop = Math.max(0, top);
+    card.classList.remove('feed-focus');
+    void card.offsetWidth;
+    card.classList.add('feed-focus');
+    setTimeout(function(){ card.classList.remove('feed-focus'); }, 2400);
+  }, 40);
 }
 /* 무료 쓰다듬기: 20초에 한 번, 이 축사의 남은 시간 -5초 */
 function petBarn(key){
@@ -4479,25 +4614,29 @@ function harvestBarn(key){
   barnSetAt(key, now + barnLayMs(key));
   state.stats.eggs = (state.stats.eggs || 0) + 1;
   var sc = vToScreen(L.nestX, L.nestY - 12);
+  var bonusXp = takeBarnXpBonus(key);          /* 🍵 녹차 보너스: 다음 알 주기 XP에 합산 */
+  var gainXp = B.xp + bonusXp;
+  var xpFloat = 'XP +' + gainXp + (bonusXp ? ' 🍵' : '');
+  var bonusMsg = bonusXp ? ' · 🍵 녹차 보너스 XP +' + bonusXp + '!' : '';
   if (state.autosell){
     var gain = sellPrice(item);
     state.coins += gain;
     state.stats.earned = (state.stats.earned || 0) + gain;
-    addXp(B.xp);
+    addXp(gainXp);
     SFX.harvest();
     setTimeout(function(){ SFX.coin(); }, 140);
     floatText(sc.x, sc.y - 8, '+' + gain + '🪙', 'gold');
-    floatText(sc.x, sc.y + 12, 'XP +' + B.xp, 'xp small', 140);
-    toast(CROPS[item].name + '을 주워서 바로 팔았어요! 🥚 +' + gain + '🪙', 2000);
+    floatText(sc.x, sc.y + 12, xpFloat, 'xp small', 140);
+    toast(CROPS[item].name + '을 주워서 바로 팔았어요! 🥚 +' + gain + '🪙' + bonusMsg, 2000);
   } else {
     state.inv[item] = (state.inv[item] || 0) + 1;
-    addXp(B.xp);
+    addXp(gainXp);
     SFX.harvest();
     setTimeout(function(){ SFX.coin(); }, 140);
     floatText(sc.x, sc.y - 8, '+1 🥚', 'green');
-    floatText(sc.x, sc.y + 12, 'XP +' + B.xp, 'xp small', 140);
+    floatText(sc.x, sc.y + 12, xpFloat, 'xp small', 140);
     pulseBadge();
-    toast(CROPS[item].name + '을 주웠어요! 🥚 창고에서 팔거나 손님 주문에 내고, 🐔 축사 관리에서 부화시킬 수 있어요', 2300);
+    toast(CROPS[item].name + '을 주웠어요! 🥚 창고에서 팔거나 손님 주문에 내고, 🐔 축사 관리에서 부화시킬 수 있어요' + bonusMsg, 2300);
   }
   sparkleBurst(L.nestX, L.nestY - 10, 6);
   save.coop(); save.barn(); save.inv(); save.coins(); save.xp(); save.stats();
@@ -4667,11 +4806,25 @@ function barnSheetHTML(){
       html += '<div class="q-bar" aria-hidden="true"><i data-cdbar="lay:' + key + '" style="width:' + (cdInfo('lay:' + key, now) ? cdInfo('lay:' + key, now).pct : 0) + '%"></i></div>';
       html += '<p class="bc-line" style="margin-top:5px">알 주기: 성체 ' + adults + '마리 → ' + (barnLayMs(key) / 1000) + '초마다 1개 (2마리 기준 ' + (B.ms / 1000) + '초 · 성체가 많을수록 빨라져요)</p>';
     }
-    var used = feedCost();
     var cool = st.petAt ? Math.max(0, Math.ceil((PET_CD - (now - st.petAt)) / 1000)) : 0;
+    var cc = feedCostCrop();
+    var pendingXp = st.xpBonus || 0;
+    var running = hasRunningTimer(key);
+    html += '<div class="feed-box" data-feedbox="' + key + '">';
+    html += '<div class="feed-box-head"><b>먹이 주기</b><span>' + (running ? '남은 시간을 줄여요' : (adults < 2 ? '성체 2마리부터 알 타이머가 생겨요' : '지금은 줄 타이머가 없어요')) + (pendingXp > 0 ? ' · 🍵 XP +' + pendingXp + ' 대기' : '') + '</span></div>';
+    html += '<div class="feed-row">';
+    for (var fi = 0; fi < FEED_KEYS.length; fi++){
+      var FK = FEED_KEYS[fi], F = FEEDS[FK], shortC = state.coins < F.coin;
+      html += '<button type="button" class="feed-opt ' + F.cls + (shortC ? ' short' : '') + '" data-barnfeed="' + key + '" data-feedkind="' + FK + '" aria-label="' + F.name + ' ' + F.coin + '코인, ' + (F.ms / 1000) + '초 단축' + (F.xp ? ', 다음 알과 성장 XP ' + F.xp + ' 보너스' : '') + '">' +
+        '<span class="fo-name">' + F.emoji + ' ' + F.name + '</span>' +
+        '<span class="fo-cost">' + F.coin + '🪙</span>' +
+        '<span class="fo-eff">-' + (F.ms / 1000) + '초' + (F.xp ? ' · XP+' + F.xp : '') + '</span></button>';
+    }
+    html += '</div>';
+    if (cc) html += '<button type="button" class="feed-crop" data-barnfeed="' + key + '" data-feedkind="crop">🧺 작물 1개로 먹이 주기 <b>' + cc.text + ' → -' + (FEED_CROP_MS / 1000) + '초</b></button>';
+    html += '</div>';
     html += '<div class="bc-actions">';
     if (adults >= 2 && now >= barnAt(key)) html += '<button type="button" class="mini-btn primary" data-harvest="' + key + '">🥚 ' + eggName + ' 줍기</button>';
-    html += '<button type="button" class="mini-btn" data-barnfeed="' + key + '">🍚 먹이 주기 -15초 <b>' + (used ? used.text : '재료 없음') + '</b></button>';
     html += '<button type="button" class="mini-btn" data-barnpet="' + key + '">🤚 쓰다듬기 -5초 <b>' + (cool > 0 ? cool + '초 뒤' : '무료') + '</b></button>';
     if (adults < B.adultMax) html += '<button type="button" class="mini-btn" data-barnadopt="' + key + '">' + B.adultEmoji + ' 성체 1마리 더 <b>' + fmt(B.adultBuy) + coinIco() + '</b></button>';
     html += '</div>';
@@ -4777,7 +4930,7 @@ function renderBarnUI(){
     }
     var fb = document.getElementById(FEED_IDS[key]);
     if (fb){
-      var show = barnBuilt(key) && barnAdults(key) >= 2 && now < barnAt(key);
+      var show = barnBuilt(key) && hasRunningTimer(key);
       if (fb.hidden === show) fb.hidden = !show;
     }
   }
@@ -6128,7 +6281,7 @@ function bindEvents(){
     var t = e.target.closest ? e.target.closest('button') : null;
     if (!t) return;
     if (t.dataset.lot) { onBarnLotTap(t.dataset.lot, true); return; }
-    if (t.dataset.feed) { feedBarn(t.dataset.feed, t); return; }
+    if (t.dataset.feed) { openBarnFeedSheet(t.dataset.feed); return; }
   });
 
   /* 농장 캔버스 터치: pointerup 좌표로 밭 24칸 · 오브젝트 · 잡초 · 축사 터 판별 */
@@ -6168,7 +6321,7 @@ function bindEvents(){
     var upBtn = t.closest ? t.closest('[data-up]') : null;
     if (upBtn) { buyUpgrade(upBtn.dataset.up); return; }
     var bfBtn = t.closest ? t.closest('[data-barnfeed]') : null;
-    if (bfBtn) { feedBarn(bfBtn.dataset.barnfeed, bfBtn); return; }
+    if (bfBtn) { feedBarn(bfBtn.dataset.barnfeed, bfBtn.dataset.feedkind || 'hay', bfBtn); return; }
     var bpBtn = t.closest ? t.closest('[data-barnpet]') : null;
     if (bpBtn) { petBarn(bpBtn.dataset.barnpet); return; }
     var bbBtn = t.closest ? t.closest('[data-barnbuild]') : null;
