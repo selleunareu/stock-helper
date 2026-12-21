@@ -468,10 +468,10 @@ html.bf-locked .bf-lock,.bf-lock.bf-show{display:flex;}
 @media (prefers-reduced-motion:reduce){.bf-lock-card.bf-shake{animation:none}.bf-lock.bf-opening{transition:none}}
 
 /* ═══════════════ 내 토끼 이름 정하기 팝업 (첫 접속 1회 · 간판을 누르면 이름 바꾸기) ═══════════════ */
-.bf-name{position:fixed;inset:0;z-index:9998;display:none;align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));background:rgba(16,10,7,.78);font-family:'Galmuri11','Press Start 2P',monospace,sans-serif;color:#fff3d6;-webkit-user-select:none;user-select:none;}
+.bf-name{position:fixed;inset:0;z-index:9998;display:none;align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));background:rgba(16,10,7,.78);font-family:'Galmuri11','Press Start 2P',monospace,sans-serif;color:#fff3d6;-webkit-user-select:none;user-select:none;overflow-y:auto;-webkit-overflow-scrolling:touch;}
 .bf-name.bf-show{display:flex;}
 .bf-name.bf-closing{opacity:0;pointer-events:none;transition:opacity .28s ease;}
-.bf-name-card{position:relative;width:min(100%,340px);display:flex;flex-direction:column;align-items:center;padding:22px 22px 18px;background:#5b3d30;border:3px solid #1c0f0a;box-shadow:0 0 0 3px #c9a45f,0 7px 0 3px #1c0f0a,inset 0 2px 0 #8a5a34,inset 0 -2px 0 #3e2414;text-align:center;animation:bfNameIn .26s ease-out;}
+.bf-name-card{position:relative;width:min(100%,340px);margin:auto;display:flex;flex-direction:column;align-items:center;padding:22px 22px 18px;background:#5b3d30;border:3px solid #1c0f0a;box-shadow:0 0 0 3px #c9a45f,0 7px 0 3px #1c0f0a,inset 0 2px 0 #8a5a34,inset 0 -2px 0 #3e2414;text-align:center;animation:bfNameIn .26s ease-out;}
 @keyframes bfNameIn{from{opacity:0;transform:translateY(10px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
 .bf-name-bunny{width:56px;height:56px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;font-size:32px;line-height:1;background:#f3e3bd;border:2px solid #1c0f0a;box-shadow:inset 0 0 0 2px #c9a45f,0 2px 0 #1c0f0a;}
 .bf-name-title{margin:0;font-size:17px;line-height:1.35;font-weight:700;color:#fff3d6;text-shadow:2px 2px 0 #2e1a10;word-break:keep-all;}
@@ -507,6 +507,42 @@ html.bf-locked .bf-lock,.bf-lock.bf-show{display:flex;}
 .farm-title-btn{display:flex;align-items:center;gap:4px;width:100%;min-width:0;min-height:44px;margin:-14px 0 -13px;padding:12px 0;font:inherit;color:inherit;text-align:left;text-shadow:inherit;white-space:nowrap;cursor:pointer;}
 .farm-title-txt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .farm-title-pen{flex:none;font-size:10px;font-weight:normal;opacity:.85;}
+
+/* ═══════════════ 🗑️ 농장 처음부터 초기화 (2단계 확인 팝업) ═══════════════ */
+.bf-reset-wrap{width:100%;margin-top:14px;padding-top:12px;border-top:2px dashed rgba(240,217,168,.32);}
+.bf-reset-wrap[hidden]{display:none;}
+.bf-reset-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:min(100%,220px);min-height:46px;margin:0 auto;padding:10px 14px;background:rgba(28,17,12,.55);border:2px solid #b5745a;box-shadow:0 3px 0 #1c0f0a;color:#ffcfc0;font-family:inherit;font-size:12px;font-weight:700;line-height:1.3;word-break:keep-all;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;border-radius:0;}
+.bf-reset-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #1c0f0a;}
+.bf-reset-btn:focus-visible{outline:2px solid #ffe180;outline-offset:3px;}
+.bf-reset{position:fixed;inset:0;z-index:10001;display:none;align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));background:rgba(16,10,7,.84);font-family:'Galmuri11','Press Start 2P',monospace,sans-serif;color:#fff3d6;-webkit-user-select:none;user-select:none;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+.bf-reset.bf-show{display:flex;}
+.bf-reset-card{position:relative;width:min(100%,320px);margin:auto;display:flex;flex-direction:column;align-items:center;padding:20px 20px 18px;background:#5b3d30;border:3px solid #1c0f0a;box-shadow:0 0 0 3px #c9a45f,0 7px 0 3px #1c0f0a,inset 0 2px 0 #8a5a34,inset 0 -2px 0 #3e2414;text-align:center;animation:bfNameIn .22s ease-out;}
+.bf-reset-ico{width:52px;height:52px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;font-size:28px;line-height:1;background:#f3e3bd;border:2px solid #1c0f0a;box-shadow:inset 0 0 0 2px #c9a45f,0 2px 0 #1c0f0a;}
+.bf-reset-title{margin:0 0 10px;font-size:17px;line-height:1.35;font-weight:700;color:#fff3d6;text-shadow:2px 2px 0 #2e1a10;word-break:keep-all;}
+.bf-reset-sub{margin:0 0 16px;width:100%;padding:9px 10px;background:rgba(28,17,12,.5);border:2px dashed rgba(201,164,95,.55);font-size:12px;line-height:1.6;color:#f0d9a8;text-shadow:1px 1px 0 #2e1a10;word-break:keep-all;}
+.bf-reset-actions{width:100%;display:flex;gap:10px;}
+.bf-reset-actions button{flex:1;min-height:48px;padding:10px 6px;font-family:inherit;font-size:13px;font-weight:700;line-height:1.25;border:3px solid #1c0f0a;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;border-radius:0;}
+.bf-reset-no{background:#f3e3bd;color:#3a2418;box-shadow:0 4px 0 #1c0f0a,inset 0 2px 0 rgba(255,255,255,.45);}
+.bf-reset-yes{background:#c0392b;color:#fff;text-shadow:1px 1px 0 #7a1f16;box-shadow:0 4px 0 #1c0f0a,inset 0 2px 0 rgba(255,255,255,.22),inset 0 -2px 0 rgba(80,16,10,.5);}
+.bf-reset-actions button:active{transform:translateY(3px);box-shadow:0 1px 0 #1c0f0a;}
+.bf-reset-actions button:disabled{opacity:.6;}
+.bf-reset-actions button:focus-visible{outline:2px solid #ffe180;outline-offset:3px;}
+@media (prefers-reduced-motion:reduce){.bf-reset-card{animation:none}}
+/* 짧은 화면(320×568 등)에서도 초기화 버튼까지 한 화면에 들어오도록 촘촘하게 */
+@media (max-height:620px){
+  .bf-name{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:calc(10px + env(safe-area-inset-bottom));}
+  .bf-name-card{padding:14px 16px 12px;}
+  .bf-name-title{font-size:15px;}
+  .bf-name-sub{margin:6px 0 10px;}
+  .bf-char-opt{min-height:108px;padding:6px 4px 5px;}
+  .bf-char-opt canvas{width:64px;height:64px;}
+  .bf-name-card .bf-name-form{margin-top:8px;}
+  .bf-name-input{height:48px;font-size:18px;}
+  .bf-name-preview{margin:6px 0 0;}
+  .bf-name-btn{min-height:44px;padding:8px 12px;}
+  .bf-reset-wrap{margin-top:10px;padding-top:8px;}
+  .bf-reset-btn{min-height:44px;padding:8px 12px;}
+}
 </style>
 <script id="bf-gate-script">
 (function(){
@@ -638,6 +674,22 @@ html.bf-locked .bf-lock,.bf-lock.bf-show{display:flex;}
       <button class="bf-name-btn" id="bfNameBtn" type="submit">이 이름으로 할게!</button>
       <button class="bf-name-skip" id="bfNameSkip" type="button" hidden>지금은 그만두기</button>
     </form>
+    <div class="bf-reset-wrap" id="bfResetWrap" hidden>
+      <button type="button" class="bf-reset-btn" id="bfResetBtn">🗑️ 농장 처음부터 초기화</button>
+    </div>
+  </div>
+</div>
+
+<!-- 🗑️ 농장 처음부터 초기화 확인 팝업 (2단계 확인) -->
+<div class="bf-reset" id="bfReset" role="alertdialog" aria-modal="true" aria-labelledby="bfResetTitle" aria-describedby="bfResetSub" aria-hidden="true">
+  <div class="bf-reset-card">
+    <div class="bf-reset-ico" aria-hidden="true">🗑️</div>
+    <h2 class="bf-reset-title" id="bfResetTitle">정말 처음으로 돌아가나요?</h2>
+    <p class="bf-reset-sub" id="bfResetSub">코인, 레벨, 밭, 축사 기록이 모두 지워지고 Lv.1부터 새로 시작해요.</p>
+    <div class="bf-reset-actions">
+      <button type="button" class="bf-reset-no" id="bfResetNo">아니오</button>
+      <button type="button" class="bf-reset-yes" id="bfResetYes">처음으로</button>
+    </div>
   </div>
 </div>
 
@@ -6529,6 +6581,7 @@ window.__farmToast = toast;
     if (titleEl) titleEl.textContent = first ? '내 농장 친구 정하기' : '캐릭터·이름 바꾸기';
     if (subEl) subEl.textContent = first ? '함께 농사지을 친구와 이름을 골라 주세요! (1~8글자)' : '함께할 친구와 새 이름을 골라 주세요. (1~8글자)';
     if (skip) skip.hidden = !!first;
+    if (resetWrap) resetWrap.hidden = !!first;
     input.value = first ? '' : getSavedName();
     err.textContent = '';
     input.classList.remove('bf-bad');
@@ -6582,6 +6635,53 @@ window.__farmToast = toast;
   if (editBtn) editBtn.addEventListener('click', function(){ openNameModal(false); });
   /* 상단 HUD 얼굴을 눌러도 같은 캐릭터·이름 팝업이 열린다 */
   window.__farmCharPicker = function(){ openNameModal(false); };
+
+  /* ═══ 🗑️ 농장 처음부터 초기화 — 2단계 확인 (팝업의 '처음으로'를 눌러야만 지운다) ═══ */
+  var resetWrap = document.getElementById('bfResetWrap');
+  var resetBtn = document.getElementById('bfResetBtn');
+  var resetModal = document.getElementById('bfReset');
+  var resetNo = document.getElementById('bfResetNo');
+  var resetYes = document.getElementById('bfResetYes');
+  var resetBusy = false;
+  function openResetModal(){
+    if (!resetModal || resetBusy) return;
+    resetModal.classList.add('bf-show');
+    resetModal.setAttribute('aria-hidden', 'false');
+    if (modal) { modal.setAttribute('aria-hidden', 'true'); modal.setAttribute('inert', ''); }
+    try { resetNo.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function closeResetModal(){
+    if (!resetModal || resetBusy) return;
+    resetModal.classList.remove('bf-show');
+    resetModal.setAttribute('aria-hidden', 'true');
+    if (modal && nameOpen) { modal.setAttribute('aria-hidden', 'false'); modal.removeAttribute('inert'); }
+    try { resetBtn.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function resetFarmAll(){
+    /* farm_* 저장값과 bunny_name 삭제 · 입장 통과 상태(bunny_farm_unlocked)는 유지해 바로 캐릭터·이름 정하기 팝업부터 새로 시작 */
+    try {
+      var kill = [];
+      for (var i = 0; i < window.localStorage.length; i++) {
+        var k = window.localStorage.key(i);
+        if (k && (k.indexOf('farm_') === 0 || k === NAME_KEY)) kill.push(k);
+      }
+      for (var j = 0; j < kill.length; j++) { try { window.localStorage.removeItem(kill[j]); } catch (e) {} }
+      try { window.sessionStorage.removeItem('bunny_seed'); window.sessionStorage.removeItem('farm_page'); } catch (e2) {}
+    } catch (e) {}
+    window.location.reload();
+  }
+  if (resetBtn) resetBtn.addEventListener('click', openResetModal);
+  if (resetNo) resetNo.addEventListener('click', closeResetModal);
+  if (resetYes) resetYes.addEventListener('click', function(){
+    if (resetBusy) return;
+    resetBusy = true;
+    resetYes.disabled = true;
+    resetFarmAll();
+  });
+  if (resetModal) resetModal.addEventListener('click', function(e){ if (e.target === resetModal) closeResetModal(); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && resetModal && resetModal.classList.contains('bf-show')) closeResetModal();
+  });
 
   /* 게임 시작(잠금 해제 또는 이미 해제된 채 접속) 뒤: 이름이 있으면 바로 적용, 없으면 첫 접속 캐릭터·이름 정하기 팝업 */
   var gameBoot = window.__bfBoot;
