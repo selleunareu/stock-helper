@@ -2120,8 +2120,8 @@ function resizeScene(){
   VH = Math.max(372, Math.min(560, Math.round(ch / cw * VW)));
   sceneEl.width = VW * RS; sceneEl.height = VH * RS;
   sctx.imageSmoothingEnabled = true;
-  if (window.innerWidth >= 700) document.documentElement.setAttribute('data-w', '');
-  else document.documentElement.removeAttribute('data-w');
+  if (window.innerWidth >= 700) document.documentElement.setAttribute('data-wide', '');
+  else document.documentElement.removeAttribute('data-wide');
   buildBackground();
   layoutHotspots();
   if (RB.x !== undefined) {
