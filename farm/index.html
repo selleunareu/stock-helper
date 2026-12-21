@@ -394,6 +394,17 @@ html.bf-locked .bf-lock,.bf-lock.bf-show{display:flex;}
 .bf-name-bunny{width:56px;height:56px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;font-size:32px;line-height:1;background:#f3e3bd;border:2px solid #1c0f0a;box-shadow:inset 0 0 0 2px #c9a45f,0 2px 0 #1c0f0a;}
 .bf-name-title{margin:0;font-size:17px;line-height:1.35;font-weight:700;color:#fff3d6;text-shadow:2px 2px 0 #2e1a10;word-break:keep-all;}
 .bf-name-sub{margin:8px 0 14px;font-size:12px;line-height:1.5;color:#f0d9a8;text-shadow:1px 1px 0 #2e1a10;word-break:keep-all;}
+/* 웹: 첫 접속·간판 팝업의 캐릭터 고르기 카드 */
+.bf-char-opts{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 0;}
+.bf-char-opt{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:120px;padding:8px 6px 8px;background:#f3e3bd;border:3px solid #1c0f0a;box-shadow:inset 0 0 0 2px #c9a45f,0 3px 0 #1c0f0a;color:#3a2418;font-family:inherit;cursor:pointer;touch-action:manipulation;border-radius:0;}
+.bf-char-opt canvas{width:72px;height:72px;display:block;border-radius:10px;background:#fff6e2;box-shadow:inset 0 0 0 2px #e3c88f;pointer-events:none;}
+.bf-char-opt b{font-size:13px;line-height:1.25;pointer-events:none;}
+.bf-char-opt span{font-size:10px;line-height:1.25;color:#7a5a32;pointer-events:none;}
+.bf-char-opt:active{transform:translateY(2px);box-shadow:inset 0 0 0 2px #c9a45f,0 1px 0 #1c0f0a;}
+.bf-char-opt.bf-sel{border-color:#c27a14;background:#fff6dc;box-shadow:inset 0 0 0 2px #ffe180,0 3px 0 #c27a14;}
+.bf-char-opt.bf-sel::after{content:"✓";position:absolute;top:3px;right:6px;font-size:13px;font-weight:700;color:#2f6a1c;}
+.bf-char-opt:focus-visible{outline:2px solid #ffe180;outline-offset:3px;}
+.bf-name-card .bf-name-form{margin-top:12px;}
 .bf-name-form{width:100%;display:flex;flex-direction:column;align-items:center;}
 .bf-name-input{display:block;width:min(100%,220px);height:54px;padding:0 12px;background:#f3e3bd;border:3px solid #1c0f0a;box-shadow:inset 0 0 0 2px #c9a45f,0 3px 0 #1c0f0a;color:#3a2418;font-family:'Galmuri11','Press Start 2P',monospace,sans-serif;font-size:20px;line-height:1;letter-spacing:2px;text-align:center;caret-color:#8a4a1a;outline:none;-webkit-user-select:text;user-select:text;-webkit-appearance:none;appearance:none;border-radius:0;}
 .bf-name-input::placeholder{color:#b89a6a;font-size:18px;letter-spacing:2px;}
@@ -429,9 +440,12 @@ html.bf-locked .bf-lock,.bf-lock.bf-show{display:flex;}
   var gate = window.__bfGate = { locked: locked, isLocked: function(){ return gate.locked; } };
 
   /* 저장된 토끼 이름이 있으면 잠금 화면 제목도 그 이름으로 */
-  var savedName = '';
-  try { savedName = (window.localStorage.getItem('bunny_name') || '').trim().slice(0, 8); } catch(e) {}
-  if (savedName) document.title = '토끼 ' + savedName + '네 농장';
+  var savedName = '', savedChar = 'bunny';
+  try {
+    savedName = (window.localStorage.getItem('bunny_name') || '').trim().slice(0, 8);
+    savedChar = window.localStorage.getItem('farm_char') === 'cat' ? 'cat' : 'bunny';
+  } catch(e) {}
+  if (savedName) document.title = (savedChar === 'cat' ? '고양이 ' : '토끼 ') + savedName + '네 농장';
 
   function bindGate(){
     var overlay = document.getElementById('bfLock');
@@ -442,7 +456,7 @@ html.bf-locked .bf-lock,.bf-lock.bf-show{display:flex;}
     if (!overlay || !card || !form || !input || !err) return;
     if (savedName) {
       var lt = document.getElementById('bfLockTitle');
-      if (lt) lt.textContent = '🐰 토끼 ' + savedName + '네 농장';
+      if (lt) lt.textContent = (savedChar === 'cat' ? '🐱 고양이 ' : '🐰 토끼 ') + savedName + '네 농장';
     }
     if (!locked) { overlay.setAttribute('aria-hidden','true'); return; }
 
@@ -520,15 +534,24 @@ html.bf-locked .bf-lock,.bf-lock.bf-show{display:flex;}
   </div>
 </div>
 
-<!-- 🐰 내 토끼 이름 정하기 (첫 접속 1회 · 간판을 누르면 이름 바꾸기) -->
+<!-- 🐰🐱 캐릭터·이름 정하기 (첫 접속 1회 · 간판이나 HUD 얼굴을 누르면 바꾸기) -->
 <div class="bf-name" id="bfName" role="dialog" aria-modal="true" aria-labelledby="bfNameTitle" aria-describedby="bfNameSub" aria-hidden="true">
   <div class="bf-name-card" id="bfNameCard">
-    <div class="bf-name-bunny" aria-hidden="true">🐰</div>
-    <h1 class="bf-name-title" id="bfNameTitle">내 토끼 이름 정하기</h1>
-    <p class="bf-name-sub" id="bfNameSub">농장 간판에 새길 토끼 이름을 지어 주세요! (1~8글자)</p>
+    <h1 class="bf-name-title" id="bfNameTitle">내 농장 친구 정하기</h1>
+    <p class="bf-name-sub" id="bfNameSub">함께 농사지을 친구와 이름을 골라 주세요! (1~8글자)</p>
+    <div class="bf-char-opts" role="radiogroup" aria-label="캐릭터 선택">
+      <button type="button" class="bf-char-opt bf-sel" id="bfCharBunny" data-char="bunny" role="radio" aria-checked="true">
+        <canvas id="bfCharFaceBunny" width="252" height="252" aria-hidden="true"></canvas>
+        <b>토끼</b><span>하얀 롭이어 토끼</span>
+      </button>
+      <button type="button" class="bf-char-opt" id="bfCharCat" data-char="cat" role="radio" aria-checked="false">
+        <canvas id="bfCharFaceCat" width="252" height="252" aria-hidden="true"></canvas>
+        <b>고양이</b><span>주황 치즈냥이</span>
+      </button>
+    </div>
     <form class="bf-name-form" id="bfNameForm" novalidate>
-      <input class="bf-name-input" id="bfNameInput" name="bunny-name" type="text" maxlength="8" placeholder="미미" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="토끼 이름 (1~8글자)" aria-describedby="bfNameErr">
-      <p class="bf-name-preview" id="bfNamePreview" aria-live="polite">간판: 토끼 <b id="bfNamePreviewName">미미</b>네 농장</p>
+      <input class="bf-name-input" id="bfNameInput" name="bunny-name" type="text" maxlength="8" placeholder="미미" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="내 캐릭터 이름 (1~8글자)" aria-describedby="bfNameErr">
+      <p class="bf-name-preview" id="bfNamePreview" aria-live="polite">간판: <b id="bfNamePreviewName">토끼 미미네 농장</b></p>
       <p class="bf-name-err" id="bfNameErr" role="alert" aria-live="assertive"></p>
       <button class="bf-name-btn" id="bfNameBtn" type="submit">이 이름으로 할게!</button>
       <button class="bf-name-skip" id="bfNameSkip" type="button" hidden>지금은 그만두기</button>
@@ -743,18 +766,20 @@ var GUESTS = [
   { e:'🦊', n:'아기 여우' }, { e:'🐼', n:'아기 판다' }, { e:'🐷', n:'꼬마 돼지' }, { e:'🦔', n:'고슴도치' }
 ];
 
-/* 웹: 토끼 이름(저장값 bunny_name, 기본 미미)은 간판·말풍선·안내에 쓰인다 */
+/* 웹: 캐릭터 이름(저장값 bunny_name — 기본 토끼 미미 · 고양이 지미)은 간판·말풍선·안내에 쓰인다 */
 function bunnyName(){
   try { var n = localStorage.getItem('bunny_name'); if (n) return String(n).trim().slice(0, 8); } catch (e) {}
-  return '미미';
+  return farmCharRead() === 'cat' ? '지미' : '미미';
 }
 function bunnyLines(){
+  var cat = farmCharRead() === 'cat';
+  var e = cat ? '🐱' : '🐰';
   return [
     '오늘도 수확하자~ 🥕',
-    bunnyName() + '가 도와줄게~ 🐰',
-    '귀는 축처져도 의욕은 활활!',
+    bunnyName() + '가 도와줄게~ ' + e,
+    cat ? '꼬리 살랑살랑 신났다~' : '귀는 축처져도 의욕은 활활!',
     '딸기가 제일 맛있어 🍓',
-    '물 주면 쑥쑥 자라 🐰💧',
+    '물 주면 쑥쑥 자라 ' + e + '💧',
     '손님들이 기다려~ 납품하자!',
     '모아서 밭을 넓혀 보자!',
     '다 자란 건 반짝반짝 ✨'
@@ -1615,7 +1640,7 @@ function buildSprites(){
     SP.crop[k] = buildCropArt(k);
     SP.url[k] = SP.crop[k][3].toDataURL();
   }
-  SP.hudFace = buildHudFace();
+  SP.hudFace = null; refreshHudFace();
 
   /* 동전 */
   SP.url.coin = makeIcon(function(g){
@@ -1685,14 +1710,6 @@ function buildSprites(){
     g.beginPath(); g.moveTo(7.6, 9.8); g.lineTo(10.8, 9.8); g.stroke();
   });
 
-  var face = document.getElementById('hudFace');
-  if (face) {
-    face.width = 36 * 4; face.height = 36 * 4;
-    var fg = face.getContext('2d');
-    fg.imageSmoothingEnabled = true;
-    fg.clearRect(0, 0, face.width, face.height);
-    fg.drawImage(SP.hudFace, 0, 0);
-  }
   var setBg = function(id, url){ var el = document.getElementById(id); if (el) el.style.backgroundImage = 'url(' + url + ')'; };
   setBg('icoCoin', SP.url.coin);
   setBg('icoDrop', SP.url.drop);
@@ -1706,364 +1723,200 @@ function buildSprites(){
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   토끼 미미 — 매끈한 2D 일러스트 (롭이어 귀 · 반짝이는 콩눈 · 밀짚모자)
-   좌표 기준: 발밑 중앙이 (0,0), 위로 갈수록 음수 y (가상 px)
+   농부 캐릭터 — 볼빵빵 토끼 미미 & 주황 치즈냥이 지미 (PNG 스프라이트)
+   · bunny_farmer.png / cat_farmer.png (256×256, 투명 배경, 발밑 중앙 정렬)
+   · 참고 그림 그대로의 3D 감성 — 하얀 롭이어 토끼(분홍 리본·밀짚모자·멜빵·괭이)
+     / 주황 줄무늬 치즈냥이(하늘색 스카프·밀짚모자·멜빵·괭이)
+   · 걷기: 좌우로 갸우뚱 아장아장(깡총 점프 없음) · 작업: 몸을 숙이고 톡톡
    ═══════════════════════════════════════════════════════════════ */
-var BUN_PAL = {
-  line: '#6b4a3a',
-  fur: '#fffaf2', furSh: '#f4e2cd', furSh2: '#e8cfb4',
-  earIn: '#ffc3d3', earInD: '#f295ac',
-  eye: '#3d271e', nose: '#f28da8', mouth: '#a67f6d',
-  hat: '#f9dc90', hatL: '#fdebb8', hatD: '#dcb25e', hatDD: '#b98e46',
-  band: '#e26a52', bandL: '#f58f72', bandD: '#b94e3c',
-  ov: '#5f85dc', ovL: '#8fb0ee', ovD: '#3f60b2', btn: '#ffd76a', btnL: '#fff2bc',
-  paw: '#f7e6d2'
-};
-/* 머리 + 얼굴 (머리 중심 기준; cx, cy = 머리 중심) */
-function bunnyHead(g, cx, cy, s){
-  s = s || 1;
-  var P = BUN_PAL;
-  /* 머리: 통통 찹쌀떡 (위 둥글 · 아래 볼살 도톰) */
-  g.beginPath();
-  g.moveTo(cx, cy - 10.6 * s);
-  g.bezierCurveTo(cx + 7.0 * s, cy - 10.6 * s, cx + 11.6 * s, cy - 6.2 * s, cx + 11.6 * s, cy - 0.2 * s);
-  g.bezierCurveTo(cx + 11.6 * s, cy + 6.4 * s, cx + 6.4 * s, cy + 10.4 * s, cx, cy + 10.4 * s);
-  g.bezierCurveTo(cx - 6.4 * s, cy + 10.4 * s, cx - 11.6 * s, cy + 6.4 * s, cx - 11.6 * s, cy - 0.2 * s);
-  g.bezierCurveTo(cx - 11.6 * s, cy - 6.2 * s, cx - 7.0 * s, cy - 10.6 * s, cx, cy - 10.6 * s);
-  g.closePath();
-  g.fillStyle = vgrad(g, cx, cy - 10.6 * s, cx, cy + 10.4 * s, [[0, P.fur], [0.72, P.fur], [1, P.furSh]]);
-  g.fill();
-  g.strokeStyle = P.line; g.lineWidth = 1.25 * s; g.stroke();
-  /* 오른쪽 아래 은은한 그늘 */
-  softEll(g, cx + 5.5 * s, cy + 5.4 * s, 7 * s, 5 * s, 'rgba(220,185,150,0.35)');
-  /* 볼터치 */
-  softEll(g, cx - 7.3 * s, cy + 3.9 * s, 3.3 * s, 2.2 * s, 'rgba(255,150,172,0.62)');
-  softEll(g, cx + 7.3 * s, cy + 3.9 * s, 3.3 * s, 2.2 * s, 'rgba(255,150,172,0.62)');
-  /* 콩눈 (맑고 반짝이는 큰 점눈) */
-  var ex = 4.7 * s, ey = 1.5 * s;
-  [-1, 1].forEach(function(sd){
-    fillEll(g, cx + sd * ex, cy + ey, 2.55 * s, 3.05 * s, P.eye);
-    fillEll(g, cx + sd * ex - 0.95 * s, cy + ey - 1.25 * s, 1.18 * s, 1.18 * s, '#ffffff');
-    fillEll(g, cx + sd * ex + 0.9 * s, cy + ey + 1.35 * s, 0.55 * s, 0.55 * s, 'rgba(255,255,255,0.8)');
+var FARM_CHAR_KEY = 'farm_char';
+function farmCharRead(){
+  try { return localStorage.getItem(FARM_CHAR_KEY) === 'cat' ? 'cat' : 'bunny'; } catch (e) { return 'bunny'; }
+}
+function farmCharSave(kind){
+  try { localStorage.setItem(FARM_CHAR_KEY, kind === 'cat' ? 'cat' : 'bunny'); } catch (e) {}
+}
+function charInfo(kind){
+  return kind === 'cat'
+    ? { id: 'cat', label: '고양이', name: '지미', emoji: '🐱', img: './cat_farmer.png', face: [30, 4, 196, 196] }
+    : { id: 'bunny', label: '토끼', name: '미미', emoji: '🐰', img: './bunny_farmer.png', face: [38, 2, 196, 196] };
+}
+var CUR_CHAR = farmCharRead();
+var CHAR_IMG = { bunny: null, cat: null };
+var CHAR_DRAW_H = 58;   /* 발밑에서 정수리(모자 끝)까지 가상 px */
+var CHAR_DRAW_W = 58;   /* 256×256 정사각 이미지를 그리는 표시 크기 */
+
+/* 두 캐릭터 PNG를 미리 불러 두고, 다 불러지면(또는 2.5초 지나면) 시작한다 */
+function loadCharImages(cb){
+  var keys = ['bunny', 'cat'], left = keys.length, done = false;
+  function fin(){ if (done) return; done = true; cb(); }
+  keys.forEach(function(k){
+    var im = new Image();
+    im.onload = function(){
+      CHAR_IMG[k] = im;
+      left--;
+      if (SP.hudFace !== undefined && document.getElementById('hudFace')) refreshHudFace();
+      if (left <= 0) fin();
+    };
+    im.onerror = function(){ left--; if (left <= 0) fin(); };
+    im.src = charInfo(k).img;
   });
-  /* 작은 분홍 코 */
-  g.beginPath();
-  g.moveTo(cx - 1.7 * s, cy + 4.2 * s);
-  g.quadraticCurveTo(cx, cy + 3.5 * s, cx + 1.7 * s, cy + 4.2 * s);
-  g.quadraticCurveTo(cx + 1.5 * s, cy + 5.9 * s, cx, cy + 6.4 * s);
-  g.quadraticCurveTo(cx - 1.5 * s, cy + 5.9 * s, cx - 1.7 * s, cy + 4.2 * s);
-  g.closePath();
-  g.fillStyle = vgrad(g, cx, cy + 3.5 * s, cx, cy + 6.4 * s, [[0, '#ffb6c9'], [1, P.nose]]);
-  g.fill();
-  g.strokeStyle = 'rgba(196,98,124,0.8)'; g.lineWidth = 0.55 * s; g.stroke();
-  fillEll(g, cx - 0.5 * s, cy + 4.5 * s, 0.5 * s, 0.32 * s, 'rgba(255,255,255,0.8)');
-  /* 앙증맞은 ω 미소 */
-  g.strokeStyle = P.mouth; g.lineWidth = 1.05 * s;
-  g.beginPath();
-  g.moveTo(cx - 3.0 * s, cy + 6.9 * s);
-  g.quadraticCurveTo(cx - 2.9 * s, cy + 8.7 * s, cx - 1.5 * s, cy + 8.65 * s);
-  g.quadraticCurveTo(cx - 0.55 * s, cy + 8.6 * s, cx, cy + 7.7 * s);
-  g.quadraticCurveTo(cx + 0.55 * s, cy + 8.6 * s, cx + 1.5 * s, cy + 8.65 * s);
-  g.quadraticCurveTo(cx + 2.9 * s, cy + 8.7 * s, cx + 3.0 * s, cy + 6.9 * s);
-  g.stroke();
+  setTimeout(fin, 2500);
 }
-/* 축 처진 롭이어 귀 하나 (side: -1 왼쪽, +1 오른쪽) — 머리 뒤에 그린다 */
-function bunnyEar(g, cx, cy, side, sway, s){
-  var P = BUN_PAL;
-  g.save();
-  g.translate(cx + side * 8.6 * s, cy - 5.6 * s);
-  g.rotate(side * (0.12 + sway));
-  g.scale(side, 1);
-  /* 귀 바깥쪽: 머리 옆에서 바깥으로 휘어 내려오는 둥근 로브 */
-  g.beginPath();
-  g.moveTo(-0.6, -2.2 * s);
-  g.bezierCurveTo(4.4 * s, -3.4 * s, 8.8 * s, 0.2 * s, 8.4 * s, 6.2 * s);
-  g.bezierCurveTo(8.0 * s, 12.6 * s, 6.4 * s, 17.0 * s, 3.8 * s, 18.6 * s);
-  g.bezierCurveTo(1.4 * s, 20.0 * s, -1.6 * s, 19.2 * s, -2.2 * s, 16.8 * s);
-  g.bezierCurveTo(-3.0 * s, 13.6 * s, -3.4 * s, 6.0 * s, -0.6 * s, -2.2 * s);
-  g.closePath();
-  g.fillStyle = vgrad(g, 0, -2 * s, 4 * s, 19 * s, [[0, P.fur], [0.7, P.fur], [1, P.furSh]]);
-  g.fill();
-  g.strokeStyle = P.line; g.lineWidth = 1.25 * s; g.stroke();
-  /* 분홍 안쪽 */
-  g.beginPath();
-  g.moveTo(0.9 * s, 1.6 * s);
-  g.bezierCurveTo(4.2 * s, 0.8 * s, 6.2 * s, 3.4 * s, 6.0 * s, 7.4 * s);
-  g.bezierCurveTo(5.8 * s, 11.4 * s, 4.6 * s, 14.4 * s, 2.8 * s, 15.4 * s);
-  g.bezierCurveTo(1.2 * s, 16.2 * s, 0.2 * s, 15.4 * s, 0.1 * s, 13.6 * s);
-  g.bezierCurveTo(0.0 * s, 10.0 * s, 0.0 * s, 5.0 * s, 0.9 * s, 1.6 * s);
-  g.closePath();
-  g.fillStyle = vgrad(g, 0, 1 * s, 4 * s, 16 * s, [[0, '#ffd6e0'], [0.6, P.earIn], [1, P.earInD]]);
-  g.fill();
-  g.strokeStyle = 'rgba(232,140,166,0.55)'; g.lineWidth = 0.5 * s; g.stroke();
-  g.restore();
-}
-/* 밀짚모자 (머리 위) */
-function bunnyHat(g, cx, cy, s){
-  var P = BUN_PAL;
-  /* 챙 */
-  fillEll(g, cx, cy - 7.4 * s, 14.2 * s, 3.5 * s, vgrad(g, cx, cy - 10.6 * s, cx, cy - 4.2 * s, [[0, P.hatL], [0.45, P.hat], [1, P.hatDD]]), P.line, 1.25 * s);
-  /* 돔 */
-  g.beginPath();
-  g.moveTo(cx - 7.4 * s, cy - 8.2 * s);
-  g.bezierCurveTo(cx - 7.2 * s, cy - 14.0 * s, cx - 3.6 * s, cy - 16.2 * s, cx, cy - 16.2 * s);
-  g.bezierCurveTo(cx + 3.6 * s, cy - 16.2 * s, cx + 7.2 * s, cy - 14.0 * s, cx + 7.4 * s, cy - 8.2 * s);
-  g.bezierCurveTo(cx + 4.2 * s, cy - 6.6 * s, cx - 4.2 * s, cy - 6.6 * s, cx - 7.4 * s, cy - 8.2 * s);
-  g.closePath();
-  g.fillStyle = vgrad(g, cx - 6 * s, cy - 16 * s, cx + 6 * s, cy - 7 * s, [[0, P.hatL], [0.5, P.hat], [1, P.hatD]]);
-  g.fill();
-  g.strokeStyle = P.line; g.lineWidth = 1.25 * s; g.stroke();
-  /* 빨간 띠 */
-  g.save();
-  g.beginPath();
-  g.moveTo(cx - 7.4 * s, cy - 8.2 * s);
-  g.bezierCurveTo(cx - 7.2 * s, cy - 14.0 * s, cx - 3.6 * s, cy - 16.2 * s, cx, cy - 16.2 * s);
-  g.bezierCurveTo(cx + 3.6 * s, cy - 16.2 * s, cx + 7.2 * s, cy - 14.0 * s, cx + 7.4 * s, cy - 8.2 * s);
-  g.bezierCurveTo(cx + 4.2 * s, cy - 6.6 * s, cx - 4.2 * s, cy - 6.6 * s, cx - 7.4 * s, cy - 8.2 * s);
-  g.closePath();
-  g.clip();
-  g.fillStyle = vgrad(g, cx, cy - 11.6 * s, cx, cy - 8.6 * s, [[0, P.bandL], [0.5, P.band], [1, P.bandD]]);
-  g.fillRect(cx - 8 * s, cy - 11.4 * s, 16 * s, 3.2 * s);
-  g.restore();
-  /* 짚결 · 하이라이트 */
-  g.strokeStyle = 'rgba(185,142,70,0.55)'; g.lineWidth = 0.5 * s;
-  g.beginPath(); g.moveTo(cx - 6.4 * s, cy - 12.6 * s); g.quadraticCurveTo(cx, cy - 14.4 * s, cx + 6.4 * s, cy - 12.6 * s); g.stroke();
-  g.beginPath(); g.moveTo(cx - 10.4 * s, cy - 7.8 * s); g.quadraticCurveTo(cx, cy - 10.2 * s, cx + 10.4 * s, cy - 7.8 * s); g.stroke();
-  fillEll(g, cx - 3.4 * s, cy - 13.0 * s, 1.5 * s, 0.9 * s, 'rgba(255,255,255,0.55)');
-}
-/* 괭이 벡터 일러스트 */
-function drawHoeArt(g, hx, hy, angDeg){
-  var a = angDeg * Math.PI / 180;
-  var len = 19;
-  var ex = hx + Math.cos(a) * len, ey = hy + Math.sin(a) * len;
-  /* 자루 */
-  g.lineCap = 'round';
-  g.strokeStyle = '#6b4424'; g.lineWidth = 2.9;
-  g.beginPath(); g.moveTo(hx, hy); g.lineTo(ex, ey); g.stroke();
-  g.strokeStyle = '#b98048'; g.lineWidth = 1.7;
-  g.beginPath(); g.moveTo(hx, hy); g.lineTo(ex, ey); g.stroke();
-  g.strokeStyle = 'rgba(240,205,150,0.7)'; g.lineWidth = 0.6;
-  g.beginPath(); g.moveTo(hx - Math.sin(a) * 0.5, hy - Math.cos(a) * 0.5); g.lineTo(ex - Math.sin(a) * 0.5, ey - Math.cos(a) * 0.5); g.stroke();
-  /* 강철 괭이 머리 */
-  var bx = -Math.sin(a), by = Math.cos(a);
-  g.save();
-  g.translate(ex, ey);
-  g.rotate(a);
-  g.beginPath();
-  g.moveTo(-2.6, -0.4);
-  g.quadraticCurveTo(0.6, -3.6, 4.6, -2.0);
-  g.quadraticCurveTo(6.2, -1.0, 4.8, 0.4);
-  g.quadraticCurveTo(1.4, 2.8, -2.6, 0.4);
-  g.closePath();
-  g.fillStyle = vgrad(g, -2, -3, 5, 2, [[0, '#f0f6fb'], [0.5, '#b9c4d0'], [1, '#7c8896']]);
-  g.fill();
-  g.strokeStyle = '#4f5a66'; g.lineWidth = 0.9; g.stroke();
-  g.restore();
-}
-/* 물뿌리개 벡터 일러스트 */
-function drawCanArt(g, u){
-  var pouring = u > 0.25 && u < 0.8;
-  var ox = 8, oy = -31 + (pouring ? 2 : 0);
-  /* 손잡이 */
-  g.strokeStyle = '#3a4a5c'; g.lineWidth = 3.2; g.lineCap = 'round';
-  g.beginPath(); g.arc(ox + 2.4, oy + 4.4, 3.6, Math.PI * 0.55, Math.PI * 1.45, true); g.stroke();
-  g.strokeStyle = '#8aa6c0'; g.lineWidth = 1.3;
-  g.beginPath(); g.arc(ox + 2.4, oy + 4.4, 3.6, Math.PI * 0.6, Math.PI * 1.4, true); g.stroke();
-  /* 몸통 */
-  fillRR(g, ox + 1, oy, 13, 11.6, 2.6, vgrad(g, ox + 1, oy, ox + 14, oy + 12, [[0, '#a9c4da'], [0.55, '#7f9db8'], [1, '#54708c']]), '#384a5e', 1.1);
-  fillRR(g, ox + 2.8, oy + 1.4, 7.5, 2.4, 1.2, 'rgba(230,244,255,0.65)');
-  /* 주둥이 */
-  g.save();
-  g.translate(ox + 13.4, oy + (pouring ? 2.4 : 4.4));
-  g.rotate(pouring ? 0.3 : 0.1);
-  fillRR(g, 0, -1.7, 8.2, 3.4, 1.5, vgrad(g, 0, -1.7, 0, 1.7, [[0, '#9cb9d2'], [1, '#5d7b98']]), '#384a5e', 1.0);
-  fillEll(g, 7.4, 0, 1.9, 1.9, null, '#384a5e', 1.0);
-  g.restore();
-  /* 하트 스티커 */
-  heartPath(g, ox + 6.4, oy + 6.4, 1.5); g.fillStyle = '#ff9cb8'; g.fill();
-  fillEll(g, ox + 5.8, oy + 5.8, 0.45, 0.4, 'rgba(255,255,255,0.8)');
-}
-/* 동그란 앞발 (괭이·물뿌리개를 잡은 손) */
-function bunnyPaw(g, px, py, s){
-  var P = BUN_PAL;
-  fillEll(g, px, py, 3.4 * s, 3.4 * s, vgrad(g, px, py - 3.4 * s, px, py + 3.4 * s, [[0, P.fur], [1, P.paw]]), P.line, 1.1 * s);
-  fillEll(g, px + 0.8 * s, py + 1.2 * s, 1.2 * s, 0.9 * s, 'rgba(232,190,160,0.4)');
-}
-/* 토끼 전체 (발밑 중앙이 원점) — frame: 걷기 위상, state: {dip, working, actType, u} */
-function drawBunnyFigure(g, t, now, st){
-  var P = BUN_PAL;
-  var s = 1;
-  var moving = st.moving;
-  var walking = moving && !st.working;
-  var phase = st.walkPhase || 0;
-  var bob = walking ? Math.abs(Math.sin(phase)) * 1.25 : Math.sin(now / 760) * 0.32;
-  var lift = bob + (st.dip ? 2 * (st.dip / 2) : 0);
-  var armsUp = st.working && (st.actType === 'harvest' || st.actType === 'egg');
-  var hoeOut = st.working && !armsUp && !(st.actType === 'water' || st.actType === 'well');
 
-  /* 발밑 그림자 */
-  softEll(g, 0, 0.8, 15, 4.6, 'rgba(38,26,14,0.34)');
-
-  g.save();
-  g.translate(0, -lift);
-
-  /* ── 발 (두 발 교차 걷기) ── */
-  var stepL = walking ? Math.sin(phase) * 2.8 : 0;
-  var stepR = walking ? -Math.sin(phase) * 2.8 : 0;
-  var hopL = walking ? Math.max(0, Math.cos(phase)) * 1.3 : 0;
-  var hopR = walking ? Math.max(0, -Math.cos(phase)) * 1.3 : 0;
-  [-1, 1].forEach(function(sd){
-    var fx = sd * 4.9 + (sd < 0 ? stepL : stepR);
-    var fy = -2.6 - (sd < 0 ? hopL : hopR);
-    fillEll(g, fx, fy, 4.5, 3.3, vgrad(g, fx, fy - 3.3, fx, fy + 3.3, [[0, P.fur], [0.75, P.fur], [1, P.furSh2]]), P.line, 1.2);
-    /* 핑크 발바닥 */
-    fillEll(g, fx + sd * 0.4, fy + 1.4, 1.5, 0.8, 'rgba(242,160,182,0.55)');
-  });
-
-  /* ── 축 처진 귀 (머리 뒤) ── */
-  var earSway = walking ? Math.sin(phase * 2) * 0.07 : Math.sin(now / 900) * 0.035;
-  bunnyEar(g, 0, -30.4, -1, earSway, s);
-  bunnyEar(g, 0, -30.4, 1, earSway, s);
-
-  /* ── 몸통 (옷 입은 통통 아기 토끼) ── */
-  /* 셔츠(크림) 몸통 */
-  g.beginPath();
-  g.moveTo(-8.4, -18.2);
-  g.bezierCurveTo(-9.6, -12.4, -9.0, -6.4, -5.6, -3.6);
-  g.quadraticCurveTo(0, -1.8, 5.6, -3.6);
-  g.bezierCurveTo(9.0, -6.4, 9.6, -12.4, 8.4, -18.2);
-  g.quadraticCurveTo(0, -20.4, -8.4, -18.2);
-  g.closePath();
-  g.fillStyle = vgrad(g, 0, -20, 0, -2, [[0, P.fur], [1, P.furSh]]);
-  g.fill();
-  g.strokeStyle = P.line; g.lineWidth = 1.25; g.stroke();
-  /* 멜빵바지 (파랑) */
-  g.beginPath();
-  g.moveTo(-8.2, -13.0);
-  g.quadraticCurveTo(-8.8, -6.0, -5.2, -3.2);
-  g.quadraticCurveTo(0, -1.6, 5.2, -3.2);
-  g.quadraticCurveTo(8.8, -6.0, 8.2, -13.0);
-  g.quadraticCurveTo(4.4, -14.2, 3.6, -14.0);
-  g.lineTo(3.2, -17.6);
-  g.quadraticCurveTo(0, -18.6, -3.2, -17.6);
-  g.lineTo(-3.6, -14.0);
-  g.quadraticCurveTo(-4.4, -14.2, -8.2, -13.0);
-  g.closePath();
-  g.fillStyle = vgrad(g, 0, -18, 0, -2.5, [[0, P.ovL], [0.35, P.ov], [1, P.ovD]]);
-  g.fill();
-  g.strokeStyle = '#2f4a92'; g.lineWidth = 1.1; g.stroke();
-  /* 멜빵 끈 */
-  g.strokeStyle = P.ov; g.lineWidth = 2.3; g.lineCap = 'round';
-  g.beginPath(); g.moveTo(-5.2, -17.2); g.lineTo(-4.6, -13.6); g.stroke();
-  g.beginPath(); g.moveTo(5.2, -17.2); g.lineTo(4.6, -13.6); g.stroke();
-  g.strokeStyle = '#2f4a92'; g.lineWidth = 0.5;
-  g.beginPath(); g.moveTo(-6.2, -17.2); g.lineTo(-5.6, -13.6); g.stroke();
-  g.beginPath(); g.moveTo(6.2, -17.2); g.lineTo(5.6, -13.6); g.stroke();
-  /* 주머니 */
-  fillRR(g, -3.0, -9.4, 6.0, 4.2, 1.5, 'rgba(174,198,244,0.85)', 'rgba(47,74,146,0.75)', 0.7);
-  g.strokeStyle = 'rgba(47,74,146,0.75)'; g.lineWidth = 0.6;
-  g.beginPath(); g.moveTo(-2.4, -8.8); g.lineTo(2.4, -8.8); g.stroke();
-  /* 단추 */
-  fillEll(g, -4.4, -14.6, 1.15, 1.15, P.btn, '#b98a2a', 0.55);
-  fillEll(g, 4.4, -14.6, 1.15, 1.15, P.btn, '#b98a2a', 0.55);
-  fillEll(g, -4.7, -14.9, 0.4, 0.35, P.btnL);
-  fillEll(g, 4.1, -14.9, 0.4, 0.35, P.btnL);
-
-  /* ── 팔 (앞발) ── */
-  if (!armsUp){
-    /* 왼쪽 팔: 몸 옆에 둥근 손 */
-    fillEll(g, -8.9, -14.2 + (walking ? Math.sin(phase) * 0.5 : 0), 2.9, 3.3, vgrad(g, -9, -18, -9, -11, [[0, P.fur], [1, P.paw]]), P.line, 1.15);
-    /* 오른쪽 팔은 괭이/물뿌리개를 잡거나 몸 옆에 */
-    if (!hoeOut && !(st.working && (st.actType === 'water' || st.actType === 'well'))){
-      fillEll(g, 8.9, -14.2 - (walking ? Math.sin(phase) * 0.5 : 0), 2.9, 3.3, vgrad(g, 9, -18, 9, -11, [[0, P.fur], [1, P.paw]]), P.line, 1.15);
-    }
-  } else {
-    /* 수확: 두 팔 위로 들기 */
-    fillEll(g, -9.8, -19.4, 3.0, 3.4, vgrad(g, -10, -23, -10, -16, [[0, P.fur], [1, P.paw]]), P.line, 1.15);
-    fillEll(g, 9.8, -19.4, 3.0, 3.4, vgrad(g, 10, -23, 10, -16, [[0, P.fur], [1, P.paw]]), P.line, 1.15);
-  }
-
-  /* ── 머리 · 얼굴 ── */
-  bunnyHead(g, 0, -30.0, s);
-  /* ── 밀짚모자 ── */
-  bunnyHat(g, 0, -30.0, s);
-  /* ── 장비 (괭이 · 물뿌리개) ── */
-  if (st.working && (st.actType === 'water' || st.actType === 'well')){
-    drawCanArt(g, st.u);
-    bunnyPaw(g, 12.2, -22.0 + (st.u > 0.25 && st.u < 0.8 ? 2 : 0), s);
-  } else if (!armsUp){
-    var ang = -28;
-    if (st.working && hoeOut){
-      var u = st.u;
-      if (u < 0.30) ang = -28 + (-118 + 28) * (u / 0.30);
-      else if (u < 0.55) ang = -118 + (44 + 118) * ((u - 0.30) / 0.25);
-      else if (u < 0.78) ang = 44;
-      else ang = 44 + (-28 - 44) * ((u - 0.78) / 0.22);
-    }
-    drawHoeArt(g, 13.4, -15.0, ang);
-    bunnyPaw(g, 13.4, -15.0, s);
-  }
-  g.restore();
-}
-/* 상단 HUD 얼굴 아이콘 (36×36 좌표를 4배 해상도로) */
-function buildHudFace(){
-  var S = 4, c = document.createElement('canvas');
+/* 상단 HUD 얼굴 아이콘 (PNG에서 얼굴 부분만 오려 그린다) */
+function buildHudFace(kind, SS){
+  kind = kind === 'cat' ? 'cat' : 'bunny';
+  var img = CHAR_IMG[kind];
+  if (!img) return null;
+  var S = SS || 4, c = document.createElement('canvas');
   c.width = 36 * S; c.height = 36 * S;
   var g = c.getContext('2d');
-  g.scale(S, S);
-  g.lineJoin = 'round'; g.lineCap = 'round';
-  var P = BUN_PAL;
-  var cx = 18, cy = 20.2;
-  /* 귀 (머리 뒤) */
-  bunnyEar(g, cx, cy, -1, 0.02, 1.06);
-  bunnyEar(g, cx, cy, 1, 0.02, 1.06);
-  /* 머리 */
-  var s = 1.1;
-  g.beginPath();
-  g.moveTo(cx, cy - 10.6 * s);
-  g.bezierCurveTo(cx + 7.0 * s, cy - 10.6 * s, cx + 11.6 * s, cy - 6.2 * s, cx + 11.6 * s, cy - 0.2 * s);
-  g.bezierCurveTo(cx + 11.6 * s, cy + 6.4 * s, cx + 6.4 * s, cy + 10.4 * s, cx, cy + 10.4 * s);
-  g.bezierCurveTo(cx - 6.4 * s, cy + 10.4 * s, cx - 11.6 * s, cy + 6.4 * s, cx - 11.6 * s, cy - 0.2 * s);
-  g.bezierCurveTo(cx - 11.6 * s, cy - 6.2 * s, cx - 7.0 * s, cy - 10.6 * s, cx, cy - 10.6 * s);
-  g.closePath();
-  g.fillStyle = vgrad(g, cx, cy - 11, cx, cy + 11, [[0, P.fur], [0.72, P.fur], [1, P.furSh]]);
-  g.fill();
-  g.strokeStyle = P.line; g.lineWidth = 1.3; g.stroke();
-  softEll(g, cx + 6.0, cy + 5.8, 7.4, 5.2, 'rgba(220,185,150,0.35)');
-  /* 볼터치 */
-  softEll(g, cx - 7.6, cy + 4.2, 3.4, 2.3, 'rgba(255,150,172,0.65)');
-  softEll(g, cx + 7.6, cy + 4.2, 3.4, 2.3, 'rgba(255,150,172,0.65)');
-  /* 눈 */
-  var ex = 4.9, ey = 1.4;
-  [-1, 1].forEach(function(sd){
-    fillEll(g, cx + sd * ex, cy + ey, 2.6, 3.15, P.eye);
-    fillEll(g, cx + sd * ex - 0.95, cy + ey - 1.25, 1.2, 1.2, '#ffffff');
-    fillEll(g, cx + sd * ex + 0.9, cy + ey + 1.4, 0.56, 0.56, 'rgba(255,255,255,0.8)');
-  });
-  /* 코 */
-  g.beginPath();
-  g.moveTo(cx - 1.7, cy + 4.3);
-  g.quadraticCurveTo(cx, cy + 3.6, cx + 1.7, cy + 4.3);
-  g.quadraticCurveTo(cx + 1.5, cy + 6.0, cx, cy + 6.5);
-  g.quadraticCurveTo(cx - 1.5, cy + 6.0, cx - 1.7, cy + 4.3);
-  g.closePath();
-  g.fillStyle = vgrad(g, cx, cy + 3.6, cx, cy + 6.5, [[0, '#ffb6c9'], [1, P.nose]]);
-  g.fill();
-  g.strokeStyle = 'rgba(196,98,124,0.8)'; g.lineWidth = 0.55; g.stroke();
-  fillEll(g, cx - 0.5, cy + 4.6, 0.5, 0.32, 'rgba(255,255,255,0.8)');
-  /* 입 */
-  g.strokeStyle = P.mouth; g.lineWidth = 1.05;
-  g.beginPath();
-  g.moveTo(cx - 3.0, cy + 7.0);
-  g.quadraticCurveTo(cx - 2.9, cy + 8.8, cx - 1.5, cy + 8.75);
-  g.quadraticCurveTo(cx - 0.55, cy + 8.7, cx, cy + 7.8);
-  g.quadraticCurveTo(cx + 0.55, cy + 8.7, cx + 1.5, cy + 8.75);
-  g.quadraticCurveTo(cx + 2.9, cy + 8.8, cx + 3.0, cy + 7.0);
-  g.stroke();
-  /* 밀짚모자 (아이콘에 꼭 맞게 살짝 작게) */
-  bunnyHat(g, cx, cy + 0.4, 1.02);
+  g.imageSmoothingEnabled = true;
+  if ('imageSmoothingQuality' in g) g.imageSmoothingQuality = 'high';
+  var f = charInfo(kind).face;
+  var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+  g.drawImage(img,
+    f[0] / 256 * iw, f[1] / 256 * ih, f[2] / 256 * iw, f[3] / 256 * ih,
+    0, 0, 36 * S, 36 * S);
   return c;
 }
+function refreshHudFace(){
+  var c = buildHudFace(CUR_CHAR, 4);
+  if (!c) return;
+  SP.hudFace = c;
+  var face = document.getElementById('hudFace');
+  if (!face) return;
+  face.width = c.width; face.height = c.height;
+  var fg = face.getContext('2d');
+  fg.imageSmoothingEnabled = true;
+  fg.clearRect(0, 0, face.width, face.height);
+  fg.drawImage(c, 0, 0);
+}
+/* 화면의 간판·접근성 이름 갱신 (웹은 아래 훅이 이름까지 함께 맞춘다) */
+function refreshCharUI(){
+  refreshHudFace();
+  if (typeof window.__farmCharHook === 'function') { window.__farmCharHook(CUR_CHAR); return; }
+  var info = charInfo(CUR_CHAR);
+  var h = document.querySelector('.farm-title');
+  if (h && !document.getElementById('farmTitleTxt')) h.textContent = info.label + ' ' + info.name + '네 농장';
+  var bb = document.getElementById('bunnyBtn');
+  if (bb) bb.setAttribute('aria-label', info.label + ' ' + info.name + '에게 말 걸기 — 캐릭터 바꾸기');
+}
+/* 캐릭터 선택 저장: 'bunny' 또는 'cat' → localStorage farm_char */
+function setFarmChar(kind){
+  kind = kind === 'cat' ? 'cat' : 'bunny';
+  var changed = kind !== CUR_CHAR;
+  CUR_CHAR = kind;
+  farmCharSave(kind);
+  refreshCharUI();
+  return changed;
+}
+
+/* ── 캐릭터 바꾸기 모달 (미니앱: 상단 HUD 얼굴을 누르면 열린다) ── */
+var charModalOpen = false;
+function paintCharFace(cv, kind, SS){
+  if (!cv) return;
+  var c = buildHudFace(kind, SS || 7);
+  if (!c) return;
+  cv.width = c.width; cv.height = c.height;
+  var g = cv.getContext('2d');
+  g.imageSmoothingEnabled = true;
+  g.clearRect(0, 0, cv.width, cv.height);
+  g.drawImage(c, 0, 0);
+}
+function syncCharModal(){
+  ['bunny', 'cat'].forEach(function(k){
+    var b = document.getElementById(k === 'cat' ? 'charOptCat' : 'charOptBunny');
+    if (!b) return;
+    var on = k === CUR_CHAR;
+    b.classList.toggle('sel', on);
+    b.setAttribute('aria-checked', on ? 'true' : 'false');
+  });
+}
+function openCharModal(){
+  var m = document.getElementById('charModal');
+  if (!m) return;
+  paintCharFace(document.getElementById('charFaceBunny'), 'bunny', 7);
+  paintCharFace(document.getElementById('charFaceCat'), 'cat', 7);
+  syncCharModal();
+  m.hidden = false;
+  void m.offsetWidth;
+  m.classList.add('open');
+  charModalOpen = true;
+  try { SFX.select(); } catch (e) {}
+}
+function closeCharModal(){
+  var m = document.getElementById('charModal');
+  if (!m || !charModalOpen) return;
+  charModalOpen = false;
+  m.classList.remove('open');
+  setTimeout(function(){ if (!charModalOpen) m.hidden = true; }, 220);
+}
+
+/* ── 캐릭터 그리기 (발밑 중앙이 원점, 위로 갈수록 음수 y) ──
+   PNG 스프라이트를 아장아장 걷기 · 작업 동작에 맞춰 통째로 움직인다 */
+function drawBunnyFigure(g, t, now, st){
+  var moving = st.moving, working = st.working;
+  var walking = moving && !working;
+  var phase = st.walkPhase || 0;
+  var act = st.actType || '';
+  var u = st.u || 0;
+
+  /* 발밑 그림자 */
+  softEll(g, 0, 1.0, 17.5, 4.9, 'rgba(32,22,12,0.36)');
+
+  var img = CHAR_IMG[CUR_CHAR];
+  if (!img) return;
+
+  var rot = 0, dy = 0, sx = 1, sy = 1;
+  if (walking){
+    /* 좌우로 갸우뚱 아장아장 — 한 걸음마다 살짝 뽀짝(0.9px), 깡총 점프 없음 */
+    rot = Math.sin(phase) * 0.085;
+    dy = -Math.abs(Math.sin(phase)) * 0.9;
+    sy = 1 + Math.sin(phase * 2) * 0.012;
+    sx = 1 - Math.sin(phase * 2) * 0.010;
+  } else {
+    /* 서 있을 때 조용한 숨쉬기 */
+    rot = Math.sin(now / 1100) * 0.012;
+    sy = 1 + Math.sin(now / 900) * 0.012;
+    sx = 1 - Math.sin(now / 900) * 0.008;
+  }
+  if (working){
+    if (act === 'water' || act === 'well'){
+      /* 물 주기: 살짝 앞으로 몸을 기울이며 부어 준다 */
+      var kw = Math.sin(u * Math.PI);
+      rot += kw * 0.07;
+      dy += kw * 0.9;
+    } else if (act === 'harvest' || act === 'egg'){
+      /* 수확: 신나게 몸을 쭉 뻗어 들어 올린다 */
+      var kh = Math.sin(u * Math.PI);
+      sy += kh * 0.055; sx -= kh * 0.035; dy -= kh * 0.5;
+    } else {
+      /* 괭이질: 앞으로 숙였다가 톡! (되돌아오기) */
+      var sw;
+      if (u < 0.30) sw = u / 0.30;
+      else if (u < 0.55) sw = 1 - ((u - 0.30) / 0.25) * 2;
+      else if (u < 0.78) sw = -1;
+      else sw = -1 + ((u - 0.78) / 0.22);
+      rot += sw * 0.105;
+      dy += Math.max(0, sw) * 1.2;
+      if (st.dip) dy += 1.0;
+    }
+  }
+
+  g.save();
+  g.translate(0, dy);
+  g.rotate(rot);
+  g.scale(sx, sy);
+  g.drawImage(img, -CHAR_DRAW_W / 2, -CHAR_DRAW_H, CHAR_DRAW_W, CHAR_DRAW_H);
+  g.restore();
+}
+
+/* 웹 스크립트(캐릭터·이름 팝업)에서 쓰는 연결 고리 */
+window.__farmPaintFace = function(cv, kind, SS){ paintCharFace(cv, kind, SS); };
+window.__farmSetChar = function(kind){ return setFarmChar(kind); };
+window.__farmCurChar = function(){ return CUR_CHAR; };
 /* ═══════════════════════════════════════════════════════════════
    농장 씬: 가상 좌표 320 × VH + 고해상도(×3) 일러스트 캔버스
    · 모든 그림은 벡터 곡선 · 그라데이션 · 부드러운 음영으로 그린다
@@ -3285,7 +3138,7 @@ function positionBubble(){
   var sc = rect.width / VW;
   var half = 78;
   var cx = Math.min(rect.width - half, Math.max(half, RB.x * sc));
-  var top = Math.max(30, RB.y * sc - 50 * sc - 4);
+  var top = Math.max(30, RB.y * sc - 56 * sc - 4);
   bubbleEl.style.left = cx + 'px';
   bubbleEl.style.top = top + 'px';
 }
@@ -3531,10 +3384,9 @@ function drawBunny(ts, now){
   var u = working ? Math.min(1, (now - RB.act.t0) / RB.act.dur) : 0;
   var typing = working && (RB.act.type === 'plant' || RB.act.type === 'build' || RB.act.type === 'ground' || RB.act.type === 'clear');
   var dip = typing && u > 0.34 && u < 0.76 ? 2 : 0;
-  var harvestHop = working && (RB.act.type === 'harvest' || RB.act.type === 'egg') ? Math.sin(u * Math.PI) * 1.4 : 0;
-  var phase = moving ? (RB.dist / 7.2) : 0;
+  var phase = moving ? (RB.dist / 6.0) : 0;
   sctx.save();
-  sctx.translate(RB.x, RB.y - harvestHop);
+  sctx.translate(RB.x, RB.y);
   sctx.scale(RB.facing, 1);
   drawBunnyFigure(sctx, ts, now, {
     moving: moving, working: working, actType: working ? RB.act.type : '',
@@ -4908,15 +4760,34 @@ function bindEvents(){
   document.addEventListener('keydown', unlockAudio);
 
   document.getElementById('bunnyBtn').addEventListener('click', function(){
-    sayRandom(bunnyLines(), 2400);
-    SFX.select();
-    heartBurst(RB.x, RB.y - 46);
-    var yr = yardEl.getBoundingClientRect();
-    if (yr.width) {
-      var sc = yr.width / VW;
-      floatText(yr.left + RB.x * sc, yr.top + RB.y * sc - 52 * sc, '🤍', 'heart');
-    }
+    if (typeof window.__farmCharPicker === 'function') { window.__farmCharPicker(); return; }
+    openCharModal();
   });
+
+  /* 캐릭터 바꾸기 모달 (미니앱): 카드를 누르면 바로 바뀌고, 배경·✕·Esc로 닫는다 */
+  var charModalEl = document.getElementById('charModal');
+  if (charModalEl) {
+    charModalEl.addEventListener('click', function(e){ if (e.target === charModalEl) closeCharModal(); });
+    var charCloseBtn = document.getElementById('charModalClose');
+    if (charCloseBtn) charCloseBtn.addEventListener('click', closeCharModal);
+    ['bunny', 'cat'].forEach(function(k){
+      var opt = document.getElementById(k === 'cat' ? 'charOptCat' : 'charOptBunny');
+      if (!opt) return;
+      opt.addEventListener('click', function(){
+        setFarmChar(k);
+        syncCharModal();
+        SFX.select();
+        closeCharModal();
+        var info = charInfo(k);
+        toast('「' + info.label + ' ' + info.name + '네 농장」으로 바뀌었어요! ' + info.emoji, 2000);
+        rabbitSay(k === 'cat' ? '냥냥! 지미가 도와줄게~ 🐱' : '안녕! 미미가 도와줄게~ 🐰', 2300);
+        heartBurst(RB.x, RB.y - 46);
+      });
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && charModalOpen) closeCharModal();
+    });
+  }
 
   /* 농장 캔버스 터치: pointerup 좌표로 밭 24칸 · 오브젝트 · 잡초 판별 */
   yardEl.addEventListener('pointerup', onYardPointerUp);
@@ -4984,12 +4855,16 @@ function bindEvents(){
 
 /* ═══════════════ 시작 ═══════════════ */
 function init(){
+  loadCharImages(startFarm);
+}
+function startFarm(){
   buildSprites();
   loadState();
   resizeScene();
   layoutHotspots();
   renderSeedbar();
   refreshHUD();
+  refreshCharUI();
   bindEvents();
   renderSignGuests();
   RB.x = 160; RB.y = 172; RB.facing = 1;
@@ -5014,7 +4889,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 else bfBoot();
 
 /* 웹 배포용: 토끼 이름 훅 */
-window.__farmSayHello = function(name){ BUNNY_LINES = bunnyLines(); rabbitSay(name + '야, 안녕! 🐰', 2800); };
+window.__farmSayHello = function(name, kind){ BUNNY_LINES = bunnyLines(); var e = kind === 'cat' ? '🐱' : '🐰'; rabbitSay(name + '야, 안녕! ' + e, 2800); };
 window.__farmToast = toast;
 
 })();
@@ -5022,7 +4897,10 @@ window.__farmToast = toast;
 <script id="bf-web-script">
 (function(){
   'use strict';
-  var NAME_KEY = 'bunny_name', DEFAULT_NAME = '미미', MAX_LEN = 8;
+  var NAME_KEY = 'bunny_name', CHAR_KEY = 'farm_char', MAX_LEN = 8;
+  var DEFAULT_NAME = { bunny: '미미', cat: '지미' };
+  var LABEL = { bunny: '토끼', cat: '고양이' };
+  var EMOJI = { bunny: '🐰', cat: '🐱' };
   var gate = window.__bfGate;
 
   function getSavedName(){
@@ -5031,19 +4909,30 @@ window.__farmToast = toast;
   function saveName(n){
     try { window.localStorage.setItem(NAME_KEY, n); } catch (e) {}
   }
-  function applyName(name){
-    name = name || DEFAULT_NAME;
-    var title = '토끼 ' + name + '네 농장';
+  function getChar(){
+    try { return window.localStorage.getItem(CHAR_KEY) === 'cat' ? 'cat' : 'bunny'; } catch (e) { return 'bunny'; }
+  }
+  function charTitle(name, kind){
+    kind = kind === 'cat' ? 'cat' : 'bunny';
+    name = name || getSavedName() || DEFAULT_NAME[kind];
+    return LABEL[kind] + ' ' + name + '네 농장';
+  }
+  function applyName(name, kind){
+    kind = kind === 'cat' ? 'cat' : 'bunny';
+    name = name || getSavedName() || DEFAULT_NAME[kind];
+    var title = LABEL[kind] + ' ' + name + '네 농장';
     document.title = title;
     var t = document.getElementById('farmTitleTxt');
     if (t) t.textContent = title;
     var b = document.getElementById('bunnyBtn');
-    if (b) b.setAttribute('aria-label', '토끼 ' + name + '에게 말 걸기');
+    if (b) b.setAttribute('aria-label', LABEL[kind] + ' ' + name + '에게 말 걸기 — 캐릭터 바꾸기');
     var btn = document.getElementById('farmTitleBtn');
-    if (btn) btn.setAttribute('aria-label', '토끼 ' + name + ' — 간판을 눌러 이름 바꾸기');
+    if (btn) btn.setAttribute('aria-label', LABEL[kind] + ' ' + name + ' — 간판을 눌러 캐릭터·이름 바꾸기');
     var lt = document.getElementById('bfLockTitle');
-    if (lt) lt.textContent = '🐰 ' + title;
+    if (lt) lt.textContent = EMOJI[kind] + ' ' + title;
   }
+  /* 메인 스크립트가 캐릭터를 바꾸면(refreshCharUI) 간판·제목도 함께 맞춘다 */
+  window.__farmCharHook = function(kind){ applyName(null, kind); };
 
   var modal = document.getElementById('bfName');
   var card = document.getElementById('bfNameCard');
@@ -5054,14 +4943,45 @@ window.__farmToast = toast;
   var previewName = document.getElementById('bfNamePreviewName');
   var titleEl = document.getElementById('bfNameTitle');
   var subEl = document.getElementById('bfNameSub');
-  var nameOpen = false, lastFocus = null;
+  var btnBunny = document.getElementById('bfCharBunny');
+  var btnCat = document.getElementById('bfCharCat');
+  var cvBunny = document.getElementById('bfCharFaceBunny');
+  var cvCat = document.getElementById('bfCharFaceCat');
+  var nameOpen = false, lastFocus = null, pickedChar = 'bunny', facesPainted = false;
 
   function clipName(s){
     var a = Array.from(String(s).replace(/\s+/g, ' ').trim());
     return a.length > MAX_LEN ? a.slice(0, MAX_LEN).join('') : a.join('');
   }
   function cleaned(){ return clipName(input.value); }
-  function updatePreview(){ if (previewName) previewName.textContent = cleaned() || DEFAULT_NAME; }
+  function paintFaces(){
+    if (facesPainted) return;
+    if (typeof window.__farmPaintFace !== 'function') return;
+    window.__farmPaintFace(cvBunny, 'bunny', 7);
+    window.__farmPaintFace(cvCat, 'cat', 7);
+    facesPainted = true;
+  }
+  function updatePreview(){
+    if (previewName) previewName.textContent = charTitle(cleaned(), pickedChar);
+  }
+  function syncCharCards(){
+    var pairs = [[btnBunny, 'bunny'], [btnCat, 'cat']];
+    for (var i = 0; i < pairs.length; i++) {
+      var b = pairs[i][0], k = pairs[i][1];
+      if (!b) continue;
+      var on = k === pickedChar;
+      b.classList.toggle('bf-sel', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    }
+    if (input) input.placeholder = DEFAULT_NAME[pickedChar];
+  }
+  function pickChar(k){
+    pickedChar = k === 'cat' ? 'cat' : 'bunny';
+    syncCharCards();
+    updatePreview();
+    if (err.textContent) err.textContent = '';
+    input.classList.remove('bf-bad');
+  }
   function shake(){
     card.classList.remove('bf-shake');
     input.classList.add('bf-bad');
@@ -5082,12 +5002,15 @@ window.__farmToast = toast;
     if (!modal || nameOpen) return;
     nameOpen = true;
     lastFocus = document.activeElement;
-    if (titleEl) titleEl.textContent = first ? '내 토끼 이름 정하기' : '토끼 이름 바꾸기';
-    if (subEl) subEl.textContent = first ? '농장 간판에 새길 토끼 이름을 지어 주세요! (1~8글자)' : '새 이름을 적어 주세요. (1~8글자)';
+    pickedChar = first ? 'bunny' : getChar();
+    if (titleEl) titleEl.textContent = first ? '내 농장 친구 정하기' : '캐릭터·이름 바꾸기';
+    if (subEl) subEl.textContent = first ? '함께 농사지을 친구와 이름을 골라 주세요! (1~8글자)' : '함께할 친구와 새 이름을 골라 주세요. (1~8글자)';
     if (skip) skip.hidden = !!first;
     input.value = first ? '' : getSavedName();
     err.textContent = '';
     input.classList.remove('bf-bad');
+    paintFaces();
+    syncCharCards();
     updatePreview();
     modal.classList.remove('bf-closing');
     modal.classList.add('bf-show');
@@ -5107,15 +5030,21 @@ window.__farmToast = toast;
 
   if (form) form.addEventListener('submit', function(e){
     e.preventDefault();
-    var raw = cleaned();
-    if (!raw) { err.textContent = '이름을 1~8글자로 적어 주세요'; shake(); try { input.focus(); } catch (e) {} return; }
-    var changed = raw !== getSavedName();
+    var hadName = !!getSavedName();
+    var prevChar = getChar();
+    var prevName = getSavedName() || DEFAULT_NAME[prevChar];
+    var raw = cleaned() || DEFAULT_NAME[pickedChar];
+    var changedName = raw !== prevName;
+    var changedChar = pickedChar !== prevChar;
     saveName(raw);
-    applyName(raw);
+    if (typeof window.__farmSetChar === 'function') window.__farmSetChar(pickedChar);
+    else { try { window.localStorage.setItem(CHAR_KEY, pickedChar); } catch (e2) {} }
+    applyName(raw, pickedChar);
     closeNameModal();
-    if (changed) {
-      if (typeof window.__farmSayHello === 'function') window.__farmSayHello(raw);
-      if (typeof window.__farmToast === 'function') window.__farmToast('간판이 「토끼 ' + raw + '네 농장」으로 바뀌었어요! 🪧', 2300);
+    if (!hadName || changedName || changedChar) {
+      var tag = LABEL[pickedChar] + ' ' + raw + '네 농장';
+      if (typeof window.__farmSayHello === 'function') window.__farmSayHello(raw, pickedChar);
+      if (typeof window.__farmToast === 'function') window.__farmToast('간판이 「' + tag + '」으로 바뀌었어요! 🪧', 2300);
     }
   });
   if (input) input.addEventListener('input', function(){
@@ -5123,18 +5052,22 @@ window.__farmToast = toast;
     input.classList.remove('bf-bad');
     updatePreview();
   });
+  if (btnBunny) btnBunny.addEventListener('click', function(){ pickChar('bunny'); });
+  if (btnCat) btnCat.addEventListener('click', function(){ pickChar('cat'); });
   if (skip) skip.addEventListener('click', function(){ closeNameModal(); });
   var editBtn = document.getElementById('farmTitleBtn');
   if (editBtn) editBtn.addEventListener('click', function(){ openNameModal(false); });
+  /* 상단 HUD 얼굴을 눌러도 같은 캐릭터·이름 팝업이 열린다 */
+  window.__farmCharPicker = function(){ openNameModal(false); };
 
-  /* 게임 시작(잠금 해제 또는 이미 해제된 채 접속) 뒤: 이름이 있으면 바로 적용, 없으면 첫 접속 이름 정하기 팝업 */
+  /* 게임 시작(잠금 해제 또는 이미 해제된 채 접속) 뒤: 이름이 있으면 바로 적용, 없으면 첫 접속 캐릭터·이름 정하기 팝업 */
   var gameBoot = window.__bfBoot;
   var entered = false;
   function onEnterGame(){
     if (entered) return;
     entered = true;
     var nm = getSavedName();
-    if (nm) { applyName(nm); return; }
+    if (nm) { applyName(nm, getChar()); return; }
     setTimeout(function(){ if (!getSavedName()) openNameModal(true); }, 420);
   }
   window.__bfBoot = function(){
