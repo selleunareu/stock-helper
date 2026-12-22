@@ -921,6 +921,65 @@ html.bf-locked .bf-lock,.bf-lock.bf-show{display:flex;}
 .hp-row.buffed{box-shadow:inset 0 1px 0 #6b4326,0 0 0 2px rgba(255,170,200,.55);}
 .hp-row.buffed .hp-fill{background:repeating-linear-gradient(90deg,#ffe180 0 3px,#ff9db4 3px 5px);}
 </style>
+<style id="farm-chair-rest-style">
+/* ═══════════════ 🪑 꾸미기 바로가기 · 하단 보유 가구 트레이 · 의자 휴식 팝업 ═══════════════ */
+.ptab-row{flex:none;position:relative;z-index:6;display:flex;gap:6px;padding:6px 8px;background:#4a2c18;border-bottom:3px solid #1c0f0a;box-shadow:inset 0 2px 0 #7a4a2a;}
+.ptab-row .ptabs{flex:1;min-width:0;display:flex;gap:6px;padding:0;background:none;border:0;box-shadow:none;}
+.ptab-row .ptab{min-height:46px;font-size:12.5px;padding:4px 4px;gap:4px;}
+.ptab-row .ptab .ptab-emoji{font-size:16px;}
+.ptab-row .ptab-dex{flex:0 0 auto;min-width:82px;padding:4px 6px;gap:4px;font-size:12px;}
+.ptab-row .ptab-deco{flex:0 0 auto;min-width:78px;padding:4px 6px;gap:4px;font-size:12px;color:#fff3d6;background:linear-gradient(180deg,#9a7448 0%,#7a5a32 100%);box-shadow:inset 0 2px 0 #b08a58,0 3px 0 #1c0f0a;}
+.ptab-row .ptab-deco.on{color:#3a2418;background:linear-gradient(180deg,#ffe9a8 0%,#f3cf86 100%);box-shadow:inset 0 0 0 2px #fff3c8,0 3px 0 #1c0f0a;}
+@media (max-width:360px){
+  .ptab-row{gap:4px;padding:6px 5px;}
+  .ptab-row .ptabs{gap:4px;}
+  .ptab-row .ptab{font-size:11px;padding:4px 3px;gap:3px;min-height:44px;}
+  .ptab-row .ptab .ptab-emoji{font-size:14px;}
+  .ptab-row .ptab-dex{min-width:0;padding:4px 4px;gap:2px;font-size:10.5px;}
+  .ptab-row .ptab-dex .dex-count{font-size:8px;padding:1px 2px;}
+  .ptab-row .ptab-deco{min-width:62px;padding:4px 4px;gap:2px;font-size:10.5px;}
+  .ptab-row .ptab-deco .ptab-emoji{font-size:14px;}
+}
+/* 하단 보유 가구 트레이 (꾸미기 모드에서 씨앗 줄 자리에 올라온다) */
+.deco-tray{display:none;align-items:center;gap:6px;overflow-x:auto;padding:8px 8px 6px;scrollbar-width:none;}
+.deco-tray::-webkit-scrollbar{display:none;}
+.deco-tray[hidden]{display:none !important;}
+.app.deco-on .deco-tray{display:flex;}
+.app.deco-on .bottom .seedbar{display:none !important;}
+.tray-chip{flex:none;min-height:48px;display:flex;align-items:center;gap:5px;padding:4px 9px 4px 6px;background:#f3e3bd;color:#3a2418;border:2px solid #1c0f0a;box-shadow:inset 0 0 0 2px #c9a45f,0 3px 0 #1c0f0a;}
+.tray-chip .px-ico{width:28px;height:24px;}
+.tray-txt{display:flex;flex-direction:column;line-height:1.25;text-align:left;white-space:nowrap;}
+.tray-txt b{font-size:10.5px;}
+.tray-txt i{font-style:normal;font-size:9.5px;font-weight:bold;color:#2f6a1c;}
+.tray-chip.sel{background:#ffe9a8;box-shadow:inset 0 0 0 2px #e8a03a,0 3px 0 #1c0f0a;outline:2px solid #d8462e;outline-offset:-2px;}
+.tray-chip.sel .tray-txt i{color:#8a3d0a;}
+.tray-chip:active{transform:translateY(2px);box-shadow:inset 0 0 0 2px #c9a45f,0 1px 0 #1c0f0a;}
+.tray-empty{flex:none;font-size:10.5px;line-height:1.3;color:#f0d9a8;white-space:nowrap;}
+.tray-go{flex:1;min-width:0;min-height:48px;display:flex;align-items:center;justify-content:center;padding:4px 8px;font-size:11.5px;font-weight:bold;color:#3a2418;background:linear-gradient(180deg,#ffe9a8 0%,#f3cf86 100%);border:2px solid #1c0f0a;box-shadow:inset 0 0 0 2px #fff3c8,0 3px 0 #1c0f0a;white-space:nowrap;}
+.tray-go:active{transform:translateY(2px);box-shadow:inset 0 0 0 2px #fff3c8,0 1px 0 #1c0f0a;}
+@media (max-width:340px){ .tray-empty{font-size:9.5px;} .tray-go{font-size:10.5px;padding:4px 5px;} }
+/* 🪑 의자 탭 → 휴식 확인 팝업 (일반 모드) */
+.chairpop{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(20,12,8,.58);overflow-y:auto;-webkit-overflow-scrolling:touch;}
+.chairpop.open{display:flex;}
+.chairpop-card{width:min(100%,304px);margin:auto;background:#f3e3bd;color:#3a2418;border:3px solid #1c0f0a;box-shadow:inset 0 0 0 2px #c9a45f,inset 0 0 0 4px #8a5a34,0 6px 0 rgba(0,0,0,.4);animation:cardIn .2s both;}
+.chairpop-head{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 6px 12px;background:repeating-linear-gradient(90deg,#6b4326 0 13px,#623c21 13px 15px);border-bottom:3px solid #1c0f0a;box-shadow:inset 0 2px 0 #8a5a34;}
+.chairpop-head h2{margin:0;font-size:14px;color:#fff3d6;text-shadow:1px 1px 0 #2e1a10;}
+.chairpop-body{padding:12px 12px 14px;}
+.chairpop-top{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.chairpop-ico{width:48px;height:48px;flex:none;background-size:contain;background-position:center;background-repeat:no-repeat;background-color:#fbf0d2;border:2px solid #1c0f0a;box-shadow:inset 0 0 0 2px #c9a45f;}
+.chairpop-desc{flex:1;min-width:0;margin:0;font-size:11.5px;line-height:1.45;color:#5b3a22;word-break:keep-all;}
+.chairpop-stats{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:9px;}
+.chairpop-stat{display:flex;flex-direction:column;gap:2px;padding:7px 8px;background:#fbf0d2;border:2px solid #8a5a34;box-shadow:0 2px 0 #c9a45f;}
+.chairpop-stat span{font-size:10px;color:#6b4326;}
+.chairpop-stat b{font-size:12px;color:#3a2418;white-space:nowrap;}
+.chairpop-stat b.hp{color:#a43426;}
+.chairpop-note{margin:0 0 10px;font-size:11px;line-height:1.45;color:#5b3a22;word-break:keep-all;}
+.chairpop-actions{display:flex;gap:8px;}
+.chairpop-actions button{min-height:48px;padding:8px 6px;font-size:12.5px;font-weight:bold;line-height:1.25;border:2px solid #1c0f0a;}
+.chairpop-rest{flex:2;color:#fff;background:linear-gradient(180deg,#7fc24e 0%,#5fa23a 100%);box-shadow:0 3px 0 #2e5a18,inset 0 1px 0 rgba(255,255,255,.35);text-shadow:1px 1px 0 #2e5a18;}
+.chairpop-close{flex:1;color:#5b3a22;background:#fbf0d2;box-shadow:0 3px 0 #c9a45f;}
+.chairpop-actions button:active{transform:translateY(2px);box-shadow:0 1px 0 #1c0f0a;}
+</style>
 </head>
 <body>
 
@@ -1012,11 +1071,14 @@ html.bf-locked .bf-lock,.bf-lock.bf-show{display:flex;}
   </header>
 
   <!-- 화면 전환 탭: 🌾 밭 마당 ↔ 🐔 축사 -->
-  <nav class="ptabs" role="tablist" aria-label="화면 전환">
-    <button type="button" class="ptab active" id="tabField" data-page="field" role="tab" aria-selected="true"><span class="ptab-emoji" aria-hidden="true">🌾</span>밭 마당</button>
-    <button type="button" class="ptab" id="tabBarn" data-page="barn" role="tab" aria-selected="false"><span class="ptab-emoji" aria-hidden="true">🐔</span>축사<i class="badge" id="barnBadge">0</i></button>
-    <button type="button" class="ptab ptab-dex" id="tabDex" aria-label="도감 열기"><span class="ptab-emoji" aria-hidden="true">📖</span>도감<i class="dex-count num" id="dexCount">0/0</i></button>
-  </nav>
+  <div class="ptab-row">
+    <nav class="ptabs" role="tablist" aria-label="화면 전환">
+      <button type="button" class="ptab active" id="tabField" data-page="field" role="tab" aria-selected="true"><span class="ptab-emoji" aria-hidden="true">🌾</span>밭 마당</button>
+      <button type="button" class="ptab" id="tabBarn" data-page="barn" role="tab" aria-selected="false"><span class="ptab-emoji" aria-hidden="true">🐔</span>축사<i class="badge" id="barnBadge">0</i></button>
+      <button type="button" class="ptab ptab-dex" id="tabDex" aria-label="도감 열기"><span class="ptab-emoji" aria-hidden="true">📖</span>도감<i class="dex-count num" id="dexCount">0/0</i></button>
+    </nav>
+    <button type="button" class="ptab ptab-deco" id="tabDeco" aria-pressed="false" aria-label="꾸미기 모드 켜기 — 마당에 가구를 놓아요"><span class="ptab-emoji" aria-hidden="true">🪑</span>꾸미기</button>
+  </div>
 
   <!-- 농장 마당 (🌾 밭 마당 ↔ 🐔 축사 한 캔버스) -->
   <main class="yard" id="yard" aria-label="농장 마당 — 밭과 오두막·우물·연못을 눌러 보세요">
@@ -1047,6 +1109,7 @@ html.bf-locked .bf-lock,.bf-lock.bf-show{display:flex;}
   <!-- 하단 -->
   <div class="bottom">
     <div class="seedbar" id="seedbar" role="group" aria-label="심을 씨앗 고르기"></div>
+    <div class="deco-tray" id="decoTray" role="group" aria-label="보유 가구 트레이 — 가구를 고르고 마당을 탭해 놓아요" hidden></div>
     <nav class="dock" aria-label="농장 메뉴">
       <button type="button" class="dock-btn" data-sheet="quests">
         <span class="di" id="diQuests" aria-hidden="true"></span><span>할 일</span>
@@ -1084,6 +1147,31 @@ html.bf-locked .bf-lock,.bf-lock.bf-show{display:flex;}
     <div class="cfm-actions">
       <button type="button" class="cfm-no" id="cfmNo">취소</button>
       <button type="button" class="cfm-yes" id="cfmYes">확인</button>
+    </div>
+  </div>
+</div>
+
+<!-- 🪑 의자 탭 → 휴식 확인 팝업 (일반 모드) -->
+<div class="chairpop" id="chairPop" role="dialog" aria-modal="true" aria-labelledby="chairPopTitle" aria-describedby="chairPopDesc chairPopNote" hidden>
+  <div class="chairpop-card">
+    <div class="chairpop-head">
+      <h2 id="chairPopTitle">🪑 나무 의자</h2>
+      <button type="button" class="sheet-close" id="chairPopX" aria-label="닫기">✕</button>
+    </div>
+    <div class="chairpop-body">
+      <div class="chairpop-top">
+        <span class="chairpop-ico" id="chairPopIco" aria-hidden="true"></span>
+        <p class="chairpop-desc" id="chairPopDesc">앉으면 기분 좋아요</p>
+      </div>
+      <div class="chairpop-stats">
+        <div class="chairpop-stat"><span>회복 속도</span><b id="chairPopHeal">HP +4 / 2.5초</b></div>
+        <div class="chairpop-stat"><span>현재 HP</span><b class="hp" id="chairPopHp">40/40</b></div>
+      </div>
+      <p class="chairpop-note" id="chairPopNote">누르면 주인공이 의자로 걸어가 앉아서 쉬어요 😴</p>
+      <div class="chairpop-actions">
+        <button type="button" class="chairpop-rest" id="chairPopRest">😴 휴식</button>
+        <button type="button" class="chairpop-close" id="chairPopClose">닫기</button>
+      </div>
     </div>
   </div>
 </div>
@@ -5597,7 +5685,7 @@ function onYardPointerUp(e){
   }
   if (state.decoMode) { onDecoTap(v.x, v.y); return; }
   var restIt = restFurnAt(v.x, v.y);
-  if (restIt) { tapOpenAt = Date.now(); startFurnRest(restIt); return; }
+  if (restIt) { openChairPop(restIt); return; }
   var tblIt = tableFurnAt(v.x, v.y);
   if (tblIt) { tapOpenAt = Date.now(); openTabletop(tblIt.id); return; }
   var obj = objectAt(v.x, v.y);
@@ -6876,6 +6964,7 @@ function applyPageUI(){
 function setPage(page){
   page = page === 'barn' ? 'barn' : 'field';
   if (PAGE === page) return;
+  closeChairPop();
   if (page === 'barn' && state.decoMode) exitDecoMode(true);
   PAGE = page;
   CAM_Y = 0;
@@ -8317,6 +8406,7 @@ function renderSheet(){
   else if (state.sheet === 'dex') body.innerHTML = dexHTML();
 }
 function openSheet(name){
+  closeChairPop();
   state.sheet = name;
   renderSheet();
   var sheet = document.getElementById('sheet');
@@ -8434,6 +8524,8 @@ function refreshHUD(){
   var hpNumEl = document.getElementById('hpNum');
   var hpTxt = state.hp + '/' + hMax;
   if (hpNumEl && hpNumEl.textContent !== hpTxt) hpNumEl.textContent = hpTxt;
+  var chairHpEl = document.getElementById('chairPopHp');
+  if (chairHpEl && chairPopId) chairHpEl.textContent = hpTxt;
   var hpFillEl = document.getElementById('hpFill');
   if (hpFillEl) hpFillEl.style.width = hPct + '%';
   var hpBuffEl = document.getElementById('hpBuff');
@@ -8689,6 +8781,28 @@ function bindEvents(){
     if (act === 'store'){ decoStoreSelected(); return; }
     if (act === 'demolish'){ decoDemolishSelected(); return; }
   });
+
+  /* 🪑 꾸미기 바로가기 탭 · 하단 보유 가구 트레이 · 의자 휴식 팝업 */
+  var tabDecoEl = document.getElementById('tabDeco');
+  if (tabDecoEl) tabDecoEl.addEventListener('click', function(){
+    if (state.decoMode){ try { SFX.select(); } catch (e) {} exitDecoMode(false); }
+    else enterDecoMode();
+  });
+  var decoTrayEl = document.getElementById('decoTray');
+  if (decoTrayEl) decoTrayEl.addEventListener('click', function(e){
+    var fc = e.target.closest ? e.target.closest('[data-trayfurn]') : null;
+    if (fc){ selectTrayFurn(fc.dataset.trayfurn); return; }
+    var go = e.target.closest ? e.target.closest('[data-traygo]') : null;
+    if (go){ openTrayShop(); return; }
+  });
+  var chairPopEl = document.getElementById('chairPop');
+  if (chairPopEl) {
+    chairPopEl.addEventListener('click', function(e){ if (e.target === chairPopEl) closeChairPop(); });
+    var cpx = document.getElementById('chairPopX'); if (cpx) cpx.addEventListener('click', closeChairPop);
+    var cpc = document.getElementById('chairPopClose'); if (cpc) cpc.addEventListener('click', closeChairPop);
+    var cpr = document.getElementById('chairPopRest'); if (cpr) cpr.addEventListener('click', confirmChairPop);
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && isChairPopOpen()) closeChairPop(); });
+  }
 
   document.getElementById('bunnyBtn').addEventListener('click', function(){
     if (typeof window.__farmCharPicker === 'function') { window.__farmCharPicker(); return; }
@@ -9380,6 +9494,7 @@ function buyFurn(k, btn){
     floatText(r.left + r.width / 2, r.top - 2, '+1 ' + def.emoji, 'gold small');
   }
   toast(def.emoji + ' ' + def.name + '을(를) 샀어요! 보관함에 ' + state.deco.inv[k] + '개 있어요 🛒', 1900);
+  updateDecoUI();
   refreshHUD();
   rerenderSheetKeepScroll();
 }
@@ -9412,6 +9527,7 @@ function askDumpFurnFromInv(k){
       save.deco();
       try { SFX.select(); } catch (e) {}
       toast(def.emoji + ' ' + def.name + '을(를) 버렸어요 (환불 없음)', 1800);
+      updateDecoUI();
       if (state.sheet === 'seeds') rerenderSheetKeepScroll();
     }
   });
@@ -9419,13 +9535,14 @@ function askDumpFurnFromInv(k){
 function enterDecoMode(){
   if (PAGE === 'barn') setPage('field');
   if (restState.on) stopRest('manual');
+  closeChairPop();
   var was = state.decoMode;
   state.decoMode = true;
   state.decoPending = null; state.decoMoveId = null; state.decoSelId = null;
   closeSheet();
   updateDecoUI();
   try { SFX.select(); } catch (e) {}
-  if (!was) toast('🪑 꾸미기 모드 — 반짝이는 자리를 탭해 가구를 놓고, 놓인 가구를 탭하면 옮기기·보관·철거할 수 있어요', 2500);
+  if (!was) toast('🪑 꾸미기 모드 — 아래 트레이에서 가구를 고르고 반짝이는 자리를 탭해 놓으세요', 2500);
 }
 function exitDecoMode(quiet){
   if (!state.decoMode) return;
@@ -9592,10 +9709,57 @@ function renderDecoBar(){
   bar.innerHTML = html;
   bar.hidden = false;
 }
+function renderDecoTray(){
+  var tray = document.getElementById('decoTray');
+  if (!tray) return;
+  var inv = (state.deco && state.deco.inv) || {};
+  var html = '', n = 0;
+  for (var i = 0; i < FURNITURE.length; i++){
+    var d = FURNITURE[i], c = inv[d.k] || 0;
+    if (c <= 0) continue;
+    n++;
+    var sel = state.decoPending === d.k;
+    html += '<button type="button" class="tray-chip' + (sel ? ' sel' : '') + '" data-trayfurn="' + d.k + '" aria-pressed="' + (sel ? 'true' : 'false') + '" aria-label="' + d.name + ' ' + c + '개 보유 — 눌러서 마당에 놓기">' +
+      '<span class="px-ico" style="background-image:url(' + (SP.url['furn_' + d.k] || '') + ')" aria-hidden="true"></span>' +
+      '<span class="tray-txt"><b>' + d.emoji + ' ' + d.name + '</b><i>×' + c + '개</i></span></button>';
+  }
+  if (!n){
+    html = '<span class="tray-empty">🪑 보유한 가구가 없어요</span>' +
+      '<button type="button" class="tray-go" data-traygo="1">🛒 상점 가구 탭으로 이동</button>';
+  }
+  tray.innerHTML = html;
+}
+function selectTrayFurn(k){
+  if (!state.decoMode) return;
+  var def = FURN_BY[k], inv = (state.deco && state.deco.inv) || {};
+  if (!def || (inv[k] || 0) <= 0) return;
+  if (state.decoPending === k){
+    state.decoPending = null;
+    try { SFX.select(); } catch (e) {}
+    updateDecoUI();
+    return;
+  }
+  state.decoPending = k; state.decoMoveId = null; state.decoSelId = null;
+  try { SFX.select(); } catch (e) {}
+  updateDecoUI();
+}
+function openTrayShop(){
+  state.shopTab = 'furn';
+  openSheet('seeds');
+}
 function updateDecoUI(){
   var chip = document.getElementById('decoChip');
   var on = state.decoMode && PAGE === 'field';
   if (chip) chip.hidden = !on;
+  var app = document.getElementById('app');
+  if (app) app.classList.toggle('deco-on', !!on);
+  var tabDeco = document.getElementById('tabDeco');
+  if (tabDeco) {
+    tabDeco.classList.toggle('on', !!on);
+    tabDeco.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  var tray = document.getElementById('decoTray');
+  if (tray) { renderDecoTray(); tray.hidden = !on; }
   renderDecoBar();
 }
 function furnitureHTML(){
@@ -9707,6 +9871,62 @@ function furnHitAt(vx, vy, filter){
 }
 function restFurnAt(vx, vy){ return furnHitAt(vx, vy, function(d){ return !!d.rest; }); }
 function tableFurnAt(vx, vy){ return furnHitAt(vx, vy, function(d){ return !!d.display; }); }
+/* ── 🪑 일반 모드: 의자 탭 → 휴식 확인 팝업 (휴식을 누르면 그 의자로 걸어가 쉰다) ── */
+var chairPopId = null;
+function chairPopItem(){
+  var pl = (state.deco && state.deco.placed) || [];
+  for (var i = 0; i < pl.length; i++) if (pl[i].id === chairPopId) return pl[i];
+  return null;
+}
+function isChairPopOpen(){
+  var m = document.getElementById('chairPop');
+  return !!(m && !m.hidden);
+}
+function openChairPop(it){
+  var def = FURN_BY[it.k];
+  if (!def || !def.rest) return;
+  if (restState.on && restState.furnId === it.id){
+    try { SFX.select(); } catch (e) {}
+    toast('이미 ' + def.emoji + ' ' + def.name + '에서 쉬는 중이에요 😴', 1800);
+    return;
+  }
+  chairPopId = it.id;
+  var ico = document.getElementById('chairPopIco');
+  if (ico) ico.style.backgroundImage = 'url(' + (SP.url['furn_' + it.k] || '') + ')';
+  var titleEl = document.getElementById('chairPopTitle');
+  if (titleEl) titleEl.textContent = def.emoji + ' ' + def.name;
+  var descEl = document.getElementById('chairPopDesc');
+  if (descEl) descEl.textContent = def.desc || '';
+  var healEl = document.getElementById('chairPopHeal');
+  if (healEl) healEl.textContent = 'HP +' + def.rest + ' / 2.5초';
+  var hMax = hpMax();
+  var hpEl = document.getElementById('chairPopHp');
+  if (hpEl) hpEl.textContent = state.hp + '/' + hMax;
+  var noteEl = document.getElementById('chairPopNote');
+  if (noteEl) noteEl.textContent = (state.hp >= hMax)
+    ? 'HP가 이미 가득 찼어요 💓 지금은 더 회복할 체력이 없어요.'
+    : '누르면 주인공이 의자로 걸어가 앉아서 쉬어요 😴';
+  var m = document.getElementById('chairPop');
+  if (!m) return;
+  m.hidden = false;
+  void m.offsetWidth;
+  m.classList.add('open');
+  try { SFX.select(); } catch (e) {}
+  try { document.getElementById('chairPopRest').focus({ preventScroll: true }); } catch (e) {}
+}
+function closeChairPop(){
+  var m = document.getElementById('chairPop');
+  chairPopId = null;
+  if (!m || m.hidden) return;
+  m.classList.remove('open');
+  setTimeout(function(){ if (!chairPopId && m) m.hidden = true; }, 180);
+}
+function confirmChairPop(){
+  var it = chairPopItem();
+  if (!it){ closeChairPop(); return; }
+  closeChairPop();
+  startFurnRest(it);
+}
 function startFurnRest(it){
   var def = FURN_BY[it.k];
   if (!def || !def.rest) return;
@@ -9912,6 +10132,8 @@ window.__farmPlaced = function(){ return state.deco.placed; };
 window.__farmFurnPlacedCount = furnPlacedCount;
 window.__farmRB = function(){ return { x: RB.x, y: RB.y, mode: RB.mode, speed: RB.speed, path: RB.path.slice(), wait: RB.wait }; };
 window.__farmRestState = function(){ return { on: restState.on, heal: restState.heal, furnId: restState.furnId, label: restState.label }; };
+window.__farmChairPop = function(){ return { open: isChairPopOpen(), id: chairPopId }; };
+window.__farmDecoPending = function(){ return state.decoPending; };
 
 /* 비밀번호 게이트가 열리기 전에는 게임을 시작하지 않고 기다린다 */
 var bfBooted = false;
