@@ -834,6 +834,93 @@ html.bf-locked .bf-lock,.bf-lock.bf-show{display:flex;}
 .yard{touch-action:none;}
 .app[data-page="barn"] .scroll-hint{display:none !important;}
 </style>
+<style id="farm-mission-deco-style">
+/* ═══════════════ 📮 우편함 미션 배달함 · 🪑 가구 자유 배치 · 💓 HP 최대 유지 버프 ═══════════════ */
+.shop-tabs{gap:5px;}
+.shop-tab{padding:6px 4px;font-size:12.5px;white-space:nowrap;}
+@media (max-width:340px){ .shop-tab{font-size:11px;padding:6px 2px;} }
+.ms-card{padding:9px 10px;margin-bottom:9px;background:#fbf0d2;border:2px solid #8a5a34;box-shadow:0 3px 0 #c9a45f;}
+.ms-card.new{background:#fff7df;border-color:#b86a1c;box-shadow:0 3px 0 #e0a23a,inset 0 0 0 2px #ffe9a8;}
+.ms-card.ready{background:#fff3c8;border-color:#c2570f;box-shadow:0 3px 0 #c2570f;}
+.ms-card.on{background:#fbf0d2;}
+.ms-top{display:flex;align-items:center;gap:5px;margin-bottom:5px;}
+.ms-ico{width:28px;height:28px;flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:16px;line-height:1;background:#f3e3bd;border:2px solid #8a5a34;box-shadow:inset 0 0 0 1px #fff6dc;}
+.ms-title{flex:1;min-width:0;font-size:12.5px;line-height:1.3;color:#3a2418;}
+.ms-tag{margin-left:auto;flex:none;font-style:normal;font-size:9.5px;font-weight:bold;padding:2px 5px;border:1px solid #3a1c08;line-height:1.3;white-space:nowrap;}
+.ms-tag.new{background:#7a3b12;color:#ffe180;}
+.ms-tag.on{background:#e9d6ab;color:#5b3a22;border-color:#8a5a34;}
+.ms-tag.ready{background:#2f6a1c;color:#fff6b0;border-color:#1c4210;}
+.ms-prog{display:flex;align-items:center;gap:6px;}
+.ms-prog .q-bar{flex:1;height:10px;background:#e6d5b0;border:2px solid #8a5a34;overflow:hidden;}
+.ms-prog .q-bar i{display:block;height:100%;background:repeating-linear-gradient(90deg,#8fe06a 0 3px,#63c24e 3px 5px);transition:width .25s;}
+.ms-card.ready .q-bar i{background:repeating-linear-gradient(90deg,#ffd25e 0 3px,#f0a838 3px 5px);}
+.ms-prog-num{flex:none;font-size:10px;color:#8a3d0a;white-space:nowrap;}
+.ms-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 8px;margin-top:7px;}
+.ms-reward{font-size:11px;line-height:1.35;color:#5b3a22;}
+.ms-reward b{color:#8a3d0a;}
+.ms-btns{display:flex;align-items:center;gap:6px;margin-left:auto;}
+.ms-btn{flex:0 0 auto;min-width:68px;min-height:44px;padding:4px 10px;}
+.ms-skip{background:#fbe3dc;border-color:#a43426;color:#a43426;box-shadow:0 3px 0 #d9a79a;}
+.ms-status{font-size:11px;color:#6b4326;white-space:nowrap;padding:4px 2px;}
+.ms-next{display:inline-block;margin-top:3px;font-size:10.5px;font-weight:bold;color:#8a4a1a;}
+.ms-slots{display:flex;align-items:center;justify-content:center;gap:6px;margin:8px 0 4px;font-size:11px;color:#5b3a22;}
+.ms-dots{display:inline-flex;gap:4px;}
+.ms-dots i{display:inline-block;width:11px;height:11px;background:#e6d5b0;border:2px solid #8a5a34;}
+.ms-dots i.on{background:#e0a23a;border-color:#7a3b12;}
+.ms-empty{margin-bottom:8px;background:#fbf0d2;border:2px dashed #c9a45f;}
+/* 🪑 상점 가구 탭 */
+.deco-toggle-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:46px;margin:0 0 8px;padding:8px 10px;font-family:inherit;font-size:12.5px;font-weight:bold;line-height:1.3;color:#fff;text-shadow:1px 1px 0 #2e1a10;background:linear-gradient(180deg,#9a7448 0%,#7a5a32 100%);border:2px solid #1c0f0a;box-shadow:0 3px 0 #3a2418,inset 0 1px 0 #b08a58;}
+.deco-toggle-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #3a2418;}
+.furn-card{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 10px;margin-bottom:8px;background:#fbf0d2;border:2px solid #8a5a34;box-shadow:0 3px 0 #c9a45f;}
+.furn-ico{width:44px;height:44px;flex:none;background-size:contain;background-position:center;background-repeat:no-repeat;background-color:#f3e3bd;border:2px solid #8a5a34;}
+.fc-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
+.fc-info b{font-size:12px;color:#3a2418;}
+.fc-info b em{font-style:normal;font-size:10.5px;color:#8a4a1a;}
+.fc-info span{font-size:10px;line-height:1.4;color:#6b4326;}
+.fc-own{font-style:normal;font-size:10.5px;font-weight:bold;color:#2f6a1c;}
+.fc-own.zero{color:#a43426;}
+.furn-card.locked{filter:grayscale(.6) brightness(.92);}
+.fc-effect{font-size:10px;font-weight:bold;line-height:1.35;color:#2c5a8a;background:#e6f0fb;border:1px solid #9cb8d8;padding:1px 4px;align-self:flex-start;}
+.fc-lock{flex:none;font-size:11px;font-weight:bold;color:#8a4a1a;white-space:nowrap;padding:8px 8px;background:#f3e3bd;border:2px solid #8a5a34;box-shadow:0 3px 0 #c9a45f;}
+/* 🧺 테이블 위 농작물·꽃 꾸미기 시트 */
+.top-now{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 10px;margin-bottom:8px;background:#fff3c8;border:2px solid #b86a1c;box-shadow:0 3px 0 #e0a23a;}
+.top-now-ico{width:36px;height:31px;flex:none;}
+.top-now-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
+.top-now-info b{font-size:11px;color:#8a4a1a;}
+.top-now-info span{font-size:12px;font-weight:bold;color:#3a2418;}
+.top-now .mini-btn{flex:none;min-width:118px;min-height:44px;padding:4px 6px;font-size:10.5px;}
+.top-empty{padding:9px 10px;margin-bottom:8px;font-size:11px;line-height:1.5;color:#6b4326;background:#fbf0d2;border:2px dashed #c9a45f;text-align:center;}
+.top-row{display:flex;align-items:center;gap:8px;padding:7px 9px;margin-bottom:7px;background:#fbf0d2;border:2px solid #8a5a34;box-shadow:0 3px 0 #c9a45f;}
+.top-row.on{background:#fff3c8;border-color:#c2570f;box-shadow:0 3px 0 #c2570f;}
+.top-row .px-ico{width:32px;height:27px;flex:none;}
+.top-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
+.top-info b{font-size:12px;color:#3a2418;}
+.top-info b em{font-style:normal;font-size:10.5px;color:#8a4a1a;}
+.top-info span{font-size:10px;line-height:1.35;color:#6b4326;}
+.top-on-tag{color:#2f6a1c !important;font-weight:bold;}
+.topbtn{flex:none;min-width:78px;min-height:44px;padding:4px 8px;}
+.top-on-mark{flex:none;font-size:11px;font-weight:bold;color:#2f6a1c;white-space:nowrap;}
+.fc-buy{flex:none;min-width:82px;min-height:44px;padding:4px 8px;}
+.fc-actions{display:flex;gap:6px;width:100%;}
+.fc-actions .mini-btn{flex:1;min-height:44px;padding:4px 4px;font-size:11px;}
+.mini-btn.danger2{background:#fbe3dc;border-color:#a43426;color:#a43426;box-shadow:0 3px 0 #d9a79a;}
+/* 🪑 마당 꾸미기 모드 */
+.deco-chip{position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:5px;min-height:44px;padding:5px 10px;white-space:nowrap;font-size:11px;font-weight:bold;color:#3a2418;background:#fff3c8;border:2px solid #1c0f0a;box-shadow:0 3px 0 #a8711c;}
+.deco-chip b{font-size:10px;color:#2f6a1c;background:#fbf0d2;border:1px solid #3b8f3a;padding:3px 6px;}
+.deco-chip[hidden]{display:none;}
+.deco-chip:active{transform:translate(-50%,2px);}
+.deco-bar{position:absolute;left:8px;right:8px;bottom:8px;z-index:8;padding:7px 8px 8px;background:#f3e3bd;color:#3a2418;border:2px solid #1c0f0a;box-shadow:inset 0 0 0 2px #c9a45f,0 3px 0 rgba(0,0,0,.4);}
+.deco-bar[hidden]{display:none;}
+.deco-bar-info{font-size:11.5px;line-height:1.4;font-weight:bold;margin-bottom:6px;word-break:keep-all;color:#3a2418;}
+.deco-bar-info span{font-weight:normal;font-size:10px;color:#6b4326;}
+.deco-bar-btns{display:flex;gap:5px;}
+.deco-bar-btns .mini-btn{flex:1;min-width:0;min-height:44px;font-size:11px;padding:4px 3px;}
+/* 💓 HP 최대 유지 버프 배지 */
+.hp-buff{flex:none;font-size:8.5px;font-weight:bold;color:#fff6b0;background:#8a3d5a;border:1px solid #1c0f0a;padding:1px 4px;white-space:nowrap;line-height:1.3;}
+.hp-buff[hidden]{display:none;}
+.hp-row.buffed{box-shadow:inset 0 1px 0 #6b4326,0 0 0 2px rgba(255,170,200,.55);}
+.hp-row.buffed .hp-fill{background:repeating-linear-gradient(90deg,#ffe180 0 3px,#ff9db4 3px 5px);}
+</style>
 </head>
 <body>
 
@@ -916,10 +1003,10 @@ html.bf-locked .bf-lock,.bf-lock.bf-show{display:flex;}
         <span class="ico-drop" id="icoDrop" aria-hidden="true"></span><b class="num" id="waterNum">5/5</b><i class="num" id="waterNext"></i>
       </div>
     </div>
-    <button type="button" class="hp-row" id="hpBtn" aria-label="HP 20/20 — 체력 회복·휴식 열기">
+    <button type="button" class="hp-row" id="hpBtn" aria-label="HP 40/40 — 체력 회복·휴식 열기">
       <span class="hp-ico" aria-hidden="true">💓</span><span class="hp-word">HP</span>
       <span class="hp-bar" aria-hidden="true"><i class="hp-fill" id="hpFill"></i></span>
-      <b class="hp-num num" id="hpNum">20/20</b>
+      <b class="hp-num num" id="hpNum">40/40</b><span class="hp-buff" id="hpBuff" hidden>∞ 10:00</span>
       <span class="hp-rest" id="hpRest" hidden>😴 쉬는 중</span>
     </button>
   </header>
@@ -953,6 +1040,8 @@ html.bf-locked .bf-lock,.bf-lock.bf-show{display:flex;}
     <div class="scroll-hint" id="scrollHint">▼ 아래로 밀면 밭이 더 있어요</div>
     <div class="rb-bubble" id="rbBubble" role="status"></div>
     <button type="button" class="rest-chip" id="restChip" hidden>😴 쉬는 중 <b>일어나기</b></button>
+    <button type="button" class="deco-chip" id="decoChip" hidden><span id="decoChipTxt">🪑 꾸미기 모드 중</span><b>완료</b></button>
+    <div class="deco-bar" id="decoBar" hidden></div>
   </main>
 
   <!-- 하단 -->
@@ -1348,7 +1437,8 @@ var K = {
   autosell:'farm_autosell', stats:'farm_stats',
   coop:'farm_coop', weeds:'farm_weeds', quests:'farm_quests', lvquest:'farm_lv_quest',
   barn:'farm_barn', hp:'farm_hp', seeds:'farm_seeds', items:'farm_items', dex:'farm_dex',
-  flowerStock:'farm_flower_stock', clock:'farm_clock'
+  flowerStock:'farm_flower_stock', clock:'farm_clock',
+  missions:'farm_missions', hpBuff:'farm_hp_buff', deco:'farm_deco'
 };
 
 /* ═══════════════ 저장 도우미 ═══════════════ */
@@ -1379,7 +1469,10 @@ var save = {
   hp:       function(){ writeJSON(K.hp, { hp: state.hp, max: hpMax(), t: state.hpT }); },
   seeds:    function(){ writeJSON(K.seeds, state.seeds); },
   items:    function(){ writeJSON(K.items, state.hpItems); },
-  dex:      function(){ writeJSON(K.dex, state.dex); }
+  dex:      function(){ writeJSON(K.dex, state.dex); },
+  missions: function(){ if (state.missions) writeJSON(K.missions, state.missions); },
+  hpBuff:   function(){ writeJSON(K.hpBuff, { until: state.hpBuffUntil || 0 }); },
+  deco:     function(){ if (state.deco) writeJSON(K.deco, state.deco); }
 };
 
 /* ═══════════════ 상태 ═══════════════ */
@@ -1412,27 +1505,31 @@ var state = {
   lvQuest: null,
   seed: 'carrot',
   sheet: null,
-  hp: 25,
+  hp: 40,
   hpT: Date.now(),
   shopTab: 'seeds',
   flowerStock: null,
   seeds: { carrot:6, strawberry:0, tomato:0, corn:0, pumpkin:0, flower:0 },
   hpItems: { drink:0, lunch:0 },
   dex: {},
+  missions: null,
+  hpBuffUntil: 0,
+  deco: { inv: {}, placed: [], seq: 0 },
+  decoMode: false, decoPending: null, decoMoveId: null, decoSelId: null, tableEditId: null,
   seedFocus: null
 };
 var freshStart = true;
 
 /* ═══════════════ 💓 HP (체력) · 휴식 · 회복 아이템 ═══════════════ */
-var HP_REGEN_MS = 12000;      /* 가만히 있으면 12초마다 HP +1 (자리 비운 시간도 반영) */
+var HP_REGEN_MS = 10000;      /* 가만히 있으면 10초마다 HP +1 (자리 비운 시간도 반영) */
 var REST_TICK_MS = 2500;      /* 휴식 중에는 2.5초마다 HP +2 */
 var REST_HEAL = 2;
 var REST_PT = { x: 156, y: 164 };   /* 집 툇마루 앞 (걸어가서 쉬는 자리) */
-var restState = { on:false, nextAt:0, lastSeen:0 };
+var restState = { on:false, nextAt:0, lastSeen:0, heal:REST_HEAL, furnId:null, label:'' };
 
 function hpMax(){
-  /* 기본 25, 매 레벨업마다 +3 (Lv.1=25 · Lv.10=52 · Lv.20=82 · Lv.28=106) */
-  return 25 + Math.max(0, Math.max(1, state.level) - 1) * 3;
+  /* 기본 40, 매 레벨업마다 +5 (Lv.1=40 · Lv.4=55 · Lv.10=85 · Lv.20=135 · Lv.28=175) */
+  return 40 + Math.max(0, Math.max(1, state.level) - 1) * 5;
 }
 function regenHp(now){
   now = now || Date.now();
@@ -1452,7 +1549,11 @@ function regenHp(now){
 function hpLow(){ return state.hp <= Math.min(3, Math.max(1, Math.floor(hpMax() * 0.15))); }
 function showRestUI(on){
   var chip = document.getElementById('restChip');
-  if (chip) chip.hidden = !on;
+  if (chip) {
+    chip.hidden = !on;
+    if (on) chip.innerHTML = '😴 ' + (restState.label ? restState.label + '에서' : '') + ' 쉬는 중 <b>일어나기</b>';
+    else chip.innerHTML = '😴 쉬는 중 <b>일어나기</b>';
+  }
   var rt = document.getElementById('hpRest');
   if (rt) rt.hidden = !on;
   var row = document.getElementById('hpBtn');
@@ -1461,6 +1562,7 @@ function showRestUI(on){
 function wakeFromRest(){
   if (!restState.on) return;
   restState.on = false;
+  restState.heal = REST_HEAL; restState.furnId = null; restState.label = '';
   state.hpT = Date.now();
   save.hp();
   showRestUI(false);
@@ -1471,6 +1573,7 @@ function wakeFromRest(){
 function stopRest(reason){
   if (!restState.on) return false;
   restState.on = false;
+  restState.heal = REST_HEAL; restState.furnId = null; restState.label = '';
   state.hpT = Date.now();
   save.hp();
   showRestUI(false);
@@ -1490,9 +1593,11 @@ function stopRest(reason){
 }
 function startRest(){
   if (restState.on) return;
+  if (state.decoMode) exitDecoMode(true);
   regenHp(Date.now());
   if (state.hp >= hpMax()){ SFX.select(); toast('HP가 이미 가득 찼어요! 💓'); return; }
   restState.on = true;
+  restState.heal = REST_HEAL; restState.furnId = null; restState.label = '';
   restState.nextAt = Date.now() + REST_TICK_MS;
   restState.lastSeen = Date.now();
   state.hpT = Date.now();
@@ -1518,7 +1623,8 @@ function restTick(now){
   restState.nextAt += REST_TICK_MS;
   var max = hpMax();
   if (state.hp >= max){ stopRest('full'); return; }
-  var gain = Math.min(REST_HEAL, max - state.hp);
+  var heal = restState.heal || REST_HEAL;
+  var gain = Math.min(heal, max - state.hp);
   state.hp += gain;
   state.hpT = now;
   save.hp();
@@ -1534,6 +1640,12 @@ function restTick(now){
 function needHp(cost){
   if (restState.on) wakeFromRest();
   var changed = regenHp(Date.now());
+  /* 💓 HP 최대 유지 버프 중에는 작업해도 HP가 깎이지 않고 최대치 유지 */
+  if (state.hpBuffUntil > Date.now()){
+    if (state.hp !== hpMax()){ state.hp = hpMax(); state.hpT = Date.now(); save.hp(); }
+    refreshHUD();
+    return true;
+  }
   if (state.hp < cost){
     if (changed) save.hp();
     SFX.error();
@@ -1566,7 +1678,7 @@ function addXp(amount){
 }
 function onLevelUp(before){
   SFX.levelup();
-  var oldHpMax = 25 + Math.max(0, Math.max(1, before) - 1) * 3;
+  var oldHpMax = 40 + Math.max(0, Math.max(1, before) - 1) * 5;
   var newHpMax = hpMax();
   if (newHpMax > oldHpMax){
     state.hp = Math.min(newHpMax, state.hp + (newHpMax - oldHpMax));
@@ -1948,6 +2060,77 @@ function loadState(){
   var ownedDex = dexOwnedFromSave();
   for (var ox in ownedDex){ if (!state.dex[ox]){ state.dex[ox] = 1; dexDirty = true; } }
   if (dexDirty) save.dex();
+
+  /* 📮 우편함 미션 배달함(farm_missions): 키가 없으면 미션 2개를 바로 배달해 두고, 이후 90~150초마다 3개까지 배달 */
+  state.missions = { list: [], next: 0, seq: 0 };
+  var msRaw = readJSON(K.missions);
+  var msDirty = false, msHad = !!(msRaw && typeof msRaw === 'object' && Array.isArray(msRaw.list));
+  if (msHad) {
+    for (var mri = 0; mri < msRaw.list.length && state.missions.list.length < MISSION_MAX; mri++){
+      var mr = msRaw.list[mri];
+      if (!mr || MISSION_TYPES.indexOf(mr.type) < 0) continue;
+      if (typeof mr.target !== 'number' || !isFinite(mr.target)) continue;
+      var mrw = mr.reward && typeof mr.reward === 'object' ? mr.reward : null;
+      var mKind = mrw && (mrw.kind === 'coin' || mrw.kind === 'xp' || mrw.kind === 'buff') ? mrw.kind : 'coin';
+      var mAmt = mrw && typeof mrw.amount === 'number' && isFinite(mrw.amount) ? Math.floor(mrw.amount) : (mKind === 'buff' ? 600 : 25);
+      if (mKind === 'buff' && mAmt <= 0) mAmt = 600;
+      state.missions.list.push({
+        id: String(mr.id || ('ms' + mri)),
+        type: mr.type,
+        target: Math.max(1, Math.min(20, Math.floor(mr.target))),
+        prog: Math.max(0, Math.min(20, Math.floor(mr.prog || 0))),
+        status: mr.status === 'on' ? 'on' : 'new',
+        reward: { kind: mKind, amount: Math.max(1, mAmt) }
+      });
+    }
+    if (typeof msRaw.seq === 'number' && isFinite(msRaw.seq)) state.missions.seq = Math.floor(msRaw.seq);
+    if (typeof msRaw.next === 'number' && isFinite(msRaw.next)) state.missions.next = msRaw.next;
+    if (msRaw.list.length > state.missions.list.length) msDirty = true;
+  }
+  if (!msHad) {
+    /* 첫 도입(기존 유저 포함): 체험할 수 있게 미션 2개를 바로 배달 */
+    state.missions.list = [];
+    for (var mri2 = 0; mri2 < 2; mri2++) state.missions.list.push(makeMission());
+    state.missions.next = Date.now() + randMissionDelay();
+    msDirty = true;
+  } else if (state.missions.list.length < MISSION_MAX && (!state.missions.next || state.missions.next < Date.now() - 1000)) {
+    state.missions.next = Date.now() + randMissionDelay();
+    msDirty = true;
+  }
+  if (msDirty) save.missions();
+
+  /* 🪑 가구 보관함·마당 배치(farm_deco): 없으면 빈 보관함·빈 마당으로 안전 초기화 */
+  state.deco = { inv: {}, placed: [], seq: 0 };
+  var dcRaw = readJSON(K.deco);
+  if (dcRaw && typeof dcRaw === 'object') {
+    if (dcRaw.inv && typeof dcRaw.inv === 'object' && !Array.isArray(dcRaw.inv)) {
+      for (var fll = 0; fll < FURN_KEYS.length; fll++){
+        var flk = FURN_KEYS[fll];
+        if (typeof dcRaw.inv[flk] === 'number' && isFinite(dcRaw.inv[flk]) && dcRaw.inv[flk] > 0) state.deco.inv[flk] = Math.min(999, Math.floor(dcRaw.inv[flk]));
+      }
+    }
+    if (Array.isArray(dcRaw.placed)) {
+      for (var fpl = 0; fpl < dcRaw.placed.length && state.deco.placed.length < 60; fpl++){
+        var fp = dcRaw.placed[fpl];
+        if (!fp || FURN_KEYS.indexOf(fp.k) < 0) continue;
+        if (typeof fp.x !== 'number' || typeof fp.y !== 'number' || !isFinite(fp.x) || !isFinite(fp.y)) continue;
+        var fpit = { id: String(fp.id || ('d' + fpl)), k: fp.k, x: fp.x, y: fp.y };
+        if (fp.k === 'table' && typeof fp.top === 'string' && TABLE_TOP_KEYS.indexOf(fp.top) >= 0) fpit.top = fp.top;
+        state.deco.placed.push(fpit);
+      }
+    }
+    if (typeof dcRaw.seq === 'number' && isFinite(dcRaw.seq)) state.deco.seq = Math.floor(dcRaw.seq);
+  }
+
+  /* 💓 HP 최대 유지 버프(farm_hp_buff): 버프 중이면 HP를 가득 채워 두고 유지 (게임 시계 기준이라 오프라인 정지) */
+  state.hpBuffUntil = 0;
+  var hbRaw = readJSON(K.hpBuff);
+  if (hbRaw && typeof hbRaw === 'object' && typeof hbRaw.until === 'number' && isFinite(hbRaw.until) && hbRaw.until > 0) state.hpBuffUntil = hbRaw.until;
+  if (state.hpBuffUntil > Date.now()) {
+    if (state.hp !== hpMax()) { state.hp = hpMax(); state.hpT = Date.now(); writeJSON(K.hp, { hp: state.hp, max: hpMax(), t: state.hpT }); }
+  } else if (state.hpBuffUntil > 0) {
+    state.hpBuffUntil = 0; writeJSON(K.hpBuff, { until: 0 });
+  }
 }
 
 /* ═══════════════ 소리 (AudioContext 있을 때만, 첫 터치 뒤에만) ═══════════════ */
@@ -3100,6 +3283,11 @@ function buildSprites(){
     g.beginPath(); g.moveTo(7.6, 9.8); g.lineTo(10.8, 9.8); g.stroke();
   });
 
+  /* 🪑 가구 아이콘 */
+  for (var fui = 0; fui < FURNITURE.length; fui++){
+    var fud = FURNITURE[fui];
+    SP.url['furn_' + fud.k] = makeFurnIcon(fud);
+  }
   var setBg = function(id, url){ var el = document.getElementById(id); if (el) el.style.backgroundImage = 'url(' + url + ')'; };
   setBg('icoCoin', SP.url.coin);
   setBg('icoDrop', SP.url.drop);
@@ -5283,7 +5471,10 @@ function drawScene(ts, now){
   drawAmbient(now);
   for (var i = 0; i < NPLOTS; i++) drawPlotTile(i, now);
   drawYardWeeds(now);
+  if (state.decoMode) drawDecoOverlay(now);
+  drawFurnitureLayer(now, 'back', RB.y);
   drawBunny(ts, now);
+  drawFurnitureLayer(now, 'front', RB.y);
   if (restState.on) drawRestFx(now);
   drawParts();
   sctx.restore();
@@ -5326,7 +5517,7 @@ function vToScreen(vx, vy){
 var yardDrag = { on: false, id: null, y0: 0, cam0: 0, moved: false, lock: false };
 function yardDragDown(e){
   if (e.pointerType === 'mouse' && e.button !== 0) return;
-  if (e.target && e.target.closest && e.target.closest('#barnUi, #restChip')) return;
+  if (e.target && e.target.closest && e.target.closest('#barnUi, #restChip, #decoChip, #decoBar')) return;
   yardDrag.on = true; yardDrag.id = e.pointerId; yardDrag.y0 = e.clientY; yardDrag.cam0 = CAM_Y; yardDrag.moved = false;
 }
 function yardDragMove(e){
@@ -5395,7 +5586,7 @@ var tapOpenAt = 0;   /* 캔버스 탭으로 시트를 연 직후 따라오는 �
 function onYardPointerUp(e){
   if (yardDrag.moved || yardDrag.lock) return;   /* 스크롤 드래그로 끝난 터치는 탭으로 치지 않는다 */
   if (e.pointerType === 'mouse' && e.button !== 0) return;
-  if (e.target && e.target.closest && e.target.closest('#barnUi, #restChip')) return;   /* 축사·휴식 칩 HTML 버튼이 직접 처리 */
+  if (e.target && e.target.closest && e.target.closest('#barnUi, #restChip, #decoChip, #decoBar')) return;   /* 축사·휴식 칩 HTML 버튼이 직접 처리 */
   var v = yardToVirtual(e.clientX, e.clientY);
   if (!v) return;
   if (PAGE === 'barn') {
@@ -5404,9 +5595,14 @@ function onYardPointerUp(e){
     walkToTap(v.x, v.y);
     return;
   }
+  if (state.decoMode) { onDecoTap(v.x, v.y); return; }
+  var restIt = restFurnAt(v.x, v.y);
+  if (restIt) { tapOpenAt = Date.now(); startFurnRest(restIt); return; }
+  var tblIt = tableFurnAt(v.x, v.y);
+  if (tblIt) { tapOpenAt = Date.now(); openTabletop(tblIt.id); return; }
   var obj = objectAt(v.x, v.y);
   if (obj === 'house' || obj === 'chest') { tapOpenAt = Date.now(); openSheet('storage'); return; }
-  if (obj === 'mail') { tapOpenAt = Date.now(); openSheet('orders'); return; }
+  if (obj === 'mail') { tapOpenAt = Date.now(); openSheet('mailbox'); return; }
   if (obj === 'well') { onWellTap(); return; }
   var wi = weedIndexAt(v.x, v.y);
   if (wi >= 0) { clearYardWeed(wi); return; }
@@ -6680,6 +6876,7 @@ function applyPageUI(){
 function setPage(page){
   page = page === 'barn' ? 'barn' : 'field';
   if (PAGE === page) return;
+  if (page === 'barn' && state.decoMode) exitDecoMode(true);
   PAGE = page;
   CAM_Y = 0;
   try { sessionStorage.setItem('farm_page', page); } catch (e) {}
@@ -7455,9 +7652,9 @@ function orderCardHTML(slot, o, extra){
 }
 function renderSignGuests(){
   var sg = document.getElementById('orderTag');
-  if (sg && state.orders) {
-    var names = state.orders.list.map(function(o){ return GUESTS[o.g].n; }).join(', ');
-    sg.setAttribute('aria-label', '우편함에서 손님 주문 보기 — ' + names);
+  if (sg) {
+    var attn = missionAttentionCount();
+    sg.setAttribute('aria-label', '우편함 — 미션 배달함 열기' + (attn > 0 ? ' (' + attn + '개 확인)' : ''));
   }
 }
 function renderOrders(){
@@ -7647,14 +7844,16 @@ function hpItemsHTML(){
 function seedsHTML(){
   var focusK = state.seedFocus || '';
   state.seedFocus = null;
-  var tab = state.shopTab === 'food' ? 'food' : 'seeds';
+  var tab = state.shopTab === 'food' ? 'food' : (state.shopTab === 'furn' ? 'furn' : 'seeds');
   var html = '<div class="shop-tabs" role="tablist" aria-label="상점 탭">' +
     '<button type="button" class="shop-tab' + (tab === 'seeds' ? ' active' : '') + '" data-shoptab="seeds" role="tab" aria-selected="' + (tab === 'seeds') + '">🌱 씨앗</button>' +
     '<button type="button" class="shop-tab' + (tab === 'food' ? ' active' : '') + '" data-shoptab="food" role="tab" aria-selected="' + (tab === 'food') + '">🍔 음식</button>' +
+    '<button type="button" class="shop-tab' + (tab === 'furn' ? ' active' : '') + '" data-shoptab="furn" role="tab" aria-selected="' + (tab === 'furn') + '">🪑 가구</button>' +
     '</div>';
+  if (tab === 'furn') return html + furnitureHTML();
   if (tab === 'food'){
     html += '<div class="sec-head">🍔 음식 · 💓 HP 회복 아이템 <span>사서 보관하거나 바로 사용해요</span></div>' + hpItemsHTML();
-    html += '<p class="sheet-note" style="text-align:center;padding:2px 4px 6px;margin:8px 0 0">🛒 음식은 체력(HP)을 회복해요 · 최대 HP는 레벨이 오를 때마다 +3씩 늘어나요</p>';
+    html += '<p class="sheet-note" style="text-align:center;padding:2px 4px 6px;margin:8px 0 0">🛒 음식은 체력(HP)을 회복해요 · 최대 HP는 레벨이 오를 때마다 +5씩 늘어나요</p>';
     return html;
   }
   html += '<div class="sec-head">🌱 씨앗 <span>코인으로 사서 빈 밭에 심어요</span></div>';
@@ -7756,9 +7955,11 @@ function hpSheetHTML(){
     '<div class="hp-big-mid"><b class="num">HP ' + hp + ' / ' + max + '</b>' +
     '<div class="hp-big-bar" role="progressbar" aria-label="HP" aria-valuemin="0" aria-valuemax="' + max + '" aria-valuenow="' + hp + '"><i style="width:' + pct + '%"></i></div></div>' +
     '<span class="hp-big-pct num">' + pct + '%</span></div>' +
-    '<p class="hp-desc">' + (hp >= max
+    '<p class="hp-desc">' + ((state.hpBuffUntil || 0) > Date.now()
+      ? ('💓 <b>HP 최대 유지 버프</b> 진행 중 — 남은 시간 <b class="num" id="hpBuffLeft">∞ ' + fmtBuffLeft() + '</b>')
+      : (hp >= max
       ? 'HP가 가득 찼어요! 💓'
-      : ('가만히 있으면 12초마다 HP +1 · 다음 +1까지 <b>' + nextIn + '초</b>')) + '</p></div>';
+      : ('가만히 있으면 10초마다 HP +1 · 다음 +1까지 <b>' + nextIn + '초</b>'))) + '</p></div>';
 
   html += '<div class="rest-box">' +
     '<div class="rest-head"><b>😴 집 툇마루에서 쉬기</b></div>' +
@@ -7768,6 +7969,7 @@ function hpSheetHTML(){
     (restState.on
       ? '<button type="button" class="mini-btn rest-btn on" data-rest="stop">☀️ 일어나기</button>'
       : '<button type="button" class="mini-btn primary rest-btn" data-rest="start">😴 잠깐 쉬기</button>') +
+    '<p class="rest-desc" style="margin:7px 0 0">🪑 마당에 놓은 <b>나무 의자·폭신 벤치·포근 안락의자</b>를 누르면 2.5초마다 <b>HP +4 / +6 / +9</b>로 더 빠르게 회복해요!</p>' +
     '</div>';
 
   html += '<div class="sec-head">🍎 농작물 먹기 <span>소량 회복 · 창고 작물 1개</span></div>';
@@ -7975,6 +8177,7 @@ function upgradesHTML(){
 
 /* ═══════════════ 오늘의 할 일 ═══════════════ */
 function questProgress(type, amount, crop){
+  missionProgress(type, amount, crop);
   if (!state.quests) return;
   var changed = false, justDone = [];
   for (var i = 0; i < state.quests.list.length; i++){
@@ -8092,7 +8295,7 @@ function claimQuest(idx, btn){
   if (state.sheet === 'quests') renderSheet();
 }
 
-var SHEET_TITLES = { quests:'오늘의 할 일 ✅', orders:'손님 주문 🧾', storage:'수확물 창고 🧺', seeds:'🛒 상점', hp:'💓 체력 회복 · 휴식', upgrades:'농장 업그레이드 ✨', barn:'축사 관리 🐔', dex:'📖 도감' };
+var SHEET_TITLES = { quests:'오늘의 할 일 ✅', orders:'손님 주문 🧾', mailbox:'📮 우편함 — 미션 배달함', tabletop:'🧺 피크닉 테이블 위 꾸미기', storage:'수확물 창고 🧺', seeds:'🛒 상점', hp:'💓 체력 회복 · 휴식', upgrades:'농장 업그레이드 ✨', barn:'축사 관리 🐔', dex:'📖 도감' };
 
 function renderSheet(){
   if (!state.sheet) return;
@@ -8103,6 +8306,8 @@ function renderSheet(){
       '<div class="order-list" id="orderList"></div>';
     renderOrders();
   }
+  else if (state.sheet === 'mailbox') body.innerHTML = mailboxHTML();
+  else if (state.sheet === 'tabletop') body.innerHTML = tabletopHTML();
   else if (state.sheet === 'storage') body.innerHTML = storageHTML();
   else if (state.sheet === 'seeds') body.innerHTML = seedsHTML();
   else if (state.sheet === 'hp') body.innerHTML = hpSheetHTML();
@@ -8219,19 +8424,30 @@ function refreshHUD(){
   }
   lastCoinsShown = state.coins;
 
-  /* 💓 HP 표시 · 자동 회복(12초마다 +1, 자리 비운 시간 반영) */
+  /* 💓 HP 표시 · 자동 회복(10초마다 +1, 자리 비운 시간 반영) */
   var hpChanged = regenHp(Date.now());
   if (hpChanged) save.hp();
-  var hMax = hpMax(), hPct = Math.round(state.hp / hMax * 100);
+  var hMax = hpMax();
+  var buffOn = (state.hpBuffUntil || 0) > Date.now();
+  if (buffOn && state.hp !== hMax){ state.hp = hMax; state.hpT = Date.now(); save.hp(); }
+  var hPct = Math.round(state.hp / hMax * 100);
   var hpNumEl = document.getElementById('hpNum');
   var hpTxt = state.hp + '/' + hMax;
   if (hpNumEl && hpNumEl.textContent !== hpTxt) hpNumEl.textContent = hpTxt;
   var hpFillEl = document.getElementById('hpFill');
   if (hpFillEl) hpFillEl.style.width = hPct + '%';
+  var hpBuffEl = document.getElementById('hpBuff');
+  if (hpBuffEl) {
+    if (buffOn){ var hbTxt = '∞ ' + fmtBuffLeft(); if (hpBuffEl.textContent !== hbTxt) hpBuffEl.textContent = hbTxt; hpBuffEl.hidden = false; }
+    else hpBuffEl.hidden = true;
+  }
+  var hpBufLeftEl = document.getElementById('hpBuffLeft');
+  if (hpBufLeftEl && buffOn) hpBufLeftEl.textContent = '∞ ' + fmtBuffLeft();
   var hpBtnEl = document.getElementById('hpBtn');
   if (hpBtnEl) {
-    hpBtnEl.classList.toggle('low', hpLow());
-    hpBtnEl.setAttribute('aria-label', 'HP ' + state.hp + '/' + hMax + ' — 체력 회복·휴식 열기');
+    hpBtnEl.classList.toggle('low', !buffOn && hpLow());
+    hpBtnEl.classList.toggle('buffed', buffOn);
+    hpBtnEl.setAttribute('aria-label', 'HP ' + state.hp + '/' + hMax + (buffOn ? ' — HP 최대 유지 중 ' + fmtBuffLeft() : '') + ' — 체력 회복·휴식 열기');
   }
   if (restState.on && state.hp >= hMax) stopRest('full');
 
@@ -8285,20 +8501,32 @@ function refreshHUD(){
       if (state.orders.list[os] && canDeliver(state.orders.list[os])) ready++;
     }
   }
-  var badges = [document.getElementById('orderBadge'), document.getElementById('signBadge')];
-  for (var bi = 0; bi < badges.length; bi++) {
-    var bEl = badges[bi];
-    if (!bEl) continue;
-    bEl.textContent = ready > 0 ? String(ready) : '';
-    bEl.classList.toggle('show', ready > 0);
-    if (bEl.parentNode && bEl.parentNode.classList.contains('hs-tag')) bEl.parentNode.classList.toggle('has-badge', ready > 0);
+  var oBadge = document.getElementById('orderBadge');
+  if (oBadge) {
+    oBadge.textContent = ready > 0 ? String(ready) : '';
+    oBadge.classList.toggle('show', ready > 0);
     if (ready > lastReady) {
-      bEl.classList.remove('pulse');
-      void bEl.offsetWidth;
-      bEl.classList.add('pulse');
+      oBadge.classList.remove('pulse');
+      void oBadge.offsetWidth;
+      oBadge.classList.add('pulse');
     }
   }
   lastReady = ready;
+
+  /* 📮 우편함 배지: 새로 도착한 미션(수락 전) + 보상 받을 수 있는 완료 미션 수 */
+  var msAttn = missionAttentionCount();
+  var sbEl = document.getElementById('signBadge');
+  if (sbEl) {
+    sbEl.textContent = msAttn > 0 ? String(msAttn) : '';
+    sbEl.classList.toggle('show', msAttn > 0);
+    if (sbEl.parentNode && sbEl.parentNode.classList.contains('hs-tag')) sbEl.parentNode.classList.toggle('has-badge', msAttn > 0);
+    if (msAttn > lastMsAttn) {
+      sbEl.classList.remove('pulse');
+      void sbEl.offsetWidth;
+      sbEl.classList.add('pulse');
+    }
+  }
+  lastMsAttn = msAttn;
 
   /* 오늘의 할 일: 보상 받을 수 있는 개수 배지 */
   var claimable = 0;
@@ -8413,6 +8641,8 @@ function frame(ts){
     tickFlowerRestock(now);
     if (now - lastBarnPersist > 8000 && state && state.barn) { lastBarnPersist = now; save.barn(); if (state.coop) save.coop(); }
     if (restState.on) restTick(now);
+    tickHpBuff(now);
+    tickMissions(now);
     if (processBarn(now)) {
       refreshAll();
       if (state.sheet === 'barn') rerenderSheetKeepScroll();
@@ -8443,6 +8673,22 @@ function bindEvents(){
   if (hpBtnBind) hpBtnBind.addEventListener('click', function(){ try { SFX.select(); } catch (e) {} openSheet('hp'); });
   var restChipBind = document.getElementById('restChip');
   if (restChipBind) restChipBind.addEventListener('click', function(){ stopRest('manual'); });
+
+  /* 🪑 꾸미기 모드 칩(완료) · 가구 동작 바(옮기기/보관함/철거/닫기) */
+  var decoChipBind = document.getElementById('decoChip');
+  if (decoChipBind) decoChipBind.addEventListener('click', function(){ try { SFX.select(); } catch (e) {} exitDecoMode(false); });
+  var decoBarBind = document.getElementById('decoBar');
+  if (decoBarBind) decoBarBind.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-deco]') : null;
+    if (!b) return;
+    var act = b.dataset.deco;
+    try { SFX.select(); } catch (err) {}
+    if (act === 'cancel'){ state.decoPending = null; state.decoMoveId = null; updateDecoUI(); return; }
+    if (act === 'close'){ state.decoSelId = null; updateDecoUI(); return; }
+    if (act === 'move'){ decoMoveSelected(); return; }
+    if (act === 'store'){ decoStoreSelected(); return; }
+    if (act === 'demolish'){ decoDemolishSelected(); return; }
+  });
 
   document.getElementById('bunnyBtn').addEventListener('click', function(){
     if (typeof window.__farmCharPicker === 'function') { window.__farmCharPicker(); return; }
@@ -8539,8 +8785,26 @@ function bindEvents(){
     if (claimBtn) { claimQuest(Number(claimBtn.dataset.claim), claimBtn); return; }
     var sellBtn = t.closest ? t.closest('[data-sell]') : null;
     if (sellBtn) { sellCrop(sellBtn.dataset.sell, sellBtn.dataset.all === '1', sellBtn); return; }
+    var maccBtn = t.closest ? t.closest('[data-maccept]') : null;
+    if (maccBtn) { acceptMission(maccBtn.dataset.maccept); return; }
+    var mrejBtn = t.closest ? t.closest('[data-mreject]') : null;
+    if (mrejBtn) { rejectMission(mrejBtn.dataset.mreject); return; }
+    var mclmBtn = t.closest ? t.closest('[data-mclaim]') : null;
+    if (mclmBtn) { claimMission(mclmBtn.dataset.mclaim, mclmBtn); return; }
+    var topSetBtn = t.closest ? t.closest('[data-topset]') : null;
+    if (topSetBtn) { setTableTop(topSetBtn.dataset.topset); return; }
+    var topClearBtn = t.closest ? t.closest('[data-topclear]') : null;
+    if (topClearBtn) { clearTableTop(); return; }
+    var decoPanelBtn = t.closest ? t.closest('[data-decopanel]') : null;
+    if (decoPanelBtn) { enterDecoMode(); return; }
+    var bfurnBtn = t.closest ? t.closest('[data-buyfurn]') : null;
+    if (bfurnBtn) { buyFurn(bfurnBtn.dataset.buyfurn, bfurnBtn); return; }
+    var pfurnBtn = t.closest ? t.closest('[data-placefurn]') : null;
+    if (pfurnBtn) { placeFurnFromInv(pfurnBtn.dataset.placefurn); return; }
+    var dfurnBtn = t.closest ? t.closest('[data-dumpfurn]') : null;
+    if (dfurnBtn) { askDumpFurnFromInv(dfurnBtn.dataset.dumpfurn); return; }
     var stBtn = t.closest ? t.closest('[data-shoptab]') : null;
-    if (stBtn) { state.shopTab = stBtn.dataset.shoptab === 'food' ? 'food' : 'seeds'; SFX.select(); renderSheet(); return; }
+    if (stBtn) { var stt = stBtn.dataset.shoptab; state.shopTab = (stt === 'food' || stt === 'furn') ? stt : 'seeds'; SFX.select(); renderSheet(); return; }
     var bsBtn = t.closest ? t.closest('[data-buyseed]') : null;
     if (bsBtn) { buySeed(bsBtn.dataset.buyseed, Number(bsBtn.dataset.qty), bsBtn); return; }
     var bfSeedBtn = t.closest ? t.closest('[data-buyflower]') : null;
@@ -8605,6 +8869,961 @@ function bindEvents(){
   window.addEventListener('orientationchange', function(){
     setTimeout(resizeScene, 180);
   });
+}
+
+/* ═══════════════ 📮 우편함 미션 배달함 ═══════════════
+   · 마당의 우편함 이름은 그대로 '우편함' — 누르면 손님 주문 대신 이 미션 배달함 시트가 열린다.
+   · 미션은 최대 3개까지 배달되고, 플레이 시간(게임 시계) 90~150초마다 슬롯이 비면 새로 배달된다.
+   · 카드마다 수락 / 포기 → 수락한 미션만 실제 농장 행동이 카운트되고, 완료되면 보상 받기.
+   · 보상은 랜덤: 🪙 코인 35% · ⭐ XP 35% · 💓 HP 10분간 최대 유지 버프 30% */
+var MISSION_MAX = 3;
+var MISSION_TYPES = ['harvest', 'water', 'plant', 'clear', 'egg'];
+var MISSION_DELIVER_MIN_MS = 90000, MISSION_DELIVER_MAX_MS = 150000;
+var HP_BUFF_MS = 600000;
+var lastMsAttn = 0;
+
+function randMissionDelay(){ return MISSION_DELIVER_MIN_MS + Math.random() * (MISSION_DELIVER_MAX_MS - MISSION_DELIVER_MIN_MS); }
+function missionIcon(type){
+  return type === 'harvest' ? '🌾' : type === 'water' ? '💧' : type === 'plant' ? '🌱' : type === 'clear' ? '🧹' : '🥚';
+}
+function missionTitle(m){
+  switch (m.type){
+    case 'harvest': return '작물 ' + m.target + '개 수확하기';
+    case 'water':   return '밭에 물 ' + m.target + '번 주기';
+    case 'plant':   return '씨앗 ' + m.target + '번 심기';
+    case 'clear':   return '잡초·돌 ' + m.target + '개 치우기';
+    case 'egg':     return '축사에서 알 ' + m.target + '개 줍기';
+  }
+  return '농장 미션';
+}
+function missionBarnReady(){
+  for (var i = 0; i < BARN_KEYS.length; i++){ if (barnBuilt(BARN_KEYS[i])) return true; }
+  return false;
+}
+/* 현재 레벨에서 실제로 할 수 있는 가벼운 농장 활동만 후보 (축사 미션은 Lv.15 이상 + 축사 지었을 때만) */
+function missionPool(){
+  var pool = [
+    { type:'harvest', w:26, min:3, max:5 },
+    { type:'water',   w:24, min:4, max:7 },
+    { type:'plant',   w:20, min:3, max:5 },
+    { type:'clear',   w:17, min:2, max:3 }
+  ];
+  if (state.level >= 15 && missionBarnReady()) pool.push({ type:'egg', w:13, min:2, max:3 });
+  return pool;
+}
+/* 랜덤 보상: 🪙 코인 35% · ⭐ XP 35% · 💓 HP 10분 최대 유지 30% (레벨 비례 범위) */
+function rollMissionReward(){
+  var r = Math.random(), L = Math.max(1, state.level || 1);
+  if (r < 0.35){
+    var cb = Math.min(120, 25 + (L - 1) * 7);
+    var ca = Math.max(25, Math.min(120, Math.round(cb * (0.85 + Math.random() * 0.3))));
+    return { kind:'coin', amount: ca };
+  }
+  if (r < 0.70){
+    var xb = Math.min(60, 18 + (L - 1) * 3.2);
+    var xa = Math.max(18, Math.min(60, Math.round(xb * (0.85 + Math.random() * 0.3))));
+    return { kind:'xp', amount: xa };
+  }
+  return { kind:'buff', amount: 600 };
+}
+function makeMission(){
+  if (!state.missions) state.missions = { list: [], next: 0, seq: 0 };
+  var pool = missionPool(), tot = 0, i;
+  for (i = 0; i < pool.length; i++) tot += pool[i].w;
+  var r = Math.random() * tot, d = pool[0];
+  for (i = 0; i < pool.length; i++){ r -= pool[i].w; if (r <= 0){ d = pool[i]; break; } }
+  var target = d.min + Math.floor(Math.random() * (d.max - d.min + 1));
+  var seq = (state.missions.seq || 0) + 1;
+  state.missions.seq = seq;
+  return {
+    id: 'ms' + Date.now().toString(36) + 'x' + seq,
+    type: d.type, target: target, prog: 0, status: 'new',
+    reward: rollMissionReward()
+  };
+}
+function missionById(id){
+  var ms = state.missions;
+  if (!ms || !ms.list) return null;
+  for (var i = 0; i < ms.list.length; i++) if (ms.list[i].id === id) return ms.list[i];
+  return null;
+}
+function missionAttentionCount(){
+  var ms = state.missions;
+  if (!ms || !ms.list) return 0;
+  var n = 0;
+  for (var i = 0; i < ms.list.length; i++){
+    var m = ms.list[i];
+    if (m.status === 'new' || (m.status === 'on' && m.prog >= m.target)) n++;
+  }
+  return n;
+}
+function missionRewardText(rw){
+  if (!rw) return '';
+  if (rw.kind === 'coin') return '🪙 코인 +' + rw.amount;
+  if (rw.kind === 'xp') return '⭐ XP +' + rw.amount;
+  return '💓 HP 10분간 최대 유지';
+}
+function missionRewardHTML(rw){
+  if (!rw) return '';
+  if (rw.kind === 'coin') return '🪙 코인 <b>+' + rw.amount + '</b>';
+  if (rw.kind === 'xp') return '⭐ XP <b>+' + rw.amount + '</b>';
+  return '💓 <b>HP 10분간 최대 유지</b>';
+}
+/* 실제 농장 행동(questProgress와 같은 신호)이 들어오면 수락한 미션 진행도가 오른다 */
+function missionProgress(type, amount, crop){
+  var ms = state.missions;
+  if (!ms || !ms.list || !ms.list.length) return;
+  var changed = false, done = [];
+  for (var i = 0; i < ms.list.length; i++){
+    var m = ms.list[i];
+    if (m.status !== 'on' || m.prog >= m.target || m.type !== type) continue;
+    var before = m.prog;
+    m.prog = Math.min(m.target, m.prog + amount);
+    if (m.prog !== before){ changed = true; if (m.prog >= m.target) done.push(m); }
+  }
+  if (!changed) return;
+  save.missions();
+  if (done.length){
+    try { SFX.ready(); } catch (e) {}
+    for (var j = 0; j < done.length; j++) toast('📮 우편함 미션 완료! 「' + missionTitle(done[j]) + '」 — 우편함에서 보상을 받아요 🎁', 2200);
+    renderSignGuests();
+  }
+  refreshHUD();
+  if (state.sheet === 'mailbox') rerenderSheetKeepScroll();
+}
+function acceptMission(id){
+  var m = missionById(id);
+  if (!m || m.status !== 'new') return;
+  m.status = 'on';
+  save.missions();
+  try { SFX.select(); } catch (e) {}
+  toast('📮 미션 수락! 「' + missionTitle(m) + '」 — 완료하면 보상을 받아요 🎁', 2000);
+  renderSignGuests();
+  refreshHUD();
+  if (state.sheet === 'mailbox') rerenderSheetKeepScroll();
+}
+function scheduleNextMissionSoon(){
+  var ms = state.missions;
+  if (!ms) return;
+  var now = Date.now();
+  if (ms.list.length < MISSION_MAX){
+    if (!ms.next || ms.next > now + 90000) ms.next = now + 60000 + Math.random() * 30000;
+    if (ms.next < now) ms.next = now + 5000;
+  }
+}
+function rejectMission(id){
+  var m = missionById(id);
+  if (!m) return;
+  var ms = state.missions;
+  for (var i = 0; i < ms.list.length; i++){ if (ms.list[i].id === id){ ms.list.splice(i, 1); break; } }
+  scheduleNextMissionSoon();
+  save.missions();
+  try { SFX.select(); } catch (e) {}
+  toast('📭 「' + missionTitle(m) + '」 미션을 포기했어요 — 새 미션이 다시 배달돼요', 1900);
+  renderSignGuests();
+  refreshHUD();
+  if (state.sheet === 'mailbox') rerenderSheetKeepScroll();
+}
+function claimMission(id, btn){
+  var m = missionById(id);
+  if (!m || m.status !== 'on' || m.prog < m.target){ try { SFX.error(); } catch (e) {} return; }
+  var rw = m.reward || { kind:'coin', amount:25 };
+  var rect = btn ? btn.getBoundingClientRect() : null;
+  if (rw.kind === 'coin'){
+    state.coins += rw.amount;
+    state.stats.earned = (state.stats.earned || 0) + rw.amount;
+    if (rect) floatText(rect.left + rect.width / 2, rect.top - 2, '+' + rw.amount + '🪙', 'gold');
+  } else if (rw.kind === 'xp'){
+    addXp(rw.amount);
+    if (rect) floatText(rect.left + rect.width / 2, rect.top - 2, 'XP +' + rw.amount, 'xp');
+  } else if (rw.kind === 'buff'){
+    activateHpBuff(Math.max(1, Math.round(rw.amount || 600)));
+    if (rect) floatText(rect.left + rect.width / 2, rect.top - 2, '💓 HP 최대 유지', 'hp');
+  }
+  var ms = state.missions;
+  for (var i = 0; i < ms.list.length; i++){ if (ms.list[i].id === id){ ms.list.splice(i, 1); break; } }
+  scheduleNextMissionSoon();
+  save.missions(); save.coins(); save.xp(); save.stats();
+  try { SFX.deliver(); } catch (e) {}
+  setTimeout(function(){ try { SFX.coin(); } catch (e) {} }, 160);
+  toast('🎁 우편함 미션 보상! ' + missionRewardText(rw), 2200);
+  sparkleBurst(RB.x, RB.y - 34, 12);
+  refreshAll();
+}
+function tickMissions(now){
+  var ms = state.missions;
+  if (!ms) return;
+  if (ms.list.length < MISSION_MAX && now >= (ms.next || 0)){
+    var mi = makeMission();
+    ms.list.push(mi);
+    ms.next = now + randMissionDelay();
+    save.missions();
+    try { SFX.ready(); } catch (e) {}
+    toast('📮 우편함에 새 미션이 배달됐어요! ' + missionIcon(mi.type) + ' ' + missionTitle(mi), 2200);
+    rabbitSay('편지 왔어! 📮', 1500);
+    renderSignGuests();
+    refreshHUD();
+    if (state.sheet === 'mailbox') rerenderSheetKeepScroll();
+    return;
+  }
+  if (state.sheet === 'mailbox'){
+    var el = document.getElementById('msNext');
+    if (el){ var txt = missionNextText(now); if (el.textContent !== txt) el.textContent = txt; }
+  }
+}
+function missionNextText(now){
+  var ms = state.missions;
+  if (!ms) return '';
+  if (ms.list.length >= MISSION_MAX) return '우편함이 가득 찼어요 (최대 3개) — 하나를 비우면 새 미션이 배달돼요';
+  var left = Math.max(0, Math.ceil(((ms.next || now) - now) / 1000));
+  var mm = Math.floor(left / 60), ss = left % 60;
+  return '다음 미션 배달까지 ' + mm + ':' + (ss < 10 ? '0' : '') + ss;
+}
+function missionCardHTML(m){
+  var icon = missionIcon(m.type), title = missionTitle(m);
+  var prog = Math.min(m.prog, m.target), pct = Math.round(prog / m.target * 100);
+  var ready = m.status === 'on' && prog >= m.target;
+  var cls = m.status === 'new' ? 'new' : (ready ? 'ready' : 'on');
+  var tag = m.status === 'new' ? '<em class="ms-tag new">📮 새 미션</em>'
+          : ready ? '<em class="ms-tag ready">🎁 완료!</em>'
+          : '<em class="ms-tag on">⏳ 진행 중</em>';
+  var html = '<div class="ms-card ' + cls + '" id="msCard-' + m.id + '">' +
+    '<div class="ms-top"><span class="ms-ico" aria-hidden="true">' + icon + '</span><b class="ms-title">' + title + '</b>' + tag + '</div>' +
+    '<div class="ms-prog"><div class="q-bar" role="progressbar" aria-label="' + title + '" aria-valuemin="0" aria-valuemax="' + m.target + '" aria-valuenow="' + prog + '"><i style="width:' + pct + '%"></i></div><span class="ms-prog-num num">' + prog + '/' + m.target + '</span></div>' +
+    '<div class="ms-foot"><span class="ms-reward">보상 ' + missionRewardHTML(m.reward) + '</span><div class="ms-btns">';
+  if (m.status === 'new'){
+    html += '<button type="button" class="mini-btn primary ms-btn" data-maccept="' + m.id + '">수락</button>' +
+            '<button type="button" class="mini-btn ms-btn ms-skip" data-mreject="' + m.id + '">포기</button>';
+  } else if (ready){
+    html += '<button type="button" class="mini-btn primary ms-btn ms-claim" data-mclaim="' + m.id + '">보상 받기</button>';
+  } else {
+    html += '<span class="ms-status">' + pct + '% 진행</span>' +
+            '<button type="button" class="mini-btn ms-btn ms-skip" data-mreject="' + m.id + '">포기</button>';
+  }
+  html += '</div></div></div>';
+  return html;
+}
+function mailboxHTML(){
+  var ms = state.missions || { list: [], next: 0 };
+  var list = ms.list || [];
+  var now = Date.now();
+  var html = '<p class="sheet-note">📮 우편함은 <b>미션 배달함</b>이에요 — 최대 3개까지 배달돼요.<br>마음에 들면 <b>수락</b>, 하기 싫으면 <b>포기</b>하세요!<br><span class="ms-next" id="msNext">' + missionNextText(now) + '</span></p>';
+  if (!list.length){
+    html += '<div class="empty-note ms-empty"><p>아직 배달된 미션이 없어요.<br>잠시 후 우편함에 새 미션이 배달돼요! 📮</p></div>';
+  }
+  for (var i = 0; i < list.length; i++) html += missionCardHTML(list[i]);
+  var dots = '';
+  for (var s = 0; s < MISSION_MAX; s++) dots += '<i class="' + (s < list.length ? 'on' : '') + '"></i>';
+  html += '<div class="ms-slots" aria-label="우편함 미션 칸 ' + list.length + '/' + MISSION_MAX + '">우편함 칸 <span class="ms-dots">' + dots + '</span> <b class="num">' + list.length + ' / ' + MISSION_MAX + '</b></div>';
+  html += '<p class="sheet-note" style="text-align:center;padding:2px 4px 6px;margin:8px 0 0">미션 보상은 랜덤! (🪙 코인 · ⭐ XP · 💓 HP 10분 최대 유지)<br>손님 주문은 아래 <b>손님 주문</b> 버튼에서 확인해요</p>';
+  return html;
+}
+
+/* ═══════════════ 💓 HP 최대 유지 버프 (10분 · 600초) ═══════════════ */
+function hpBuffActive(){ return (state.hpBuffUntil || 0) > Date.now(); }
+function fmtBuffLeft(){
+  var left = Math.max(0, (state.hpBuffUntil || 0) - Date.now());
+  var mm = Math.floor(left / 60000), ss = Math.floor((left % 60000) / 1000);
+  return (mm < 10 ? '0' : '') + mm + ':' + (ss < 10 ? '0' : '') + ss;
+}
+function tickHpBuff(now){
+  if (!state.hpBuffUntil) return;
+  if (now >= state.hpBuffUntil){
+    state.hpBuffUntil = 0;
+    save.hpBuff();
+    toast('💓 HP 최대 유지 버프가 끝났어요', 1700);
+    refreshHUD();
+    return;
+  }
+  if (state.hp !== hpMax()){ state.hp = hpMax(); state.hpT = now; save.hp(); }
+}
+function activateHpBuff(sec){
+  sec = sec || 600;
+  var now = Date.now();
+  state.hpBuffUntil = Math.max(now, state.hpBuffUntil || 0) + sec * 1000;
+  state.hp = hpMax(); state.hpT = now;
+  save.hp(); save.hpBuff();
+  refreshHUD();
+  toast('💓 HP 최대 유지 버프! ' + Math.round(sec / 60) + '분 동안 HP가 깎이지 않고 가득 유지돼요', 2400);
+}
+
+/* ═══════════════ 🪑 상점 가구 · 마당 자유 배치 (꾸미기 모드) ═══════════════
+   · 상점 '가구' 탭에서 사면 보관함(farm_deco.inv)에 쌓이고, 꾸미기 모드에서 마당 원하는 자리를 탭해 놓는다.
+   · 배치된 가구는 꾸미기 모드에서 탭 → 옮기기 / 보관함에 넣기 / 철거(버리기).
+   · 판매·환불(코인 되돌려주기)은 없다 — 버리기(철거)만! */
+var FURNITURE = [
+  { k:'fence',    name:'나무 울타리',     emoji:'🪵', price:18,  w:34, h:22, r:17, desc:'마당을 귀엽게 나눠 주는 나무 울타리' },
+  { k:'chair',    name:'나무 의자',       emoji:'🪑', price:60,  w:22, h:28, r:12, lv:1,  rest:4, restPct:2,   desc:'기본 나무 의자 — 앉으면 기분 좋아요', effect:'🪑 쉬면 HP 회복 2배 (+4 / 2.5초)' },
+  { k:'bench',    name:'폭신 벤치 의자',  emoji:'🛋️', price:240, w:36, h:30, r:18, lv:8,  rest:6, restPct:3,   desc:'쿠션과 등받이가 폭신한 벤치 의자', effect:'🛋️ 쉬면 HP 회복 3배 (+6 / 2.5초)' },
+  { k:'armchair', name:'포근 안락의자',   emoji:'💺', price:680, w:30, h:36, r:15, lv:16, rest:9, restPct:4.5, desc:'푹신한 웜브라운·골드 포인트 안락의자', effect:'💺 쉬면 HP 회복 4.5배 (+9 / 2.5초)' },
+  { k:'table',    name:'피크닉 테이블',   emoji:'🧺', price:46,  w:40, h:30, r:20, desc:'농작물·꽃을 올려 꾸미는 전시용', display:true, effect:'🧺 일반 모드에서 탭해 농작물·꽃을 올려 꾸며요' },
+  { k:'pot',      name:'꽃 화분',         emoji:'🌷', price:22,  w:18, h:26, r:10, desc:'튤립이 활짝 핀 작은 꽃 화분' },
+  { k:'lamp',     name:'마당 가로등',     emoji:'🏮', price:40,  w:16, h:46, r:11, desc:'따뜻한 불빛의 마당 가로등' },
+  { k:'stone',    name:'디딤돌',          emoji:'🪨', price:10,  w:24, h:12, r:13, desc:'흙길 위에 놓는 동글동글 디딤돌' },
+  { k:'can',      name:'물뿌리개 장식',   emoji:'🪣', price:24,  w:20, h:20, r:11, desc:'정원에 놓아 둔 물뿌리개 소품' },
+  { k:'sign',     name:'작은 팻말',       emoji:'🪧', price:16,  w:16, h:26, r:10, desc:'새싹 그림이 그려진 작은 팻말' }
+];
+var FURN_KEYS = [], FURN_BY = {};
+for (var fki0 = 0; fki0 < FURNITURE.length; fki0++){ FURN_KEYS.push(FURNITURE[fki0].k); FURN_BY[FURNITURE[fki0].k] = FURNITURE[fki0]; }
+
+/* ── 🪑 가구 2D 일러스트 (원점 = 발밑 중앙, 위로 음수 y) ── */
+function drawFurnArt(g, k, now){
+  var t = now || 0;
+  if (k === 'fence'){
+    softEll(g, 0, 0.6, 18, 3.2, 'rgba(46,28,16,0.30)');
+    fillRR(g, -17, -13.4, 34, 4.4, 2.0, vgrad(g, 0, -13.4, 0, -9, [[0, '#e2b77c'], [0.55, '#b98a52'], [1, '#8a6236']]), '#4a2e18', 1.1);
+    fillRR(g, -17, -7.4, 34, 4.2, 1.9, vgrad(g, 0, -7.4, 0, -3.2, [[0, '#d6aa70'], [0.55, '#ac7e48'], [1, '#7c5830']]), '#4a2e18', 1.1);
+    [[-14, 0], [10, 0]].forEach(function(p){
+      fillRR(g, p[0], -19.4, 5.6, 19.8, 2.4, vgrad(g, p[0], 0, p[0] + 5.6, 0, [[0, '#e8bf84'], [0.5, '#bd8f58'], [1, '#83603a']]), '#4a2e18', 1.15);
+      fillRR(g, p[0] - 0.6, -21.8, 6.8, 4.0, 2.0, vgrad(g, 0, -21.8, 0, -17.8, [[0, '#f2cf98'], [1, '#b98a52']]), '#4a2e18', 1.05);
+      fillEll(g, p[0] + 1.8, -17, 0.8, 0.8, 'rgba(90,62,34,0.55)');
+    });
+    g.strokeStyle = 'rgba(110,76,40,0.55)'; g.lineWidth = 0.6;
+    g.beginPath(); g.moveTo(-12, -11.2); g.lineTo(8, -11.2); g.stroke();
+    g.beginPath(); g.moveTo(-10, -5.2); g.lineTo(12, -5.2); g.stroke();
+  } else if (k === 'chair'){
+    softEll(g, 0, 0.6, 12, 3.0, 'rgba(46,28,16,0.30)');
+    fillRR(g, -8.6, -26, 3.0, 24, 1.4, vgrad(g, 0, -26, 0, -2, [[0, '#c99860'], [1, '#8a6236']]), '#4a2e18', 1.0);
+    fillRR(g, 5.6, -26, 3.0, 24, 1.4, vgrad(g, 0, -26, 0, -2, [[0, '#c99860'], [1, '#8a6236']]), '#4a2e18', 1.0);
+    fillRR(g, -9, -27, 18, 4.6, 2.0, vgrad(g, 0, -27, 0, -22.4, [[0, '#edc68c'], [0.6, '#c79a60'], [1, '#946a3e']]), '#4a2e18', 1.1);
+    fillRR(g, -7.6, -20.8, 15.2, 3.4, 1.6, vgrad(g, 0, -20.8, 0, -17.4, [[0, '#dcb078'], [1, '#a2784a']]), '#4a2e18', 1.0);
+    fillRR(g, -9.6, -11.4, 3.2, 11.4, 1.4, vgrad(g, 0, -11.4, 0, 0, [[0, '#c99860'], [1, '#7e5a34']]), '#4a2e18', 1.0);
+    fillRR(g, 6.4, -11.4, 3.2, 11.4, 1.4, vgrad(g, 0, -11.4, 0, 0, [[0, '#c99860'], [1, '#7e5a34']]), '#4a2e18', 1.0);
+    fillRR(g, -11, -14.8, 22, 5.4, 2.2, vgrad(g, 0, -14.8, 0, -9.4, [[0, '#f2cc92'], [0.55, '#cc9e64'], [1, '#9a7042']]), '#4a2e18', 1.2);
+    fillEll(g, -4, -13.2, 4.2, 0.9, 'rgba(255,240,205,0.5)');
+  } else if (k === 'table'){
+    softEll(g, 0, 0.8, 21, 3.6, 'rgba(46,28,16,0.30)');
+    fillRR(g, -16, -14, 3.4, 14, 1.4, vgrad(g, 0, -14, 0, 0, [[0, '#b98a52'], [1, '#7a5630']]), '#4a2e18', 1.05);
+    fillRR(g, 12.6, -14, 3.4, 14, 1.4, vgrad(g, 0, -14, 0, 0, [[0, '#b98a52'], [1, '#7a5630']]), '#4a2e18', 1.05);
+    fillRR(g, -11, -11.4, 2.8, 11.4, 1.2, vgrad(g, 0, -11.4, 0, 0, [[0, '#a87c48'], [1, '#6e4c2a']]), '#4a2e18', 0.95);
+    fillRR(g, 8.2, -11.4, 2.8, 11.4, 1.2, vgrad(g, 0, -11.4, 0, 0, [[0, '#a87c48'], [1, '#6e4c2a']]), '#4a2e18', 0.95);
+    fillRR(g, -19, -18, 38, 5.6, 2.4, vgrad(g, 0, -18, 0, -12.4, [[0, '#f2cc94'], [0.55, '#cc9e64'], [1, '#9a7042']]), '#4a2e18', 1.25);
+    /* 체크 식탁보 */
+    fillRR(g, -13, -17.2, 26, 5.6, 1.6, '#fff6e4', '#8a5a34', 0.8);
+    g.save(); rrPath(g, -13, -17.2, 26, 5.6, 1.6); g.clip();
+    g.fillStyle = '#e0715a';
+    for (var cx = 0; cx < 6; cx++){
+      for (var cy = 0; cy < 2; cy++){
+        if ((cx + cy) % 2 === 0) g.fillRect(-13 + cx * 4.4, -17.2 + cy * 2.9, 4.4, 2.9);
+      }
+    }
+    g.restore();
+    /* 바구니 */
+    fillEll(g, 5.4, -23.6, 6.2, 4.8, rgrad(g, 3.6, -25.6, 0.4, 5.4, -23.6, 7, [[0, '#f2d090'], [0.55, '#d4a860'], [1, '#a2783c']]), '#5a3c1c', 1.0);
+    g.strokeStyle = '#7a5630'; g.lineWidth = 1.2;
+    g.beginPath(); g.arc(5.4, -23.8, 5.0, Math.PI * 1.12, Math.PI * 1.88); g.stroke();
+    fillRR(g, 3.2, -25, 4.4, 2.2, 1.0, 'rgba(255,246,220,0.75)');
+    /* 작은 사과 */
+    fillEll(g, 13.4, -20.8, 2.6, 2.4, rgrad(g, 12.6, -21.6, 0.2, 13.4, -20.8, 3, [[0, '#ff9a80'], [0.6, '#e2553e'], [1, '#a83222']]), '#6e1f14', 0.7);
+    drawLeaf(g, 13.4, -22.8, 15.8, -24.6, 0.9, '#3f8a3a', '#8ad85e', '#2c6e30', 0.35);
+  } else if (k === 'bench'){
+    /* 🛋️ 폭신 벤치 의자: 나무 벤치 + 쿠션 등받이·방석 */
+    softEll(g, 0, 0.6, 21, 3.4, 'rgba(46,28,16,0.30)');
+    /* 다리 4개 */
+    [-15, -8, 8, 15].forEach(function(lx){
+      fillRR(g, lx - 1.6, -9, 3.2, 9, 1.4, vgrad(g, 0, -9, 0, 0, [[0, '#c99860'], [1, '#7a5630']]), '#4a2e18', 0.95);
+    });
+    /* 나무 좌판 */
+    fillRR(g, -18.4, -15.6, 36.8, 6.6, 2.4, vgrad(g, 0, -15.6, 0, -9, [[0, '#f2cc94'], [0.55, '#cc9e64'], [1, '#9a7042']]), '#4a2e18', 1.2);
+    /* 등받이 쿠션 */
+    fillRR(g, -17.4, -29.4, 34.8, 14.6, 5.0, vgrad(g, 0, -29.4, 0, -14.8, [[0, '#ffd9c4'], [0.55, '#f2b098'], [1, '#d27f68']]), '#8a4636', 1.25);
+    fillRR(g, -15.6, -27.8, 31.2, 2.0, 1.0, 'rgba(255,246,232,0.55)');
+    fillEll(g, -8.4, -21.6, 1.0, 1.0, '#b86a52');
+    fillEll(g, 0, -21.6, 1.0, 1.0, '#b86a52');
+    fillEll(g, 8.4, -21.6, 1.0, 1.0, '#b86a52');
+    /* 방석 쿠션 */
+    fillRR(g, -16.4, -20.2, 32.8, 7.4, 3.4, vgrad(g, 0, -20.2, 0, -12.8, [[0, '#fff0dc'], [0.55, '#ffd9c0'], [1, '#e8a78c']]), '#8a4636', 1.2);
+    fillRR(g, -14.6, -19.2, 29.2, 1.7, 0.85, 'rgba(255,255,246,0.65)');
+    /* 팔걸이 */
+    fillRR(g, -20.4, -22.4, 4.6, 13.4, 2.3, vgrad(g, 0, -22.4, 0, -9, [[0, '#e2b77c'], [0.5, '#b98a52'], [1, '#83603a']]), '#4a2e18', 1.15);
+    fillRR(g, 15.8, -22.4, 4.6, 13.4, 2.3, vgrad(g, 0, -22.4, 0, -9, [[0, '#e2b77c'], [0.5, '#b98a52'], [1, '#83603a']]), '#4a2e18', 1.15);
+    fillEll(g, -18.1, -21.8, 2.6, 1.8, '#f2cf98', '#4a2e18', 0.9);
+    fillEll(g, 18.1, -21.8, 2.6, 1.8, '#f2cf98', '#4a2e18', 0.9);
+  } else if (k === 'armchair'){
+    /* 💺 포근 안락의자: 푹신한 등받이 + 둥근 팔걸이 + 골드 포인트 */
+    softEll(g, 0, 0.6, 18, 3.4, 'rgba(46,28,16,0.32)');
+    /* 짧은 나무 발 + 골드 캡 */
+    [-10, 10].forEach(function(fx){
+      fillRR(g, fx - 2.2, -4, 4.4, 4, 1.4, vgrad(g, 0, -4, 0, 0, [[0, '#c9a25c'], [1, '#7a5a2c']]), '#3f2a18', 1.0);
+      fillRR(g, fx - 2.4, -1.4, 4.8, 1.6, 0.8, '#f0d078', '#8a6a2a', 0.6);
+    });
+    /* 좌석 베이스 */
+    fillRR(g, -14.6, -4.8, 29.2, 4.2, 1.8, vgrad(g, 0, -4.8, 0, -0.6, [[0, '#a8744c'], [1, '#6e482c']]), '#3f2418', 1.15);
+    /* 등받이 (높고 둥근 푹신 쿠션) */
+    fillRR(g, -14.6, -35.6, 29.2, 24.4, 9.0, vgrad(g, 0, -35.6, 0, -11.2, [[0, '#e0b38a'], [0.5, '#c2895f'], [1, '#94603e']]), '#4f2e1c', 1.35);
+    fillRR(g, -11.2, -32.6, 22.4, 16.6, 6.6, vgrad(g, 0, -32.6, 0, -16, [[0, '#f6d7b4'], [0.55, '#e0b086'], [1, '#c08c60']]), '#7a4c2e', 1.05);
+    /* 등받이 퀼팅 버튼 (골드) */
+    fillEll(g, -5.2, -25.4, 1.15, 1.15, '#f2d078', '#8a6a2a', 0.6);
+    fillEll(g, 5.2, -25.4, 1.15, 1.15, '#f2d078', '#8a6a2a', 0.6);
+    fillEll(g, 0, -20.2, 1.15, 1.15, '#f2d078', '#8a6a2a', 0.6);
+    fillRR(g, -9.2, -31.4, 18.4, 1.8, 0.9, 'rgba(255,246,224,0.55)');
+    /* 방석 (푹신한 쿠션) */
+    fillRR(g, -13.4, -16.8, 26.8, 11.6, 5.2, vgrad(g, 0, -16.8, 0, -5.2, [[0, '#fbe6c8'], [0.55, '#eec49c'], [1, '#cc9468']]), '#5a3520', 1.3);
+    fillRR(g, -11.4, -15.4, 22.8, 2.0, 1.0, 'rgba(255,255,240,0.6)');
+    /* 둥근 팔걸이 (양쪽) */
+    [[-18.6, 1], [18.6, -1]].forEach(function(a){
+      var ax = a[0];
+      fillRR(g, ax - 3.6, -21.6, 7.2, 14.6, 3.4, vgrad(g, 0, -21.6, 0, -7, [[0, '#d9a676'], [0.55, '#b07a4e'], [1, '#7a4e30']]), '#4f2e1c', 1.25);
+      fillEll(g, ax, -21.8, 4.2, 3.2, rgrad(g, ax - 1.2, -22.8, 0.3, ax, -21.8, 4.6, [[0, '#f6d3a8'], [0.55, '#d19a6c'], [1, '#9a623c']]), '#4f2e1c', 1.15);
+      /* 골드 줄 · 장식 못 */
+      fillRR(g, ax - 3.4, -13.2, 6.8, 1.4, 0.7, '#e8c060', '#8a6a2a', 0.5);
+      fillEll(g, ax, -10.2, 0.85, 0.85, '#f2d078', '#8a6a2a', 0.5);
+    });
+    /* 앞좌석 골드 트림 */
+    fillRR(g, -12.4, -6.4, 24.8, 1.4, 0.7, 'rgba(232,192,96,0.9)', '#8a6a2a', 0.5);
+    /* 작은 쿠션 포인트 */
+    fillRR(g, 5.6, -24.4, 6.0, 5.4, 2.0, vgrad(g, 0, -24.4, 0, -19, [[0, '#cfe4f2'], [1, '#8fb0c8']]), '#4a6478', 0.9);
+  } else if (k === 'pot'){
+    softEll(g, 0, 0.5, 10, 2.6, 'rgba(46,28,16,0.28)');
+    g.beginPath(); g.moveTo(-8, -11); g.lineTo(8, -11); g.lineTo(6.2, -0.6); g.quadraticCurveTo(6, 0.2, 5.2, 0.2); g.lineTo(-5.2, 0.2); g.quadraticCurveTo(-6, 0.2, -6.2, -0.6); g.closePath();
+    g.fillStyle = vgrad(g, -8, 0, 8, 0, [[0, '#d88a5a'], [0.5, '#b9643c'], [1, '#8a4426']]); g.fill(); g.strokeStyle = '#5a2a16'; g.lineWidth = 1.1; g.stroke();
+    fillRR(g, -9, -13.6, 18, 3.4, 1.5, vgrad(g, 0, -13.6, 0, -10.2, [[0, '#eb9c6a'], [0.5, '#c87448'], [1, '#96502c']]), '#5a2a16', 1.05);
+    fillEll(g, 0, -13.4, 6.6, 1.1, '#5a3a20');
+    var sway = Math.sin(t / 1400) * 0.5;
+    drawLeaf(g, 0, -13, -6, -20, 1.8, '#2f7a34', '#8ad85e', '#2c6e30', 0.4);
+    drawLeaf(g, 0, -13, 6.4, -19, 1.8, '#348438', '#a2e878', '#2c6e30', 0.4);
+    g.strokeStyle = '#3f8a3a'; g.lineWidth = 1.2;
+    g.beginPath(); g.moveTo(-2.4, -13); g.quadraticCurveTo(-3 + sway, -18, -2.4 + sway, -22.4); g.stroke();
+    g.beginPath(); g.moveTo(2.6, -13); g.quadraticCurveTo(3.4 - sway, -17.6, 2.8 - sway, -20.6); g.stroke();
+    function tulip(fx, fy, col, colD){
+      g.beginPath(); g.moveTo(fx - 2.8, fy - 3.2); g.quadraticCurveTo(fx - 3.2, fy + 1.6, fx, fy + 2.2); g.quadraticCurveTo(fx + 3.2, fy + 1.6, fx + 2.8, fy - 3.2); g.quadraticCurveTo(fx + 1.4, fy - 1.4, fx, fy - 1.6); g.quadraticCurveTo(fx - 1.4, fy - 1.4, fx - 2.8, fy - 3.2); g.closePath();
+      g.fillStyle = vgrad(g, fx - 3, fy - 3, fx + 3, fy + 2, [[0, col], [1, colD]]); g.fill(); g.strokeStyle = 'rgba(90,30,40,0.55)'; g.lineWidth = 0.7; g.stroke();
+    }
+    tulip(-2.6 + sway, -24.6, '#ff9ab0', '#d4526e');
+    tulip(3 - sway, -22.4, '#ffd166', '#d99a2a');
+  } else if (k === 'lamp'){
+    softEll(g, 0, 0.6, 9, 2.6, 'rgba(46,28,16,0.30)');
+    fillRR(g, -6, -4.4, 12, 4.4, 2.0, vgrad(g, 0, -4.4, 0, 0, [[0, '#9a9082'], [0.5, '#6e6658'], [1, '#4a443a']]), '#2c2620', 1.0);
+    fillRR(g, -1.7, -31, 3.4, 27, 1.5, vgrad(g, -1.7, 0, 1.7, 0, [[0, '#b0a696'], [0.45, '#6e6658'], [1, '#4a443a']]), '#2c2620', 1.0);
+    softEll(g, 0, -34, 17, 17, 'rgba(255,224,130,0.55)');
+    g.beginPath(); g.moveTo(-7.4, -29); g.lineTo(7.4, -29); g.lineTo(5.8, -40); g.lineTo(-5.8, -40); g.closePath();
+    g.fillStyle = vgrad(g, 0, -40, 0, -29, [[0, '#fff6c8'], [0.5, '#ffd86a'], [1, '#f2a63a']]); g.fill();
+    g.strokeStyle = '#3a2a18'; g.lineWidth = 1.25; g.stroke();
+    g.beginPath(); g.moveTo(-8.4, -39.6); g.lineTo(0, -45.4); g.lineTo(8.4, -39.6); g.closePath();
+    g.fillStyle = vgrad(g, 0, -45.4, 0, -39.6, [[0, '#8a6a48'], [1, '#5a4028']]); g.fill(); g.strokeStyle = '#2c1c10'; g.lineWidth = 1.15; g.stroke();
+    fillEll(g, 0, -46.2, 1.8, 1.8, '#e8c060', '#3a2a18', 0.8);
+    g.strokeStyle = '#5a4326'; g.lineWidth = 0.9;
+    g.beginPath(); g.moveTo(0, -39.6); g.lineTo(0, -29); g.stroke();
+    fillEll(g, 0, -34.4, 1.8, 2.4, 'rgba(255,255,235,0.85)');
+  } else if (k === 'stone'){
+    softEll(g, 0, 0.8, 14, 3.2, 'rgba(46,28,16,0.24)');
+    fillEll(g, -5.4, -3.2, 9.2, 4.2, rgrad(g, -8, -4.6, 0.4, -5.4, -3.2, 10, [[0, '#e6e0d2'], [0.5, '#bdb5a2'], [1, '#8a8272']]), '#5b5448', 1.05);
+    fillEll(g, 6.6, -5.8, 6.0, 3.0, rgrad(g, 4.4, -6.8, 0.3, 6.6, -5.8, 6.6, [[0, '#ece6d8'], [0.5, '#c4bca8'], [1, '#928a78']]), '#5b5448', 1.0);
+    fillEll(g, 1.8, -1.4, 4.4, 2.2, rgrad(g, 0.4, -2.2, 0.2, 1.8, -1.4, 5, [[0, '#ded8c8'], [0.55, '#b2aa98'], [1, '#847c6c']]), '#5b5448', 0.95);
+    fillEll(g, -7.6, -4.2, 2.8, 0.9, 'rgba(255,255,255,0.55)');
+    fillEll(g, 5.2, -6.6, 1.8, 0.6, 'rgba(255,255,255,0.5)');
+    fillEll(g, 9.4, -4.2, 1.6, 0.9, 'rgba(110,160,70,0.8)');
+  } else if (k === 'can'){
+    softEll(g, 0, 0.6, 11, 2.6, 'rgba(46,28,16,0.28)');
+    fillRR(g, -8, -14.6, 13.4, 14, 3.0, vgrad(g, -8, -14.6, 5.4, 0, [[0, '#a8c4d8'], [0.45, '#6e94b4'], [1, '#42617e']]), '#24384c', 1.15);
+    g.strokeStyle = '#24384c'; g.lineWidth = 3.4; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(4.6, -12.4); g.quadraticCurveTo(12.8, -13.2, 11.6, -6.6); g.quadraticCurveTo(11, -3.6, 5, -3.8); g.stroke();
+    g.strokeStyle = '#7fa2c0'; g.lineWidth = 1.8;
+    g.beginPath(); g.moveTo(5.2, -12.4); g.quadraticCurveTo(11.4, -12.6, 10.6, -7); g.quadraticCurveTo(10.2, -4.4, 6, -4.3); g.stroke();
+    g.beginPath(); g.moveTo(-7.6, -10.4); g.lineTo(-15.4, -16); g.lineTo(-14.2, -18.4); g.lineTo(-6.4, -13.4); g.closePath();
+    g.fillStyle = vgrad(g, -15, -18, -6, -11, [[0, '#9dbdd6'], [0.6, '#6a8fae'], [1, '#466482']]); g.fill(); g.strokeStyle = '#24384c'; g.lineWidth = 1.05; g.stroke();
+    fillEll(g, -15.2, -17.6, 3.4, 2.6, rgrad(g, -16.2, -18.4, 0.2, -15.2, -17.6, 3.8, [[0, '#c9dcec'], [0.6, '#86a8c4'], [1, '#54748f']]), '#24384c', 1.0);
+    fillEll(g, -16.6, -18.2, 0.55, 0.55, '#24384c');
+    fillEll(g, -14.4, -18.8, 0.55, 0.55, '#24384c');
+    fillEll(g, -15.2, -16.6, 0.55, 0.55, '#24384c');
+    fillRR(g, -6.4, -13, 2.2, 9.4, 1.1, 'rgba(230,246,255,0.5)');
+    fillEll(g, -12.6, -13.4, 0.9, 1.5, '#bfe6fa', '#2f8fd8', 0.4);
+  } else if (k === 'sign'){
+    softEll(g, 0, 0.5, 8, 2.4, 'rgba(46,28,16,0.28)');
+    fillRR(g, -1.8, -16, 3.6, 16, 1.4, vgrad(g, -1.8, 0, 1.8, 0, [[0, '#c99a60'], [0.5, '#a07646'], [1, '#6e4e2c']]), '#3f2a18', 1.05);
+    fillRR(g, -9.4, -26, 18.8, 13.4, 2.4, vgrad(g, 0, -26, 0, -12.6, [[0, '#f0cc94'], [0.55, '#cfa26a'], [1, '#a07446']]), '#4a2e18', 1.2);
+    fillRR(g, -7.6, -24.2, 15.2, 1.4, 0.7, 'rgba(255,246,215,0.55)');
+    fillEll(g, -6.8, -23.4, 0.8, 0.8, '#5a3c20');
+    fillEll(g, 6.8, -23.4, 0.8, 0.8, '#5a3c20');
+    g.strokeStyle = '#3f8a3a'; g.lineWidth = 1.2;
+    g.beginPath(); g.moveTo(0, -16.2); g.quadraticCurveTo(0.2, -18.6, 0, -20); g.stroke();
+    drawLeaf(g, 0, -18.4, -4.4, -20.8, 1.5, '#2f7a34', '#8ad85e', '#2c6e30', 0.35);
+    drawLeaf(g, 0, -18.4, 4.4, -20.8, 1.5, '#348438', '#a2e878', '#2c6e30', 0.35);
+    drawTuftArt(g, 2.8, 0.4, 0.55);
+    drawTuftArt(g, -4.2, 0.6, 0.45);
+  }
+}
+function makeFurnIcon(def){
+  var c = document.createElement('canvas'); c.width = 56; c.height = 56;
+  var g = c.getContext('2d'); g.lineJoin = 'round'; g.lineCap = 'round';
+  var s = Math.min(40 / def.w, 40 / def.h, 1.3);
+  g.translate(28, 28 + (def.h * s) / 2 - 1);
+  g.scale(s, s);
+  drawFurnArt(g, def.k, 0);
+  return c.toDataURL();
+}
+function furnPlacedCount(k){
+  var n = 0, pl = (state.deco && state.deco.placed) || [];
+  for (var i = 0; i < pl.length; i++) if (pl[i].k === k) n++;
+  return n;
+}
+function buyFurn(k, btn){
+  var def = FURN_BY[k];
+  if (!def) return;
+  if (def.lv && state.level < def.lv){
+    try { SFX.error(); } catch (e) {}
+    toast('🔒 ' + def.name + '은 Lv.' + def.lv + '부터 살 수 있어요 (지금 Lv.' + state.level + ')', 1900);
+    return;
+  }
+  if (state.coins < def.price){
+    try { SFX.error(); } catch (e) {}
+    toast('코인이 ' + (def.price - state.coins) + '개 더 필요해요 🪙');
+    return;
+  }
+  state.coins -= def.price;
+  if (!state.deco) state.deco = { inv:{}, placed:[], seq:0 };
+  state.deco.inv[k] = (state.deco.inv[k] || 0) + 1;
+  save.coins(); save.deco();
+  try { SFX.coin(); } catch (e) {}
+  if (btn){
+    var r = btn.getBoundingClientRect();
+    floatText(r.left + r.width / 2, r.top - 2, '+1 ' + def.emoji, 'gold small');
+  }
+  toast(def.emoji + ' ' + def.name + '을(를) 샀어요! 보관함에 ' + state.deco.inv[k] + '개 있어요 🛒', 1900);
+  refreshHUD();
+  rerenderSheetKeepScroll();
+}
+function placeFurnFromInv(k){
+  var def = FURN_BY[k];
+  if (!def || !state.deco || (state.deco.inv[k] || 0) <= 0) return;
+  if (PAGE === 'barn') setPage('field');
+  if (restState.on) stopRest('manual');
+  state.decoMode = true;
+  state.decoPending = k;
+  state.decoMoveId = null;
+  state.decoSelId = null;
+  closeSheet();
+  updateDecoUI();
+  try { SFX.select(); } catch (e) {}
+  toast(def.emoji + ' ' + def.name + ' — 마당에서 반짝이는 자리를 탭해 놓으세요!', 2200);
+}
+function askDumpFurnFromInv(k){
+  var def = FURN_BY[k];
+  if (!def || !state.deco || (state.deco.inv[k] || 0) <= 0) return;
+  openCfm({
+    icon:'🗑️', yes:'버리기',
+    title: def.name + '을(를) 버릴까요?',
+    sub: '보관함에서 가구 1개가 사라져요. 버린 가구는 돌아오지 않고 판매·환불(코인)도 없어요.',
+    onYes: function(){
+      var inv = state.deco && state.deco.inv;
+      if (!inv || (inv[k] || 0) <= 0) return;
+      inv[k]--;
+      if (inv[k] <= 0) delete inv[k];
+      save.deco();
+      try { SFX.select(); } catch (e) {}
+      toast(def.emoji + ' ' + def.name + '을(를) 버렸어요 (환불 없음)', 1800);
+      if (state.sheet === 'seeds') rerenderSheetKeepScroll();
+    }
+  });
+}
+function enterDecoMode(){
+  if (PAGE === 'barn') setPage('field');
+  if (restState.on) stopRest('manual');
+  var was = state.decoMode;
+  state.decoMode = true;
+  state.decoPending = null; state.decoMoveId = null; state.decoSelId = null;
+  closeSheet();
+  updateDecoUI();
+  try { SFX.select(); } catch (e) {}
+  if (!was) toast('🪑 꾸미기 모드 — 반짝이는 자리를 탭해 가구를 놓고, 놓인 가구를 탭하면 옮기기·보관·철거할 수 있어요', 2500);
+}
+function exitDecoMode(quiet){
+  if (!state.decoMode) return;
+  state.decoMode = false;
+  state.decoPending = null; state.decoMoveId = null; state.decoSelId = null;
+  updateDecoUI();
+  if (!quiet) toast('🪑 꾸미기 모드를 끝냈어요');
+}
+/* 배치 금지 구역: 집·보관함·우편함·밭·우물·허수아비·연못·화면 밖 */
+function decoBlocked(x, y){
+  if (x < 12 || x > VW - 12 || y < 170 || y > WH - 6) return true;
+  if (x > 44 && x < 252 && y < 170) return true;                                     /* 집 */
+  if (x > 244 && y < 198) return true;                                               /* 보관함·우편함 */
+  if (x > PX0 - 9 && x < PX0 + COLS * CW + 9 && y > PY0 - 9 && y < PY0 + ROWS * CH + 9) return true;   /* 밭 */
+  if (x < 68 && y > 210 && y < 308) return true;                                     /* 우물 */
+  if (x > 250 && y > 172 && y < 262) return true;                                    /* 허수아비·오른쪽 흙길 */
+  if (POND){ var nx = (x - POND.cx) / (POND.rx + 14), ny = (y - POND.cy) / (POND.ry + 14); if (nx * nx + ny * ny < 1) return true; }
+  return false;
+}
+function decoHitAt(vx, vy){
+  var pl = (state.deco && state.deco.placed) || [];
+  for (var i = pl.length - 1; i >= 0; i--){
+    var it = pl[i], def = FURN_BY[it.k];
+    if (!def) continue;
+    var rx = Math.max(def.r, 14), top = it.y - def.h - 10, bot = it.y + 8;
+    if (vy >= top && vy <= bot && Math.abs(vx - it.x) <= rx) return it;
+  }
+  return null;
+}
+function onDecoTap(vx, vy){
+  var now = Date.now();
+  if (state.decoPending){
+    var pk = state.decoPending, pdef = FURN_BY[pk];
+    if (!pdef || (state.deco.inv[pk] || 0) <= 0){ state.decoPending = null; updateDecoUI(); return; }
+    if (decoBlocked(vx, vy)){
+      try { SFX.error(); } catch (e) {}
+      toast('여기엔 놓을 수 없어요 — 반짝이는 자리를 탭해 주세요 📍', 1600);
+      return;
+    }
+    var seq = (state.deco.seq || 0) + 1; state.deco.seq = seq;
+    var item = { id: 'd' + now.toString(36) + 'x' + seq, k: pk, x: Math.round(vx * 10) / 10, y: Math.round(vy * 10) / 10 };
+    state.deco.placed.push(item);
+    state.deco.inv[pk]--;
+    if (state.deco.inv[pk] <= 0) delete state.deco.inv[pk];
+    if ((state.deco.inv[pk] || 0) <= 0) state.decoPending = null;
+    state.decoSelId = null;
+    save.deco();
+    try { SFX.upgrade(); } catch (e) {}
+    sparkleBurst(item.x, item.y - 6, 8);
+    toast(pdef.emoji + ' ' + pdef.name + '을(를) 놓았어요!' + (state.decoPending ? ' (보유 ' + state.deco.inv[pk] + '개)' : ''), 1700);
+    updateDecoUI();
+    return;
+  }
+  if (state.decoMoveId){
+    var mv = null, pl = state.deco.placed;
+    for (var i = 0; i < pl.length; i++) if (pl[i].id === state.decoMoveId) mv = pl[i];
+    if (!mv){ state.decoMoveId = null; updateDecoUI(); return; }
+    if (decoBlocked(vx, vy)){
+      try { SFX.error(); } catch (e) {}
+      toast('여기엔 옮길 수 없어요 — 반짝이는 자리를 탭해 주세요 📍', 1600);
+      return;
+    }
+    mv.x = Math.round(vx * 10) / 10; mv.y = Math.round(vy * 10) / 10;
+    state.decoMoveId = null;
+    save.deco();
+    try { SFX.select(); } catch (e) {}
+    sparkleBurst(mv.x, mv.y - 6, 6);
+    toast(FURN_BY[mv.k].emoji + ' ' + FURN_BY[mv.k].name + '을(를) 옮겼어요!', 1600);
+    updateDecoUI();
+    return;
+  }
+  var hit = decoHitAt(vx, vy);
+  if (hit){
+    state.decoSelId = hit.id;
+    try { SFX.select(); } catch (e) {}
+  } else {
+    state.decoSelId = null;
+  }
+  updateDecoUI();
+}
+function decoFindSelected(){
+  var pl = (state.deco && state.deco.placed) || [];
+  for (var i = 0; i < pl.length; i++) if (pl[i].id === state.decoSelId) return { it: pl[i], idx: i };
+  return null;
+}
+function decoStoreSelected(){
+  var f = decoFindSelected();
+  if (!f) return;
+  var it = f.it, def = FURN_BY[it.k];
+  var hadTop = returnTopToInv(it);   /* 테이블 위에 올려둔 작물·꽃은 잃지 않게 보관함으로 */
+  state.deco.placed.splice(f.idx, 1);
+  state.deco.inv[it.k] = (state.deco.inv[it.k] || 0) + 1;
+  state.decoSelId = null;
+  save.deco();
+  try { SFX.select(); } catch (e) {}
+  toast(def.emoji + ' ' + def.name + '을(를) 보관함에 넣었어요 🧺' + (hadTop ? ' (올려둔 작물도 보관함으로)' : ''), 1700);
+  updateDecoUI();
+}
+function decoMoveSelected(){
+  var f = decoFindSelected();
+  if (!f) return;
+  state.decoMoveId = f.it.id;
+  state.decoSelId = null;
+  try { SFX.select(); } catch (e) {}
+  updateDecoUI();
+  toast('✥ ' + FURN_BY[f.it.k].name + ' — 옮길 자리를 탭하세요', 1600);
+}
+function decoDemolishSelected(){
+  var f = decoFindSelected();
+  if (!f) return;
+  var it = f.it, def = FURN_BY[it.k];
+  openCfm({
+    icon:'🗑️', yes:'철거(버리기)',
+    title: def.name + '을(를) 철거할까요?',
+    sub: '이 가구는 마당에서 사라지고 보관함으로 돌아오지 않아요. 판매·환불(코인)도 없어요.',
+    onYes: function(){
+      var pl = state.deco.placed;
+      for (var i = 0; i < pl.length; i++){
+        if (pl[i].id === it.id){
+          var hadTop = returnTopToInv(pl[i]);   /* 철거해도 위에 올려둔 작물·꽃은 보관함으로 */
+          pl.splice(i, 1);
+          if (state.decoSelId === it.id) state.decoSelId = null;
+          if (state.decoMoveId === it.id) state.decoMoveId = null;
+          save.deco();
+          try { SFX.select(); } catch (e) {}
+          toast(def.emoji + ' ' + def.name + '을(를) 버렸어요 (환불 없음)' + (hadTop ? ' · 올려둔 작물은 보관함으로 돌아왔어요' : ''), 1900);
+          updateDecoUI();
+          break;
+        }
+      }
+    }
+  });
+}
+function renderDecoBar(){
+  var bar = document.getElementById('decoBar');
+  if (!bar) return;
+  if (!state.decoMode || PAGE !== 'field'){ bar.hidden = true; return; }
+  var html = '';
+  if (state.decoPending && FURN_BY[state.decoPending]){
+    var d1 = FURN_BY[state.decoPending], own = state.deco.inv[state.decoPending] || 0;
+    html = '<div class="deco-bar-info">' + d1.emoji + ' <b>' + d1.name + '</b> 놓을 자리를 탭하세요 <span>· 보유 ' + own + '개</span></div>' +
+      '<div class="deco-bar-btns"><button type="button" class="mini-btn" data-deco="cancel">그만 놓기</button></div>';
+  } else if (state.decoMoveId){
+    var d2 = null, pl = state.deco.placed;
+    for (var i = 0; i < pl.length; i++) if (pl[i].id === state.decoMoveId) d2 = FURN_BY[pl[i].k];
+    if (d2){
+      html = '<div class="deco-bar-info">✥ <b>' + d2.name + '</b> 옮길 자리를 탭하세요</div>' +
+        '<div class="deco-bar-btns"><button type="button" class="mini-btn" data-deco="cancel">취소</button></div>';
+    }
+  } else if (state.decoSelId){
+    var f = decoFindSelected();
+    if (f && FURN_BY[f.it.k]){
+      var d3 = FURN_BY[f.it.k];
+      html = '<div class="deco-bar-info">' + d3.emoji + ' <b>' + d3.name + '</b></div>' +
+        '<div class="deco-bar-btns">' +
+        '<button type="button" class="mini-btn" data-deco="move">옮기기</button>' +
+        '<button type="button" class="mini-btn" data-deco="store">보관함</button>' +
+        '<button type="button" class="mini-btn danger2" data-deco="demolish">철거</button>' +
+        '<button type="button" class="mini-btn" data-deco="close">닫기</button>' +
+        '</div>';
+    }
+  }
+  if (!html){ bar.hidden = true; bar.innerHTML = ''; return; }
+  bar.innerHTML = html;
+  bar.hidden = false;
+}
+function updateDecoUI(){
+  var chip = document.getElementById('decoChip');
+  var on = state.decoMode && PAGE === 'field';
+  if (chip) chip.hidden = !on;
+  renderDecoBar();
+}
+function furnitureHTML(){
+  var owned = (state.deco && state.deco.inv) || {};
+  var html = '<button type="button" class="deco-toggle-btn" data-decopanel="1">🪑 꾸미기 모드 켜기 — 마당에 자유 배치</button>' +
+    '<p class="sheet-note" style="margin:0 0 8px">꾸미기 모드에서 마당의 반짝이는 자리를 탭하면 가구가 놓여요. 놓인 가구를 다시 탭하면 <b>옮기기 · 보관함 · 철거</b>할 수 있어요.<br>가구는 판매·환불이 없고 <b>버리기(철거)</b>만 돼요.</p>' +
+    '<div class="sec-head">🪑 가구 상점 <span>코인으로 사서 마당에 놓아요 · 여러 개 구매 가능</span></div>';
+  for (var i = 0; i < FURNITURE.length; i++){
+    var d = FURNITURE[i], own = owned[d.k] || 0, afford = state.coins >= d.price;
+    var placedN = furnPlacedCount(d.k);
+    var locked = !!(d.lv && state.level < d.lv);
+    html += '<div class="furn-card' + (locked ? ' locked' : '') + '" data-furn="' + d.k + '">' +
+      '<span class="px-ico furn-ico" style="background-image:url(' + (SP.url['furn_' + d.k] || '') + ')" aria-hidden="true"></span>' +
+      '<div class="fc-info"><b>' + d.emoji + ' ' + d.name + (d.lv && d.lv > 1 ? ' <em>Lv.' + d.lv + '</em>' : '') + '</b><span>' + d.desc + '</span>' +
+      (d.effect ? '<span class="fc-effect">' + d.effect + '</span>' : '') +
+      '<em class="fc-own' + (own > 0 ? '' : ' zero') + '">보관 ' + own + '개' + (placedN > 0 ? ' · 마당 ' + placedN + '개' : '') + '</em></div>' +
+      (locked
+        ? '<span class="fc-lock">🔒 Lv.' + d.lv + ' · ' + d.price + coinIco() + '</span>'
+        : '<button type="button" class="mini-btn primary fc-buy' + (afford ? '' : ' short') + '" data-buyfurn="' + d.k + '">사기 <b>' + d.price + coinIco() + '</b></button>') +
+      '</div>';
+  }
+  html += '<div class="sec-head">📦 내 가구 보관함 <span>여러 개 보관할 수 있어요 · 판매 없이 놓기/버리기만</span></div>';
+  var any = false;
+  for (var j = 0; j < FURNITURE.length; j++){
+    var dj = FURNITURE[j], oj = owned[dj.k] || 0;
+    if (oj <= 0) continue;
+    any = true;
+    html += '<div class="furn-card inv" data-furninv="' + dj.k + '">' +
+      '<span class="px-ico furn-ico" style="background-image:url(' + (SP.url['furn_' + dj.k] || '') + ')" aria-hidden="true"></span>' +
+      '<div class="fc-info"><b>' + dj.emoji + ' ' + dj.name + ' <em>×' + oj + '</em></b><span>마당에 놓거나 버릴 수 있어요 (판매·환불 없음)</span></div>' +
+      '<div class="fc-actions">' +
+      '<button type="button" class="mini-btn primary" data-placefurn="' + dj.k + '">🪑 마당에 놓기</button>' +
+      '<button type="button" class="mini-btn danger2" data-dumpfurn="' + dj.k + '">🗑️ 버리기</button>' +
+      '</div></div>';
+  }
+  if (!any) html += '<div class="empty-note"><p>아직 보관한 가구가 없어요.<br>위에서 마음에 드는 가구를 사 보세요! 🪑🌷</p></div>';
+  return html;
+}
+/* 마당에 그리기: 토끼와 y-정렬 (발밑 y가 토끼보다 위면 뒤, 아래면 앞) */
+function drawFurnitureAt(g, it, now){
+  var def = FURN_BY[it.k];
+  if (!def) return;
+  if (state.decoMode){
+    var sel = state.decoSelId === it.id, mov = state.decoMoveId === it.id;
+    var a = 0.5 + Math.sin(now / 320) * 0.2;
+    fillEll(g, it.x, it.y + 1.5, def.r + 4, (def.r + 4) * 0.42, sel || mov ? 'rgba(255,240,150,0.28)' : 'rgba(255,246,214,0.10)', sel || mov ? 'rgba(255,236,140,0.95)' : 'rgba(255,246,214,' + a.toFixed(2) + ')', sel || mov ? 2.0 : 1.2);
+  }
+  g.save();
+  g.translate(it.x, it.y);
+  drawFurnArt(g, it.k, now);
+  /* 🧺 테이블 위에 올려둔 농작물·꽃을 상판 위에 그린다 */
+  if (it.k === 'table' && it.top){
+    var tc = itemArtCanvas(it.top);
+    if (tc){
+      g.save();
+      g.translate(-8, -16);
+      g.drawImage(tc, -10, -20, 20, 20);
+      g.restore();
+    }
+  }
+  g.restore();
+  if (state.decoMode && state.decoSelId === it.id){
+    g.save();
+    g.font = 'bold 12px "Galmuri11", sans-serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.lineWidth = 3; g.strokeStyle = '#2e1a10';
+    g.strokeText('✥', it.x, it.y - def.h - 10);
+    g.fillStyle = '#ffe180';
+    g.fillText('✥', it.x, it.y - def.h - 10);
+    g.restore();
+  }
+}
+function drawFurnitureLayer(now, layer, bunnyY){
+  var pl = (state.deco && state.deco.placed) || [];
+  if (!pl.length) return;
+  var arr = pl.slice().sort(function(a, b){ return a.y - b.y; });
+  for (var i = 0; i < arr.length; i++){
+    var it = arr[i];
+    var back = it.y < bunnyY;
+    if ((layer === 'back') !== back) continue;
+    drawFurnitureAt(sctx, it, now);
+  }
+}
+/* 꾸미기 모드: 배치 가능한 빈 땅에 은은하게 반짝이는 점 표시 */
+function drawDecoOverlay(now){
+  var g = sctx;
+  var pulse = 0.45 + Math.sin(now / 380) * 0.16;
+  g.save();
+  g.fillStyle = 'rgba(255,248,214,' + Math.max(0.2, pulse).toFixed(3) + ')';
+  for (var yy = 172; yy < WH - 8; yy += 13){
+    for (var xx = 14; xx < VW - 14; xx += 13){
+      if (decoBlocked(xx, yy)) continue;
+      g.fillRect(xx - 1.2, yy - 1.2, 2.4, 2.4);
+    }
+  }
+  g.restore();
+}
+
+/* ═══════════════ 🪑 배치된 가구 탭: 의자(HP 빠른 회복) · 테이블(농작물·꽃 올려 꾸미기) ═══════════════ */
+function furnHitAt(vx, vy, filter){
+  var pl = (state.deco && state.deco.placed) || [];
+  for (var i = pl.length - 1; i >= 0; i--){
+    var it = pl[i], def = FURN_BY[it.k];
+    if (!def || !filter(def)) continue;
+    var rx = Math.max(def.r, 14), top = it.y - def.h - 10, bot = it.y + 8;
+    if (vy >= top && vy <= bot && Math.abs(vx - it.x) <= rx) return it;
+  }
+  return null;
+}
+function restFurnAt(vx, vy){ return furnHitAt(vx, vy, function(d){ return !!d.rest; }); }
+function tableFurnAt(vx, vy){ return furnHitAt(vx, vy, function(d){ return !!d.display; }); }
+function startFurnRest(it){
+  var def = FURN_BY[it.k];
+  if (!def || !def.rest) return;
+  if (restState.on && restState.furnId === it.id) return;
+  regenHp(Date.now());
+  if (state.hp >= hpMax()){ try { SFX.select(); } catch (e) {} toast('HP가 이미 가득 찼어요! 💓'); return; }
+  if (state.sheet) closeSheet();
+  if (PAGE === 'barn') setPage('field');
+  restState.on = true;
+  restState.nextAt = Date.now() + REST_TICK_MS;
+  restState.lastSeen = Date.now();
+  restState.heal = def.rest;
+  restState.furnId = it.id;
+  restState.label = def.name;
+  state.hpT = Date.now();
+  RB.queue.length = 0; RB.job = null; RB.pendingWalk = null; RB.act = null; RB.tapHoe = false;
+  RB.mode = 'roam'; RB.speed = 62; RB.path = [];
+  routeToTarget(it.x, it.y - 2);   /* 발밑이 가구보다 위에 서면 가구가 앞을 가려 앉아 있는 모습 */
+  try { SFX.select(); } catch (e) {}
+  showRestUI(true);
+  toast(def.emoji + ' ' + def.name + '에 앉아 쉬어요 — 2.5초마다 HP +' + def.rest + '!', 2200);
+  rabbitSay(def.name + '에 앉아서 꿀맛 휴식~ 😌', 1900);
+  refreshHUD();
+}
+
+/* ── 🧺 피크닉 테이블 위에 농작물·꽃 올려 꾸미기 ── */
+var TABLE_TOP_KEYS = CROP_KEYS.concat(FLOWER_ITEM_KEYS);
+function tableById(id){
+  var pl = (state.deco && state.deco.placed) || [];
+  for (var i = 0; i < pl.length; i++) if (pl[i].id === id) return pl[i];
+  return null;
+}
+function openTabletop(id){
+  var it = tableById(id);
+  if (!it || it.k !== 'table') return;
+  state.tableEditId = id;
+  openSheet('tabletop');
+}
+function itemArtCanvas(k){
+  if (SP.crop && SP.crop[k]) return SP.crop[k][3];
+  if (SP.flower && typeof FLOWER_KEYS !== 'undefined'){
+    for (var i = 0; i < FLOWER_KEYS.length; i++){
+      var fk = FLOWER_KEYS[i];
+      if (FLOWERS[fk] && FLOWERS[fk].item === k && SP.flower[fk]) return SP.flower[fk];
+    }
+  }
+  return null;
+}
+function returnTopToInv(it){
+  if (!it || !it.top) return false;
+  var k = it.top;
+  if (TABLE_TOP_KEYS.indexOf(k) >= 0){
+    state.inv[k] = (state.inv[k] || 0) + 1;
+    delete it.top;
+    save.inv();
+    return true;
+  }
+  delete it.top;
+  return false;
+}
+function setTableTop(k){
+  var it = tableById(state.tableEditId);
+  if (!it || it.k !== 'table') return;
+  if (TABLE_TOP_KEYS.indexOf(k) < 0 || !CROPS[k] || (state.inv[k] || 0) <= 0) return;
+  if (it.top === k){ toast(CROPS[k].name + '은(는) 이미 테이블 위에 올려져 있어요'); return; }
+  var prev = it.top;
+  if (prev && TABLE_TOP_KEYS.indexOf(prev) >= 0) state.inv[prev] = (state.inv[prev] || 0) + 1;   /* 바꾸기: 원래 있던 건 보관함으로 */
+  state.inv[k]--;
+  if (state.inv[k] <= 0) delete state.inv[k];
+  it.top = k;
+  save.inv(); save.deco();
+  try { SFX.select(); } catch (e) {}
+  toast(CROPS[k].name + '을(를) 테이블 위에 올렸어요! 🧺' + (prev ? ' (원래 있던 건 보관함으로)' : ''), 1900);
+  rerenderSheetKeepScroll();
+  refreshHUD();
+}
+function clearTableTop(){
+  var it = tableById(state.tableEditId);
+  if (!it || !it.top) return;
+  var k = it.top;
+  var nm = CROPS[k] ? CROPS[k].name : '작물';
+  returnTopToInv(it);
+  save.deco();
+  try { SFX.select(); } catch (e) {}
+  toast(nm + '을(를) 내려서 보관함에 넣었어요 🧺', 1700);
+  rerenderSheetKeepScroll();
+  refreshHUD();
+}
+function tabletopHTML(){
+  var it = tableById(state.tableEditId);
+  if (!it || it.k !== 'table') return '<p class="sheet-note">테이블을 찾을 수 없어요.</p>';
+  var html = '<p class="sheet-note">🧺 피크닉 테이블 위에 창고의 <b>농작물·꽃</b> 하나를 올려 꾸며 보세요.<br>올려둔 작물은 마당 테이블 위에 그려지고, 내리거나 테이블을 보관·철거하면 보관함으로 돌아와요.</p>';
+  if (it.top && CROPS[it.top]){
+    html += '<div class="top-now"><span class="px-ico top-now-ico" style="background-image:url(' + (SP.url[it.top] || '') + ')" aria-hidden="true"></span>' +
+      '<div class="top-now-info"><b>지금 올려둔 것</b><span>' + CROPS[it.top].emoji + ' ' + CROPS[it.top].name + '</span></div>' +
+      '<button type="button" class="mini-btn danger2" data-topclear="1">⬇️ 내리기(보관함으로)</button></div>';
+  } else {
+    html += '<div class="top-empty">아직 테이블 위가 비어 있어요 — 아래에서 올릴 작물·꽃을 골라 보세요 🧺</div>';
+  }
+  html += '<div class="sec-head">🌾 창고의 농작물·꽃 <span>하나를 고르면 테이블 위에 올라가요' + (it.top ? ' · 다른 걸 고르면 바꾸기' : '') + '</span></div>';
+  var any = false;
+  for (var i = 0; i < TABLE_TOP_KEYS.length; i++){
+    var k = TABLE_TOP_KEYS[i], have = state.inv[k] || 0;
+    if (have <= 0) continue;
+    var c = CROPS[k]; if (!c) continue;
+    any = true;
+    var isOn = it.top === k;
+    html += '<div class="top-row' + (isOn ? ' on' : '') + '">' + pxIco(k) +
+      '<div class="top-info"><b>' + c.name + ' <em>×' + have + '</em></b>' + (isOn ? '<span class="top-on-tag">지금 테이블 위에 있어요</span>' : '<span>올리면 테이블 위에 전시돼요</span>') + '</div>' +
+      (isOn ? '<span class="top-on-mark">올려둠 ✓</span>' :
+        '<button type="button" class="mini-btn primary topbtn" data-topset="' + k + '">' + (it.top ? '바꾸기' : '올리기') + '</button>') +
+      '</div>';
+  }
+  if (!any){
+    html += '<div class="empty-note"><p>창고에 올려둘 농작물이나 꽃이 없어요.<br>밭에서 작물을 수확하거나 꽃을 피워 보세요! 🌾🌸</p></div>';
+  }
+  return html;
 }
 
 /* ═══════════════ 시작 ═══════════════ */
@@ -8673,6 +9892,26 @@ window.__farmQuestPool = function(){ return QUEST_POOL; };
 window.__farmUpgrades = function(){ return UPGRADES; };
 window.__farmSellAll = sellAllAnimals;
 window.__farmDemolish = demolishBarn;
+window.__farmMissions = function(){ return state.missions; };
+window.__farmMakeMission = makeMission;
+window.__farmRollMissionReward = rollMissionReward;
+window.__farmMissionPool = missionPool;
+window.__farmMissionAttention = missionAttentionCount;
+window.__farmAcceptMission = acceptMission;
+window.__farmRejectMission = rejectMission;
+window.__farmClaimMission = claimMission;
+window.__farmActivateHpBuff = activateHpBuff;
+window.__farmHpBuffUntil = function(){ return state.hpBuffUntil; };
+window.__farmDeco = function(){ return state.deco; };
+window.__farmFurn = function(){ return FURNITURE; };
+window.__farmDecoMode = function(){ return state.decoMode; };
+window.__farmDecoBlocked = decoBlocked;
+window.__farmEnterDeco = enterDecoMode;
+window.__farmExitDeco = exitDecoMode;
+window.__farmPlaced = function(){ return state.deco.placed; };
+window.__farmFurnPlacedCount = furnPlacedCount;
+window.__farmRB = function(){ return { x: RB.x, y: RB.y, mode: RB.mode, speed: RB.speed, path: RB.path.slice(), wait: RB.wait }; };
+window.__farmRestState = function(){ return { on: restState.on, heal: restState.heal, furnId: restState.furnId, label: restState.label }; };
 
 /* 비밀번호 게이트가 열리기 전에는 게임을 시작하지 않고 기다린다 */
 var bfBooted = false;
