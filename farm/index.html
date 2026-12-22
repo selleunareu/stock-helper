@@ -1004,6 +1004,125 @@ body.toast-on .scroll-hint{opacity:0;animation:none;}
 .chairpop-rest{flex:2;color:#fff;background:linear-gradient(180deg,#7fc24e 0%,#5fa23a 100%);box-shadow:0 3px 0 #2e5a18,inset 0 1px 0 rgba(255,255,255,.35);text-shadow:1px 1px 0 #2e5a18;}
 .chairpop-close{flex:1;color:#5b3a22;background:#fbf0d2;box-shadow:0 3px 0 #c9a45f;}
 .chairpop-actions button:active{transform:translateY(2px);box-shadow:0 1px 0 #1c0f0a;}
+
+/* ═══════════════ 🧪 Lv.80 숨겨진 연구소 · 조합 연구 · 🏆 농작물 대회 ═══════════════ */
+.ptab-row.lab-on .ptabs{gap:4px;}
+.ptab-row.lab-on .ptab{font-size:11px;padding:4px 3px;gap:3px;}
+.ptab-row.lab-on .ptab .ptab-emoji{font-size:14px;}
+.ptab-row.lab-on .ptab-dex{min-width:0;padding:4px 4px;gap:2px;font-size:10.5px;}
+.ptab-row.lab-on .ptab-dex .dex-count{font-size:8px;padding:1px 2px;}
+.ptab-row.lab-on .ptab-deco{min-width:0;padding:4px 4px;gap:2px;font-size:10.5px;}
+.ptab-row.lab-on .ptab-deco .ptab-emoji{font-size:14px;}
+.ptab-lab{flex:0 0 auto;min-width:0;padding:4px 5px;gap:3px;font-size:11px;color:#f3e6ff;background:linear-gradient(180deg,#6a4a9a 0%,#523478 100%);box-shadow:inset 0 2px 0 #9a7ac8,0 3px 0 #1c0f0a;}
+.ptab-row.lab-on .ptab-lab{padding:4px 4px;gap:2px;font-size:10.5px;}
+.ptab-row.lab-on .ptab-lab .ptab-emoji{font-size:14px;}
+.ptab-lab.active{color:#3a2418;background:linear-gradient(180deg,#f0dcff 0%,#d6b8f0 100%);box-shadow:inset 0 0 0 2px #fbf0ff,0 3px 0 #1c0f0a;}
+.ptab-lab[hidden]{display:none !important;}
+@media (max-width:360px){
+  .ptab-row.lab-on{gap:3px;padding:6px 4px;}
+  .ptab-row.lab-on .ptabs{gap:3px;}
+  .ptab-row.lab-on .ptab{font-size:10px;padding:4px 2px;gap:1px;min-height:44px;}
+  .ptab-row.lab-on .ptab .ptab-emoji{font-size:12px;}
+  .ptab-row.lab-on .ptab-dex{font-size:9px;gap:1px;padding:4px 2px;}
+  .ptab-row.lab-on .ptab-dex .dex-count{font-size:7px;line-height:1.1;padding:1px 1px;}
+  .ptab-row.lab-on .ptab-deco{font-size:9.5px;gap:1px;padding:4px 2px;}
+  .ptab-row.lab-on .ptab-deco .ptab-emoji{font-size:12px;}
+  .ptab-row.lab-on .ptab-lab{font-size:9.5px;gap:1px;padding:4px 2px;}
+  .ptab-row.lab-on .ptab-lab .ptab-emoji{font-size:12px;}
+}
+.seed-chip.lab-seed-chip{border-color:#7a5a9a;background:linear-gradient(180deg,#f6ecff 0%,#e6d2fb 100%);box-shadow:inset 0 0 0 2px #d6b8f0,0 3px 0 #1c0f0a;}
+.seed-chip.lab-seed-chip.selected{background:#f0dcff;box-shadow:inset 0 0 0 2px #b88af0,0 3px 0 #1c0f0a;outline:2px solid #6a4a9a;outline-offset:-2px;}
+
+/* 🧪 Lv.80 연구소 해금 축하 팝업 */
+.lab-unlock{position:fixed;inset:0;z-index:92;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(20,12,8,.76);overflow-y:auto;-webkit-overflow-scrolling:touch;}
+.lab-unlock.open{display:flex;}
+.lab-unlock[hidden]{display:none !important;}
+.lab-unlock-card{width:min(100%,336px);margin:auto;display:flex;flex-direction:column;align-items:center;padding:18px 16px 14px;background:#f3e3bd;color:#3a2418;border:3px solid #1c0f0a;box-shadow:inset 0 0 0 2px #c9a45f,inset 0 0 0 4px #8a5a34,0 6px 0 rgba(0,0,0,.4);text-align:center;animation:cardIn .22s both;}
+.lab-unlock-ico{width:56px;height:56px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;font-size:30px;line-height:1;background:linear-gradient(180deg,#f0dcff 0%,#d6b8f0 100%);border:2px solid #1c0f0a;box-shadow:inset 0 0 0 2px #fbf0ff,0 2px 0 #1c0f0a;}
+.lab-unlock-title{margin:0 0 8px;font-size:15px;line-height:1.35;color:#3a2418;word-break:keep-all;}
+.lab-unlock-sub{margin:0 0 10px;width:100%;padding:8px 10px;background:#fbf0d2;border:2px dashed #a888c9;font-size:11.5px;line-height:1.6;color:#5b3a22;word-break:keep-all;}
+.lab-unlock-sub b{color:#6b3aa8;}
+.lab-unlock-list{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:0 0 12px;}
+.lab-unlock-list span{font-size:10.5px;font-weight:bold;color:#5b3a22;padding:4px 8px;background:#fff6dc;border:2px solid #c9a45f;line-height:1.25;}
+.lab-unlock-actions{display:flex;gap:7px;width:100%;}
+.lab-unlock-actions button{flex:1;min-height:48px;padding:8px 6px;font-family:inherit;font-size:12px;font-weight:bold;line-height:1.25;border:2px solid #1c0f0a;cursor:pointer;}
+.lab-unlock-ok{flex:0 0 34%;background:#fbf0d2;color:#5b3a22;box-shadow:0 3px 0 #c9a45f;}
+.lab-unlock-go{flex:1;background:linear-gradient(180deg,#8a6ac0 0%,#6a4a9a 100%);color:#fff;text-shadow:1px 1px 0 #2e1a40;box-shadow:0 3px 0 #3c2760,inset 0 1px 0 rgba(255,255,255,.35);}
+.lab-unlock-actions button:active{transform:translateY(2px);box-shadow:0 1px 0 #1c0f0a;}
+
+/* 🧪 연구소 시트 */
+.lab-hero{padding:9px 10px;margin-bottom:9px;background:#f0e2fa;border:2px solid #7a5a9a;box-shadow:0 3px 0 #b9a0d0;font-size:11.5px;line-height:1.55;color:#3a2418;text-align:center;word-break:keep-all;}
+.lab-hero span{font-size:10.5px;color:#5b3a22;}
+.lab-slots{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:8px;}
+.lab-slot{position:relative;flex:1;min-width:0;min-height:82px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 4px;background:#fbf0d2;border:2px dashed #8a5a34;color:#6b4326;font-size:10px;line-height:1.25;font-family:inherit;cursor:pointer;text-align:center;word-break:keep-all;}
+.lab-slot.on{border-style:solid;border-color:#7a5a9a;background:#f6ecff;box-shadow:0 3px 0 #b9a0d0;color:#3a2418;font-weight:bold;}
+.lab-slot .lab-mat-ico{width:34px;height:34px;}
+.lab-slot-x{position:absolute;top:2px;right:4px;font-style:normal;font-size:10px;font-weight:bold;color:#a43426;}
+.lab-slot-plus{font-size:20px;line-height:1;color:#a888c9;}
+.lab-plus{flex:none;font-size:15px;font-weight:bold;color:#8a5a34;}
+.lab-combo{padding:7px 9px;margin-bottom:8px;font-size:10.5px;line-height:1.5;border:2px solid #8a5a34;background:#fbf0d2;color:#5b3a22;word-break:keep-all;}
+.lab-combo.normal{border-color:#5f8f3a;background:#f0f8e2;}
+.lab-combo.special{border-color:#8a5ac0;background:#f3e8ff;color:#4a2a72;}
+.lab-combo.bad{border-color:#c2574a;background:#fbe6e2;color:#8a2a20;}
+.lab-combo.hint{background:#f7f0e0;}
+.lab-big-btn{display:flex;width:100%;min-height:48px;align-items:center;justify-content:center;font-size:12.5px;margin-bottom:4px;}
+.lab-big-btn:disabled{filter:grayscale(.6) brightness(.9);opacity:.7;}
+.lab-empty{margin:0 0 8px;padding:7px 9px;font-size:10.5px;line-height:1.45;color:#7a5a32;background:#f7f0e0;border:2px dashed #c9a45f;text-align:center;}
+.lab-mat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:4px;}
+.lab-mat{position:relative;min-width:0;min-height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:5px 3px 4px;background:#fbf0d2;border:2px solid #8a5a34;box-shadow:0 3px 0 #c9a45f;color:#3a2418;font-family:inherit;cursor:pointer;line-height:1.2;}
+.lab-mat:active{transform:translateY(2px);box-shadow:0 1px 0 #c9a45f;}
+.lab-mat b{font-size:10.5px;font-weight:bold;word-break:keep-all;text-align:center;}
+.lab-mat i{font-style:normal;font-size:9.5px;color:#8a4a1a;}
+.lab-mat.picked{border-color:#7a5a9a;background:#f0e2fa;box-shadow:0 3px 0 #8a6ac0,inset 0 0 0 2px #e6d2fb;}
+.lab-mat-ico{width:30px;height:30px;background-size:contain;background-position:center;background-repeat:no-repeat;}
+.lab-run{padding:10px;margin-bottom:9px;background:#f6ecff;border:2px solid #7a5a9a;box-shadow:0 3px 0 #b9a0d0;text-align:center;}
+.lab-run.done{background:#fff3c8;border-color:#c2570f;box-shadow:0 3px 0 #c2570f;}
+.lab-run-top{margin-bottom:6px;}
+.lab-run-tag{display:inline-block;padding:2px 8px;font-size:10px;font-weight:bold;line-height:1.35;border:1px solid #3a1c08;}
+.lab-run-tag.normal{background:#e6f4d4;color:#2f6a1c;border-color:#5f8f3a;}
+.lab-run-tag.special{background:#f0e2fa;color:#5a2a92;border-color:#7a5a9a;}
+.lab-run-slots{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:8px;}
+.lab-run-mat{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 7px;background:#fbf0d2;border:2px solid #8a5a34;font-size:10px;color:#3a2418;min-width:84px;max-width:46%;}
+.lab-run-mat span{word-break:keep-all;}
+.lab-run-plus{font-size:14px;font-weight:bold;color:#8a5a34;}
+.lab-timer{font-size:16px;font-weight:bold;color:#5a2a92;letter-spacing:.02em;padding:5px 0 6px;}
+.lab-bar{height:12px;background:#e6d5b0;border:2px solid #8a5a34;margin:0 4px 6px;overflow:hidden;}
+.lab-bar i{display:block;height:100%;background:repeating-linear-gradient(90deg,#b88af0 0 4px,#8a6ac0 4px 6px);transition:width .3s;}
+.lab-run-done{font-size:13px;font-weight:bold;color:#8a3d0a;margin:4px 0 8px;}
+.lab-note{margin:0;font-size:10px;line-height:1.45;color:#6b4326;}
+.lab-result{display:flex;flex-direction:column;align-items:center;padding:12px 10px;margin-bottom:9px;border:2px solid #1c0f0a;text-align:center;}
+.lab-result.ok{background:linear-gradient(180deg,#fff8dc 0%,#f0e2fa 100%);box-shadow:0 4px 0 #8a6ac0;}
+.lab-result.fail{background:#f7ecd8;box-shadow:0 4px 0 #c9a45f;}
+.lab-res-badge{font-size:11px;font-weight:bold;color:#6b3aa8;margin-bottom:4px;}
+.lab-res-art{width:72px;height:72px;display:flex;align-items:center;justify-content:center;font-size:34px;background:#fff6e2;border:2px solid #8a5a34;box-shadow:inset 0 0 0 2px #e3c88f;margin-bottom:6px;}
+.lab-res-ico{width:60px;height:60px;background-size:contain;background-position:center;background-repeat:no-repeat;}
+.lab-res-name{font-size:13px;line-height:1.35;color:#3a2418;word-break:keep-all;}
+.lab-res-desc{margin:5px 0 6px;font-size:10.5px;line-height:1.5;color:#5b3a22;word-break:keep-all;}
+.lab-res-tags{font-size:10px;line-height:1.45;color:#5b3a22;margin-bottom:8px;word-break:keep-all;}
+.lab-res-tags .tier-badge{margin-right:4px;}
+.lab-result .lab-big-btn{width:100%;margin-bottom:0;}
+.lab-dex-mini{margin-top:4px;}
+.lab-dex-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;}
+.lab-dex-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;padding:5px 2px;background:#fbf0d2;border:2px solid #8a5a34;font-size:9px;line-height:1.2;color:#3a2418;text-align:center;}
+.lab-dex-cell.locked{filter:grayscale(.7) brightness(.95);opacity:.75;}
+.lab-dex-cell .px-ico{width:26px;height:26px;}
+.lab-dex-cell .dex-emoji{font-size:18px;}
+.lab-dex-cell b{font-size:9px;font-weight:bold;word-break:keep-all;}
+
+/* 🏆 농작물 대회(품평회) */
+.contest-tiers{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-bottom:8px;}
+.contest-tiers span{font-size:10px;font-weight:bold;color:#5b3a22;padding:3px 7px;background:#fff6dc;border:2px solid #c9a45f;line-height:1.25;white-space:nowrap;}
+.contest-trophies{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:4px 0 8px;}
+.contest-trophy{display:flex;align-items:center;gap:3px;padding:4px 7px;font-size:10px;font-weight:bold;color:#5b3a22;background:#fff6dc;border:2px solid #c9a45f;line-height:1.25;white-space:nowrap;}
+.contest-trophy b{font-size:10.5px;color:#8a3d0a;}
+.contest-medal{font-size:38px;}
+.contest-rec{display:flex;align-items:center;flex-wrap:wrap;gap:3px 6px;padding:5px 7px;margin-bottom:5px;background:#fbf0d2;border:2px solid #c9a45f;font-size:10px;line-height:1.3;color:#3a2418;}
+.contest-rec-aw{flex:none;font-weight:bold;padding:1px 5px;border:1px solid #3a1c08;background:#fff6dc;color:#5b3a22;white-space:nowrap;}
+.contest-rec-name{flex:1;min-width:0;font-weight:bold;}
+.contest-rec b{color:#8a3d0a;}
+.contest-rec-t{margin-left:auto;color:#8a4a1a;font-size:9px;white-space:nowrap;}
+.contest-mat i{color:#8a4a1a;}
+.contest-grid .lab-mat{min-height:92px;}
 </style>
 </head>
 <body>
@@ -1104,6 +1223,7 @@ body.toast-on .scroll-hint{opacity:0;animation:none;}
       <button type="button" class="ptab ptab-dex" id="tabDex" aria-label="도감 열기"><span class="ptab-emoji" aria-hidden="true">📖</span>도감<i class="dex-count num" id="dexCount">0/0</i></button>
     </nav>
     <button type="button" class="ptab ptab-deco" id="tabDeco" aria-pressed="false" aria-label="꾸미기 모드 켜기 — 마당에 가구를 놓아요"><span class="ptab-emoji" aria-hidden="true">🪑</span>꾸미기</button>
+    <button type="button" class="ptab ptab-lab" id="tabLab" aria-label="연구소 열기" hidden><span class="ptab-emoji" aria-hidden="true">🧪</span>연구소<i class="badge" id="labBadge">0</i></button>
   </div>
 
   <!-- 농장 마당 (🌾 밭 마당 ↔ 🐔 축사 한 캔버스) -->
@@ -1198,6 +1318,20 @@ body.toast-on .scroll-hint{opacity:0;animation:none;}
         <button type="button" class="chairpop-rest" id="chairPopRest">😴 휴식</button>
         <button type="button" class="chairpop-close" id="chairPopClose">닫기</button>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- 🧪 Lv.80 숨겨진 연구소 해금 축하 팝업 -->
+<div class="lab-unlock" id="labUnlock" role="alertdialog" aria-modal="true" aria-labelledby="labUnlockTitle" aria-describedby="labUnlockSub" hidden>
+  <div class="lab-unlock-card">
+    <div class="lab-unlock-ico" aria-hidden="true">🧪</div>
+    <h2 class="lab-unlock-title" id="labUnlockTitle">🧪 농작물을 연구할 수 있습니다!</h2>
+    <p class="lab-unlock-sub" id="labUnlockSub">Lv.80 달성! 새로운 <b>연구소</b>가 열렸어요.<br>씨앗·열매·알을 섞어 3분 동안 연구하면<br>세상에 없던 <b>연구 작물</b> 씨앗이 태어나요.<br>알(계란·오리알·메추리알)을 섞으면 특이종에 도전!</p>
+    <div class="lab-unlock-list"><span>🧪 조합 연구</span><span>🏆 농작물 대회 출전</span></div>
+    <div class="lab-unlock-actions">
+      <button type="button" class="lab-unlock-ok" id="labUnlockOk">확인</button>
+      <button type="button" class="lab-unlock-go" id="labUnlockGo">🧪 연구소 바로 가기</button>
     </div>
   </div>
 </div>
@@ -1332,7 +1466,53 @@ for (var sbi = 0; sbi < 3; sbi++){
   CROPS[SE0.key] = { name:SE0.name, emoji:SE0.emoji, sec:0, seed:0, pack:0, sell:Math.round(CROPS[SE0.base].sell * SE0.mult), xp:0, unlock:99, maxQ:0, specialEggOf:sbk0, dex:SE0.dex };
   SPECIAL_EGG_KEYS.push(SE0.key);
 }
-var ITEM_KEYS = CROP_KEYS.concat(MUTANT_KEYS, FLOWER_ITEM_KEYS, EGG_KEYS, SPECIAL_EGG_KEYS);   /* 창고·주문에 오가는 품목 (변이·꽃·특수 알 포함) */
+/* ═══════════════ 🧪 Lv.80 숨겨진 연구소 — 조합 연구 · 🏆 농작물 대회 ═══════════════
+   · Lv.80 미만: 연구소 탭·UI 완전 숨김. Lv.80 도달 순간 해금 팝업 1회(farm_lab_unlocked).
+   · 일반 조합(씨앗+씨앗 / 열매+씨앗) → 일반~희귀 연구 작물 풀 (실패 27%)
+   · 특수 조합(알 포함: 알+씨앗 / 알+열매) → 특이종·희귀/전설 연구 작물만 (실패 38%)
+   · 소요 3분(180초, 게임 시계 = 앱 꺼진 시간 정지). 연구 씨앗은 상점에서 구매 불가! */
+var LAB_LV = 80;
+var LAB_SEEN_KEY = 'farm_lab_unlocked';
+var LAB_RESEARCH_MS = 180000;
+var LAB_FAIL_NORMAL = 0.27, LAB_FAIL_SPECIAL = 0.38;
+var LAB_CROPS = {
+  honey_strawberry: { key:'honey_strawberry', name:'꿀딸기', emoji:'🍓', kind:'normal', tier:'common', weight:22, sec:30, sell:95, xp:16, shape:'berry', dex:'lab_honey_strawberry',
+    desc:'꿀을 머금은 듯 달콤한 금빛 딸기예요. 한 알만 먹어도 기분이 좋아져요.', hint:'연구소 일반 조합(씨앗+씨앗 · 열매+씨앗) 성공 시 가끔 등장' },
+  pearl_potato:     { key:'pearl_potato', name:'진주감자', emoji:'🥔', kind:'normal', tier:'common', weight:20, sec:35, sell:110, xp:18, shape:'potato', dex:'lab_pearl_potato',
+    desc:'진주처럼 반짝이는 자줏빛 감자. 캐면 동글동글 보석이 나와요.', hint:'연구소 일반 조합(씨앗+씨앗 · 열매+씨앗) 성공 시 가끔 등장' },
+  silver_corn:      { key:'silver_corn', name:'은빛옥수수', emoji:'🌽', kind:'normal', tier:'common', weight:18, sec:40, sell:130, xp:20, shape:'corn', dex:'lab_silver_corn',
+    desc:'은가루를 입은 듯 반짝이는 옥수수. 알갱이마다 별빛이 번져요.', hint:'연구소 일반 조합(씨앗+씨앗 · 열매+씨앗) 성공 시 가끔 등장' },
+  bead_grape:       { key:'bead_grape', name:'구슬포도', emoji:'🍇', kind:'normal', tier:'common', weight:16, sec:45, sell:150, xp:22, shape:'grape', dex:'lab_bead_grape',
+    desc:'유리구슬처럼 맑고 파란 포도 송이. 톡톡 터지면 시원한 물이 나와요.', hint:'연구소 일반 조합(씨앗+씨앗 · 열매+씨앗) 성공 시 가끔 등장' },
+  rainbow_carrot:   { key:'rainbow_carrot', name:'무지개 당근', emoji:'🥕', kind:'normal', tier:'rare', weight:8, sec:55, sell:210, xp:30, shape:'carrot', dex:'lab_rainbow_carrot',
+    desc:'일곱 빛깔 줄무늬가 들어간 무지개 당근! 아삭하고 달콤해요.', hint:'연구소 일반 조합 성공 시 드물게(희귀) 등장' },
+  star_tomato:      { key:'star_tomato', name:'별토마토', emoji:'🍅', kind:'normal', tier:'rare', weight:7, sec:60, sell:240, xp:34, shape:'tomato', dex:'lab_star_tomato',
+    desc:'꼭지에 노란 별이 반짝이는 토마토. 밤이 되면 별빛이 더 밝아져요.', hint:'연구소 일반 조합 성공 시 드물게(희귀) 등장' },
+  moon_pumpkin:     { key:'moon_pumpkin', name:'달호박', emoji:'🎃', kind:'normal', tier:'rare', weight:5, sec:70, sell:290, xp:40, shape:'pumpkin', dex:'lab_moon_pumpkin',
+    desc:'초승달 무늬가 새겨진 밤하늘빛 호박. 달빛 아래 은은하게 빛나요.', hint:'연구소 일반 조합 성공 시 드물게(희귀) 등장' },
+  dew_melon:        { key:'dew_melon', name:'이슬멜론', emoji:'🍈', kind:'normal', tier:'rare', weight:4, sec:80, sell:340, xp:46, shape:'melon', dex:'lab_dew_melon',
+    desc:'이슬방울이 맺힌 듯 청록빛이 맑은 멜론. 한 입 베면 향긋한 이슬이 퍼져요.', hint:'연구소 일반 조합 성공 시 드물게(희귀) 등장' },
+  feather_berry:    { key:'feather_berry', name:'깃털베리', emoji:'🪶', kind:'special', tier:'rare', weight:26, sec:90, sell:380, xp:55, shape:'feather', dex:'lab_feather_berry',
+    desc:'하늘빛 깃털이 달린 보랏빛 베리. 새처럼 가볍게 날아오르는 기분이 들어요.', hint:'연구소 특수 조합(알 포함) 성공 시 등장' },
+  star_cucumber:    { key:'star_cucumber', name:'별빛오이', emoji:'🥒', kind:'special', tier:'rare', weight:24, sec:95, sell:420, xp:60, shape:'cucumber', dex:'lab_star_cucumber',
+    desc:'별가루가 솔솔 뿌려진 오이. 아삭한 한 조각에 별빛이 톡톡 터져요.', hint:'연구소 특수 조합(알 포함) 성공 시 등장' },
+  crystal_radish:   { key:'crystal_radish', name:'크리스탈무', emoji:'💎', kind:'special', tier:'legend', weight:20, sec:110, sell:520, xp:80, shape:'radish', dex:'lab_crystal_radish',
+    desc:'수정처럼 투명하게 빛나는 무. 무지개가 비친 듯 눈부셔요!', hint:'연구소 특수 조합(알 포함) 성공 시 아주 가끔(전설) 등장' },
+  golden_egg_melon: { key:'golden_egg_melon', name:'황금달걀멜론', emoji:'🥚', kind:'special', tier:'legend', weight:16, sec:120, sell:600, xp:95, shape:'eggmelon', dex:'lab_golden_egg_melon',
+    desc:'달걀 모양 그대로 황금빛으로 빛나는 멜론. 알을 섞은 연구의 대박 선물!', hint:'연구소 특수 조합(알 포함) 성공 시 아주 가끔(전설) 등장' },
+  dragon_pumpkin:   { key:'dragon_pumpkin', name:'용과호박', emoji:'🐉', kind:'special', tier:'legend', weight:14, sec:130, sell:680, xp:110, shape:'dragon', dex:'lab_dragon_pumpkin',
+    desc:'자홍빛 몸에 초록 비늘이 빼곡한 용과 호박. 전설의 연구 작물이에요!', hint:'연구소 특수 조합(알 포함) 성공 시 아주 가끔(전설) 등장' }
+};
+var LAB_NORMAL_KEYS = ['honey_strawberry','pearl_potato','silver_corn','bead_grape','rainbow_carrot','star_tomato','moon_pumpkin','dew_melon'];
+var LAB_SPECIAL_KEYS = ['feather_berry','star_cucumber','crystal_radish','golden_egg_melon','dragon_pumpkin'];
+var LAB_CROP_KEYS = LAB_NORMAL_KEYS.concat(LAB_SPECIAL_KEYS);
+for (var lci = 0; lci < LAB_CROP_KEYS.length; lci++){
+  var lck = LAB_CROP_KEYS[lci], LCD = LAB_CROPS[lck];
+  CROPS[lck] = { name:LCD.name, emoji:LCD.emoji, sec:LCD.sec, seed:0, pack:0, sell:LCD.sell, xp:LCD.xp, unlock:LAB_LV, maxQ:0,
+    labCrop:true, labKind:LCD.kind, labTier:LCD.tier, dex:LCD.dex, labShape:LCD.shape };
+}
+PLOT_CROPS = PLOT_CROPS.concat(LAB_CROP_KEYS);
+var ITEM_KEYS = CROP_KEYS.concat(MUTANT_KEYS, FLOWER_ITEM_KEYS, EGG_KEYS, SPECIAL_EGG_KEYS, LAB_CROP_KEYS);   /* 창고·주문에 오가는 품목 (변이·꽃·특수 알·연구 작물 포함) */
 /* ── 💓 HP 회복: 창고 작물 먹기(소량) · 상점 회복 아이템(대량/전체) ── */
 var EAT_HP = { carrot:2, strawberry:2, tomato:3, corn:3, pumpkin:4, sweetpotato:5, watermelon:6, grape:5, blueberry:5, melon:6 };
 var HP_ITEMS = {
@@ -1423,6 +1603,7 @@ function isPlotLevelLocked(i){
 function seedLocked(crop){
   var c = CROPS[crop];
   if (!c) return false;
+  if (c.labCrop) return state.level < LAB_LV;
   if (crop === 'flower') return state.level < 20 && (state.seeds.flower || 0) <= 0;
   return state.level < c.unlock;
 }
@@ -1568,7 +1749,7 @@ var K = {
   coop:'farm_coop', weeds:'farm_weeds', quests:'farm_quests', lvquest:'farm_lv_quest',
   barn:'farm_barn', hp:'farm_hp', seeds:'farm_seeds', items:'farm_items', dex:'farm_dex',
   flowerStock:'farm_flower_stock', clock:'farm_clock',
-  missions:'farm_missions', hpBuff:'farm_hp_buff', deco:'farm_deco', land:'farm_land'
+  missions:'farm_missions', hpBuff:'farm_hp_buff', deco:'farm_deco', land:'farm_land', lab:'farm_lab', contest:'farm_contest'
 };
 
 /* ═══════════════ 저장 도우미 ═══════════════ */
@@ -1603,7 +1784,9 @@ var save = {
   missions: function(){ if (state.missions) writeJSON(K.missions, state.missions); },
   hpBuff:   function(){ writeJSON(K.hpBuff, { until: state.hpBuffUntil || 0 }); },
   deco:     function(){ if (state.deco) writeJSON(K.deco, state.deco); },
-  land:     function(){ writeJSON(K.land, state.land || []); }
+  land:     function(){ writeJSON(K.land, state.land || []); },
+  lab:      function(){ writeJSON(K.lab, state.lab || {}); },
+  contest:  function(){ writeJSON(K.contest, state.contest || {}); }
 };
 
 /* ═══════════════ 상태 ═══════════════ */
@@ -1648,7 +1831,10 @@ var state = {
   land: [],                        /* 🗺️ Lv.50 땅 사기로 구매한 구역 id (순서대로 east1→east2→west1→west2) */
   deco: { inv: {}, placed: [], seq: 0 },
   decoMode: false, decoPending: null, decoMoveId: null, decoSelId: null, tableEditId: null,
-  seedFocus: null
+  seedFocus: null,
+  lab: { active: null, result: null },              /* 🧪 연구소: 진행 중인 연구 · 결과 대기 */
+  contest: { records: [], counts: {} },             /* 🏆 농작물 대회 수상 기록 */
+  labTab: 'research', labSlot: [null, null], labPending: false, contestSel: null, contestLast: null
 };
 var freshStart = true;
 
@@ -1833,6 +2019,7 @@ function onLevelUp(before){
   }
   if (before < 20 && state.level >= 20) toast('🌸 Lv.20 달성! 수수께끼 꽃 씨앗이 열렸어요 — 플레이 중 가끔 1~3개씩 깜짝 입고돼요', 2800);
   if (before < LAND_LV && state.level >= LAND_LV) toast('🗺️ Lv.50 달성! 상점 🗺️ 땅 탭에서 옆 땅을 사서 밭을 84칸까지 넓힐 수 있어요', 2800);
+  if (before < LAB_LV && state.level >= LAB_LV) labUnlockNow();
   /* 밭 해금: 새로 열리는 레벨(2·3·5·7·9·12·24·28)에 도달하면 그 레벨에 열린 밭 칸 수를 알린다 */
   var openedPlots = 0, plotLvHit = 0;
   for (var pk = 0; pk < NPLOTS; pk++){
@@ -1929,6 +2116,15 @@ function makeOrder(){
       var ek2 = pick(eggs);
       need[ek2] = 1;
       base += CROPS[ek2].sell;
+    }
+  }
+  /* 🧪 Lv.80 연구소: 발견한 연구 작물을 원하는 손님도 가끔 등장 (보유분이 있으면 더 자주) */
+  if (state.level >= LAB_LV && state.dex){
+    var labPool = LAB_CROP_KEYS.filter(function(k){ return !!state.dex[CROPS[k].dex]; });
+    if (labPool.length && Math.random() < 0.35){
+      var labOwned = labPool.filter(function(k){ return (state.inv[k] || 0) > 0; });
+      var lpk = pick(labOwned.length ? labOwned : labPool);
+      if (!need[lpk]){ need[lpk] = 1; base += CROPS[lpk].sell; }
     }
   }
   var coins = Math.max(4, Math.round((base * 1.05 + 4) * orderMult()));
@@ -2039,6 +2235,9 @@ function loadState(){
 
   state.level = levelForXp(state.xp);
   if (state.level < CROPS[state.seed].unlock) state.seed = 'carrot';
+  /* 🧪 Lv.80 연구소: 해금 레벨이면 도감 확장 + 첫 해금 팝업 예약(1회) */
+  state.labPending = false;
+  if (state.level >= LAB_LV){ ensureLabDex(); if (!labSeenFlag()) state.labPending = true; }
   regenWater();
 
   /* 닭장: 다음 달걀 시간 */
@@ -2182,12 +2381,17 @@ function loadState(){
   var sdOk = !!(sdRaw && typeof sdRaw === 'object' && !Array.isArray(sdRaw) &&
     CROP_KEYS.some(function(k){ return typeof sdRaw[k] === 'number'; }));
   state.seeds = { carrot:0, strawberry:0, tomato:0, corn:0, pumpkin:0, flower:0 };
+  for (var lsdi = 0; lsdi < LAB_CROP_KEYS.length; lsdi++) state.seeds[LAB_CROP_KEYS[lsdi]] = 0;   /* 🧪 연구 씨앗 */
   if (sdOk) {
     for (var sdi = 0; sdi < CROP_KEYS.length; sdi++){
       var sdk = CROP_KEYS[sdi];
       if (typeof sdRaw[sdk] === 'number' && isFinite(sdRaw[sdk])) state.seeds[sdk] = Math.max(0, Math.min(9999, Math.floor(sdRaw[sdk])));
     }
     if (typeof sdRaw.flower === 'number' && isFinite(sdRaw.flower)) state.seeds.flower = Math.max(0, Math.floor(sdRaw.flower));   /* Lv.20 전 보유분은 그대로 유지 */
+    for (var lsdi2 = 0; lsdi2 < LAB_CROP_KEYS.length; lsdi2++){
+      var lsk2 = LAB_CROP_KEYS[lsdi2];
+      if (typeof sdRaw[lsk2] === 'number' && isFinite(sdRaw[lsk2])) state.seeds[lsk2] = Math.max(0, Math.min(9999, Math.floor(sdRaw[lsk2])));
+    }
   } else {
     state.seeds.carrot = 6;
     writeJSON(K.seeds, state.seeds);
@@ -2289,6 +2493,879 @@ function loadState(){
   } else if (state.hpBuffUntil > 0) {
     state.hpBuffUntil = 0; writeJSON(K.hpBuff, { until: 0 });
   }
+
+  /* 🧪 연구소(farm_lab) — 진행 중인 연구/결과 대기 복원 (없으면 빈 상태) */
+  state.lab = { active: null, result: null };
+  var labRaw = readJSON(K.lab);
+  if (labRaw && typeof labRaw === 'object'){
+    if (labRaw.active && typeof labRaw.active === 'object' && labMatValid(labRaw.active.a) && labMatValid(labRaw.active.b) &&
+        typeof labRaw.active.readyAt === 'number' && isFinite(labRaw.active.readyAt) && typeof labRaw.active.startAt === 'number' && isFinite(labRaw.active.startAt) &&
+        (labRaw.active.kind === 'normal' || labRaw.active.kind === 'special')){
+      state.lab.active = { a: { t: labRaw.active.a.t, k: labRaw.active.a.k }, b: { t: labRaw.active.b.t, k: labRaw.active.b.k }, kind: labRaw.active.kind, startAt: labRaw.active.startAt, readyAt: labRaw.active.readyAt };
+    }
+    if (labRaw.result && typeof labRaw.result === 'object' && typeof labRaw.result.ok === 'boolean'){
+      if (labRaw.result.ok && typeof labRaw.result.crop === 'string' && CROPS[labRaw.result.crop] && CROPS[labRaw.result.crop].labCrop){
+        state.lab.result = { ok: true, kind: labRaw.result.kind === 'special' ? 'special' : 'normal', crop: labRaw.result.crop };
+      } else if (!labRaw.result.ok){
+        state.lab.result = { ok: false, kind: labRaw.result.kind === 'special' ? 'special' : 'normal', xp: (typeof labRaw.result.xp === 'number' && isFinite(labRaw.result.xp)) ? Math.max(0, Math.floor(labRaw.result.xp)) : 12 };
+      }
+    }
+  }
+  state.labSlot = [null, null];
+  state.contestSel = null; state.contestLast = null;
+
+  /* 🏆 농작물 대회(farm_contest) — 수상 기록/트로피 복원 */
+  state.contest = { records: [], counts: {} };
+  var ctRaw = readJSON(K.contest);
+  if (ctRaw && typeof ctRaw === 'object'){
+    if (Array.isArray(ctRaw.records)){
+      for (var cri = 0; cri < ctRaw.records.length && state.contest.records.length < CONTEST_MAX_RECORDS; cri++){
+        var crr = ctRaw.records[cri];
+        if (!crr || typeof crr.k !== 'string' || !CROPS[crr.k]) continue;
+        if (typeof crr.score !== 'number' || !isFinite(crr.score)) continue;
+        var caw = (crr.aw === 'gold' || crr.aw === 'silver' || crr.aw === 'bronze' || crr.aw === 'part') ? crr.aw : 'part';
+        state.contest.records.push({ t: (typeof crr.t === 'number' && isFinite(crr.t)) ? crr.t : Date.now(), k: crr.k, name: CROPS[crr.k].name, emoji: CROPS[crr.k].emoji, score: Math.max(0, Math.min(100, Math.round(crr.score))), aw: caw });
+      }
+    }
+    if (ctRaw.counts && typeof ctRaw.counts === 'object'){
+      state.contest.counts = { gold: Math.max(0, Math.floor(ctRaw.counts.gold || 0)), silver: Math.max(0, Math.floor(ctRaw.counts.silver || 0)), bronze: Math.max(0, Math.floor(ctRaw.counts.bronze || 0)), part: Math.max(0, Math.floor(ctRaw.counts.part || 0)) };
+    }
+  }
+}
+
+/* ═══════════════ 🧪 연구 작물 2D 아트 (24×24 · 기존 그림체와 같은 웜브라운 윤곽선) ═══════════════ */
+function labSilverEar(g, cx, cy, w, h, rot){
+  g.save(); g.translate(cx, cy); g.rotate(rot || 0);
+  fillEll(g, 0, 0, w * 0.62, h * 0.56, vgrad(g, -w * 0.6, -h * 0.5, w * 0.6, h * 0.5, [[0, '#ffffff'], [0.5, '#d6e8f8'], [1, '#8aa8c8']]), '#4a6a8a', 0.55);
+  var cols = 4, rows = Math.round(h / 1.5);
+  for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++){
+    var kx = (c - (cols - 1) / 2) * (w * 0.42), ky = (r - (rows - 1) / 2) * (h * 0.84 / rows);
+    if ((kx * kx) / (w * w * 0.3) + (ky * ky) / (h * h * 0.26) > 1) continue;
+    fillEll(g, kx, ky, w * 0.19, h * 0.032, (r + c) % 2 ? '#ffffff' : '#cfe2f4', 'rgba(90,120,150,0.55)', 0.3);
+  }
+  fillEll(g, -w * 0.2, -h * 0.24, w * 0.16, h * 0.12, 'rgba(255,255,255,0.75)');
+  g.restore();
+}
+function labPumpkinBody(g, cx, cy, rx, ry, cA, cB, cC, line){
+  fillEll(g, cx - rx * 0.44, cy + ry * 0.04, rx * 0.64, ry * 0.94, rgrad(g, cx - rx * 0.66, cy - ry * 0.3, rx * 0.08, cx - rx * 0.4, cy, ry * 1.2, [[0, cA], [0.55, cB], [1, cC]]), line, 0.55);
+  fillEll(g, cx + rx * 0.44, cy + ry * 0.04, rx * 0.64, ry * 0.94, rgrad(g, cx + rx * 0.2, cy - ry * 0.3, rx * 0.08, cx + rx * 0.4, cy, ry * 1.2, [[0, cA], [0.5, cB], [1, cC]]), line, 0.55);
+  fillEll(g, cx, cy + ry * 0.03, rx * 0.56, ry * 1.02, rgrad(g, cx - rx * 0.18, cy - ry * 0.42, rx * 0.05, cx, cy, ry * 1.3, [[0, cA], [0.42, cB], [1, cC]]), line, 0.55);
+  fillEll(g, cx - rx * 0.2, cy - ry * 0.46, rx * 0.2, ry * 0.17, 'rgba(255,255,255,0.65)');
+  g.save();
+  g.strokeStyle = line; g.globalAlpha = 0.5; g.lineWidth = 0.55;
+  g.beginPath(); g.moveTo(cx - rx * 0.3, cy - ry * 0.86); g.quadraticCurveTo(cx - rx * 0.42, cy, cx - rx * 0.26, cy + ry * 0.92); g.stroke();
+  g.beginPath(); g.moveTo(cx + rx * 0.3, cy - ry * 0.86); g.quadraticCurveTo(cx + rx * 0.42, cy, cx + rx * 0.26, cy + ry * 0.92); g.stroke();
+  g.restore();
+}
+function labMelonBall(g, cx, cy, rx, ry, cA, cB, cC, line){
+  fillEll(g, cx, cy, rx, ry, rgrad(g, cx - rx * 0.35, cy - ry * 0.4, 0.2, cx, cy, rx * 1.25, [[0, cA], [0.45, cB], [1, cC]]), line, 0.6);
+  g.save();
+  g.beginPath(); g.ellipse(cx, cy, rx * 0.92, ry * 0.92, 0, 0, Math.PI * 2); g.clip();
+  g.strokeStyle = line; g.globalAlpha = 0.55; g.lineWidth = 0.55; g.lineCap = 'round';
+  for (var i = -3; i <= 3; i++){
+    g.beginPath(); g.moveTo(cx + i * rx * 0.34 - rx * 0.5, cy - ry); g.quadraticCurveTo(cx + i * rx * 0.46 + rx * 0.26, cy, cx + i * rx * 0.34 + rx * 0.5, cy + ry); g.stroke();
+  }
+  g.restore();
+  fillEll(g, cx - rx * 0.36, cy - ry * 0.42, rx * 0.24, ry * 0.14, 'rgba(255,255,255,0.7)');
+}
+function labRainbowRoot(g, cx, top, w, h){
+  g.save();
+  g.beginPath();
+  g.moveTo(cx - w, top);
+  g.quadraticCurveTo(cx - w * 1.06, top + h * 0.55, cx - 0.35, top + h);
+  g.quadraticCurveTo(cx + 0.5, top + h + 0.5, cx + w * 0.95, top + h * 0.5);
+  g.quadraticCurveTo(cx + w * 1.12, top + h * 0.16, cx + w, top);
+  g.closePath(); g.clip();
+  var cols = ['#ff8080', '#ffb04a', '#ffe45a', '#8fe06a', '#6cc0f0', '#b88af0'];
+  var bh = h / cols.length + 0.2;
+  for (var i = 0; i < cols.length; i++){ g.fillStyle = cols[i]; g.fillRect(cx - w * 1.4, top + i * bh - 0.2, w * 2.8, bh + 0.4); }
+  g.restore();
+  g.beginPath();
+  g.moveTo(cx - w, top);
+  g.quadraticCurveTo(cx - w * 1.06, top + h * 0.55, cx - 0.35, top + h);
+  g.quadraticCurveTo(cx + 0.5, top + h + 0.5, cx + w * 0.95, top + h * 0.5);
+  g.quadraticCurveTo(cx + w * 1.12, top + h * 0.16, cx + w, top);
+  g.closePath();
+  g.strokeStyle = '#8a4a14'; g.lineWidth = 0.6; g.stroke();
+  fillEll(g, cx - w * 0.36, top + h * 0.2, w * 0.2, h * 0.12, 'rgba(255,255,255,0.6)');
+}
+
+function labGrowArt(g, def){
+  fillEll(g, 12, 21.5, 5.6, 1.9, '#6d4a36'); fillEll(g, 11.2, 20.9, 2.8, 0.8, '#8a614a');
+  g.strokeStyle = '#368634'; g.lineWidth = 1.3;
+  g.beginPath(); g.moveTo(12, 21); g.quadraticCurveTo(11.7, 17, 12, 13.6); g.stroke();
+  drawLeaf(g, 12, 16.9, 6.8, 14.0, 2.0, '#2f7a34', '#8ad85e');
+  drawLeaf(g, 12, 16.9, 17.2, 13.8, 2.0, '#2f7a34', '#8ad85e');
+  drawLeaf(g, 12, 13.6, 8.4, 9.2, 1.8, '#348438', '#a2e878');
+  drawLeaf(g, 12, 13.6, 15.6, 9.0, 1.8, '#348438', '#a2e878');
+  var tier = def && def.tier;
+  var bc = tier === 'legend' ? ['#ffe9a8', '#f5a23a'] : tier === 'rare' ? ['#d8f0ff', '#5aa8e8'] : ['#fff6c8', '#e0b04a'];
+  fillEll(g, 12, 9.4, 2.9, 2.6, rgrad(g, 11.2, 8.4, 0.2, 12, 9.4, 3.4, [[0, '#ffffff'], [0.5, bc[0]], [1, bc[1]]]), tier === 'legend' ? '#a8711c' : '#5a6a8a', 0.5);
+  fillSparkle(g, 12, 9.4, 1.7, '#fffbe0', 0.95);
+  fillEll(g, 12, 21.8, 5.2, 1.4, '#5c3f2c');
+}
+
+function labRipeArt(g, def){
+  var sh = def && def.shape;
+  if (sh === 'berry'){
+    /* 꿀딸기: 꿀빛 금딸기 */
+    drawLeaf(g, 12, 14, 1.8, 11.0, 2.0, '#2f7a34', '#8ad85e');
+    drawLeaf(g, 12, 14, 22.2, 10.8, 2.0, '#2f7a34', '#8ad85e');
+    drawLeaf(g, 12, 12, 4.2, 4.4, 1.9, '#348438', '#a2e878');
+    drawLeaf(g, 12, 11.4, 12, 2.2, 1.9, '#348438', '#b6f088');
+    drawLeaf(g, 12, 12, 19.8, 4.2, 1.9, '#348438', '#a2e878');
+    g.strokeStyle = '#368634'; g.lineWidth = 1.3; g.beginPath(); g.moveTo(12, 20.8); g.lineTo(12, 14); g.stroke();
+    var hb = [[6.6, 16.0, 2.8, 3.0], [17.4, 16.1, 2.8, 3.0], [12, 13.6, 3.2, 3.5]];
+    for (var hi = 0; hi < hb.length; hi++){
+      var b = hb[hi];
+      fillEll(g, b[0], b[1], b[2], b[3], rgrad(g, b[0] - 1, b[1] - 1.2, 0.2, b[0], b[1], 4, [[0, '#fff6c0'], [0.45, '#ffd24a'], [1, '#d9931a']]), '#8a5a12', 0.55);
+      strawberryCalyx(g, b[0], b[1] - b[3] + 0.6, 1.5);
+      fillEll(g, b[0] - b[2] * 0.36, b[1] - b[3] * 0.3, 0.7, 0.5, 'rgba(255,255,255,0.7)');
+    }
+    fillEll(g, 18.8, 19.6, 1.1, 1.5, '#ffd24a', '#b87a14', 0.4);
+    fillSparkle(g, 20.4, 13.4, 1.8, '#fffbe0', 0.95);
+    fillEll(g, 12, 22.2, 5.2, 1.5, '#6d4a36');
+  } else if (sh === 'potato'){
+    /* 진주감자: 진주빛 감자 */
+    g.strokeStyle = '#3f8a3a'; g.lineWidth = 1.3; g.beginPath(); g.moveTo(2.4, 20.8); g.quadraticCurveTo(8, 17.4, 21.2, 19.2); g.stroke();
+    drawLeaf(g, 6.8, 19.2, 0.8, 14.2, 2.1, '#2f7a34', '#8ad85e');
+    drawLeaf(g, 12.8, 18.2, 22.4, 14.0, 2.1, '#2f7a34', '#9ade6a');
+    drawLeaf(g, 10.6, 18.4, 11.8, 8.4, 2.0, '#348438', '#b6f088');
+    fillEll(g, 8.4, 18.2, 4.6, 3.3, rgrad(g, 6.8, 16.6, 0.3, 8.4, 18.2, 5.6, [[0, '#ffffff'], [0.45, '#f2e2ff'], [1, '#b89ad8']]), '#6a4a8a', 0.55);
+    fillEll(g, 15.8, 17.4, 4.2, 3.0, rgrad(g, 14.4, 16.0, 0.3, 15.8, 17.4, 5.2, [[0, '#ffffff'], [0.45, '#ffe6f4'], [1, '#d89ac8']]), '#7a4a7a', 0.55);
+    fillEll(g, 7.0, 17.0, 1.3, 0.7, 'rgba(255,255,255,0.8)');
+    fillEll(g, 14.6, 16.2, 1.1, 0.6, 'rgba(255,255,255,0.8)');
+    fillSparkle(g, 19.6, 12.4, 2.2, '#fffbe0', 0.95);
+    fillSparkle(g, 4.4, 13.2, 1.5, '#fff6b0', 0.9);
+    fillEll(g, 12, 22.0, 6.2, 1.5, '#6d4a36');
+  } else if (sh === 'corn'){
+    /* 은빛옥수수 */
+    g.strokeStyle = '#4a7a8a'; g.lineWidth = 1.7; g.beginPath(); g.moveTo(11.4, 21.4); g.quadraticCurveTo(10.8, 12, 11.4, 2.2); g.stroke();
+    drawLeaf(g, 11.4, 14.6, 0.4, 9.4, 2.0, '#3a7a7a', '#9ae0d8');
+    drawLeaf(g, 11.4, 10.2, 22.6, 5.8, 2.0, '#3a7a7a', '#b0eee6');
+    drawLeaf(g, 11.4, 18.8, 2.6, 15.4, 1.8, '#348438', '#a2e878');
+    drawLeaf(g, 11.4, 19.0, 21.2, 16.2, 1.8, '#348438', '#a2e878');
+    labSilverEar(g, 14.4, 13.0, 5.4, 9.6, 0.32);
+    labSilverEar(g, 6.4, 15.2, 4.6, 8.4, -0.3);
+    drawLeaf(g, 12.0, 20.6, 17.6, 16.4, 1.9, '#3f8a3a', '#a2e878');
+    drawLeaf(g, 11.0, 20.8, 4.6, 17.6, 1.9, '#3f8a3a', '#a2e878');
+    fillSparkle(g, 18.6, 5.8, 2.0, '#ffffff', 0.95);
+    fillSparkle(g, 4.6, 5.4, 1.4, '#e6f6ff', 0.9);
+    fillEll(g, 12, 22.1, 5.4, 1.4, '#6d4a36');
+  } else if (sh === 'grape'){
+    /* 구슬포도 */
+    g.strokeStyle = '#6a4a2a'; g.lineWidth = 1.8; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(12, 21); g.lineTo(12, 6.6); g.stroke();
+    g.lineWidth = 1.4; g.beginPath(); g.moveTo(4.4, 6.6); g.lineTo(19.6, 6.6); g.stroke();
+    drawLeaf(g, 12, 11.4, 0.8, 8.4, 2.2, '#2f7a34', '#8ad85e');
+    drawLeaf(g, 12, 10.4, 23.0, 7.8, 2.2, '#2f7a34', '#9ade6a');
+    drawLeaf(g, 12, 8.6, 8.4, 1.6, 2.0, '#348438', '#b6f088');
+    drawLeaf(g, 12, 8.6, 16.4, 1.6, 2.0, '#348438', '#a2e878');
+    fillEll(g, 12, 22.2, 6.2, 1.5, '#6d4a36');
+    grapeCluster(g, 12.2, 12.8, 1.02, '#e0f8ff', '#5ac8e8', '#2a7aa8');
+    fillSparkle(g, 17.4, 9.4, 1.8, '#ffffff', 0.95);
+    fillSparkle(g, 6.4, 13.2, 1.3, '#e6f8ff', 0.9);
+  } else if (sh === 'carrot'){
+    /* 무지개 당근 */
+    drawLeaf(g, 12, 13.6, 2.4, 8.6, 1.7, '#3a8a7a', '#9ae0c8');
+    drawLeaf(g, 12, 13.6, 21.6, 8.2, 1.7, '#3a8a7a', '#9ae0c8');
+    drawLeaf(g, 12, 12.8, 6.4, 3.4, 1.6, '#7a5ac0', '#d6b8f0');
+    drawLeaf(g, 12, 12.8, 12, 1.4, 1.6, '#3a8a7a', '#b0eee6');
+    drawLeaf(g, 12, 12.8, 17.6, 3.2, 1.6, '#7a5ac0', '#d6b8f0');
+    g.strokeStyle = '#368634'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(12, 20.6); g.quadraticCurveTo(11.8, 17.4, 12, 14.2); g.stroke();
+    fillEll(g, 12, 22.0, 6.4, 1.7, '#6d4a36');
+    labRainbowRoot(g, 12, 12.4, 4.4, 9.4);
+    fillSparkle(g, 19.4, 17.4, 1.8, '#fffbe0', 0.95);
+  } else if (sh === 'tomato'){
+    /* 별토마토 */
+    drawLeaf(g, 12, 14, 1.6, 11.0, 2.1, '#2f7a34', '#8ad85e');
+    drawLeaf(g, 12, 14, 22.4, 10.8, 2.1, '#2f7a34', '#8ad85e');
+    drawLeaf(g, 12, 12, 4.2, 4.4, 2.0, '#348438', '#a2e878');
+    drawLeaf(g, 12, 11.2, 12, 2.0, 2.0, '#348438', '#b6f088');
+    drawLeaf(g, 12, 12, 19.8, 4.2, 2.0, '#348438', '#a2e878');
+    g.strokeStyle = '#368634'; g.lineWidth = 1.3; g.beginPath(); g.moveTo(12, 20.8); g.lineTo(12, 14); g.stroke();
+    fillEll(g, 12, 22.2, 5.6, 1.5, '#6d4a36');
+    tomatoFruit(g, 12, 16.2, 6.6);
+    fillSparkle(g, 12, 10.8, 3.4, '#ffe066', 0.98);
+    fillSparkle(g, 12, 10.8, 1.5, '#fffbe0', 0.98);
+    fillSparkle(g, 20.2, 14.4, 1.8, '#fffbe0', 0.95);
+    fillSparkle(g, 4.2, 13.4, 1.4, '#fff6b0', 0.9);
+  } else if (sh === 'pumpkin'){
+    /* 달호박 */
+    g.strokeStyle = '#3f8a3a'; g.lineWidth = 1.4;
+    g.beginPath(); g.moveTo(1.6, 21.0); g.quadraticCurveTo(9, 18.4, 21.6, 20.8); g.stroke();
+    drawLeaf(g, 9.2, 11.6, 1.0, 4.0, 2.2, '#2f7a34', '#8ad85e');
+    drawLeaf(g, 14.6, 11.2, 23.2, 3.4, 2.2, '#2f7a34', '#9ade6a');
+    drawLeaf(g, 11.8, 10.0, 6.4, 0.8, 2.0, '#348438', '#a2e878');
+    drawLeaf(g, 13.4, 9.6, 17.2, 0.8, 2.0, '#348438', '#b6f088');
+    fillEll(g, 12, 21.8, 8.2, 1.8, '#6d4a36');
+    g.strokeStyle = '#6a7ac8'; g.lineWidth = 2.4;
+    g.beginPath(); g.moveTo(12, 11.6); g.quadraticCurveTo(12.6, 9.4, 13.6, 8.4); g.stroke();
+    labPumpkinBody(g, 12, 16.6, 7.6, 5.9, '#dfe4ff', '#8a94e0', '#4a52b0', '#2a2a68');
+    fillEll(g, 12.4, 16.4, 3.2, 3.2, '#ffe98a');
+    fillEll(g, 13.8, 15.6, 2.8, 2.8, '#7a84d0');
+    fillSparkle(g, 18.4, 12.0, 1.8, '#fffbe0', 0.95);
+    fillSparkle(g, 5.6, 12.6, 1.3, '#fff6b0', 0.9);
+  } else if (sh === 'melon'){
+    /* 이슬멜론 */
+    g.strokeStyle = '#3f8a3a'; g.lineWidth = 1.5;
+    g.beginPath(); g.moveTo(1.4, 21.6); g.quadraticCurveTo(8, 18.4, 13.0, 13.8); g.stroke();
+    drawLeaf(g, 5.2, 19.4, 0.4, 14.2, 2.2, '#2f7a34', '#8ad85e');
+    drawLeaf(g, 9.4, 16.6, 22.8, 12.6, 2.3, '#2f7a34', '#9ade6a');
+    drawLeaf(g, 8.8, 15.4, 8.6, 6.0, 2.1, '#348438', '#b6f088');
+    g.strokeStyle = '#6a7a3a'; g.lineWidth = 2.0;
+    g.beginPath(); g.moveTo(12.2, 11.4); g.quadraticCurveTo(13.4, 9.4, 14.8, 8.6); g.stroke();
+    fillEll(g, 12, 22.6, 9.0, 1.8, '#6d4a36');
+    labMelonBall(g, 12.0, 16.0, 8.4, 7.0, '#e6fff6', '#8fe0d0', '#3e9890', '#1f5a58');
+    var dd = [[7.2, 13.2], [16.4, 12.4], [14.2, 18.6]];
+    for (var di2 = 0; di2 < dd.length; di2++){
+      fillEll(g, dd[di2][0], dd[di2][1], 0.95, 1.35, '#d6f6ff', '#2f8fd8', 0.45);
+      fillEll(g, dd[di2][0] - 0.3, dd[di2][1] - 0.4, 0.3, 0.45, 'rgba(255,255,255,0.85)');
+    }
+  } else if (sh === 'feather'){
+    /* 깃털베리 */
+    g.strokeStyle = '#6a4a2a'; g.lineWidth = 1.6; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(12, 21); g.lineTo(12, 6.4); g.stroke();
+    drawLeaf(g, 12, 12.4, 1.2, 6.4, 2.2, '#3a5a9a', '#9ac8f0');
+    drawLeaf(g, 12, 12.4, 22.8, 6.0, 2.2, '#3a5a9a', '#9ac8f0');
+    drawLeaf(g, 12, 8.4, 12.4, 1.2, 2.0, '#4a6ab0', '#c8e4ff');
+    g.strokeStyle = '#c8e4ff'; g.lineWidth = 0.5;
+    g.beginPath(); g.moveTo(12, 8.2); g.lineTo(12.2, 2.2); g.stroke();
+    var fb = [[8.0, 15.6, 2.7], [16.0, 15.8, 2.7], [12.0, 14.0, 2.9], [12.0, 18.4, 2.6]];
+    for (var fi2 = 0; fi2 < fb.length; fi2++){
+      var f2 = fb[fi2];
+      fillEll(g, f2[0], f2[1], f2[2], f2[2] * 0.94, rgrad(g, f2[0] - 0.8, f2[1] - 0.8, 0.15, f2[0], f2[1], f2[2] * 1.3, [[0, '#d8c8ff'], [0.5, '#7a5ad8'], [1, '#3a2a8a']]), '#2a1a60', 0.5);
+      fillEll(g, f2[0] - f2[2] * 0.35, f2[1] - f2[2] * 0.35, f2[2] * 0.28, f2[2] * 0.2, 'rgba(255,255,255,0.7)');
+    }
+    fillSparkle(g, 18.6, 5.4, 2.0, '#fffbe0', 0.95);
+    fillSparkle(g, 5.2, 4.6, 1.4, '#fff6b0', 0.9);
+    fillEll(g, 12, 22.2, 5.6, 1.5, '#6d4a36');
+  } else if (sh === 'cucumber'){
+    /* 별빛오이 */
+    g.strokeStyle = '#3f8a3a'; g.lineWidth = 1.4;
+    g.beginPath(); g.moveTo(2.2, 21); g.quadraticCurveTo(9, 18.2, 20.4, 19.8); g.stroke();
+    drawLeaf(g, 6.2, 19.4, 1.0, 14.4, 2.1, '#2f7a34', '#8ad85e');
+    drawLeaf(g, 13.0, 18.4, 22.0, 13.8, 2.1, '#2f7a34', '#9ade6a');
+    drawLeaf(g, 10.4, 17.4, 9.6, 7.4, 2.1, '#348438', '#b6f088');
+    g.save(); g.translate(13.2, 15.4); g.rotate(-0.42);
+    fillRR(g, -8.6, -3.0, 17.2, 6.0, 3.0, vgrad(g, 0, -3, 0, 3, [[0, '#d8f8b8'], [0.5, '#6ac85a'], [1, '#2f7a3a']]), '#1f5a28', 0.55);
+    for (var ci2 = 0; ci2 < 7; ci2++) fillEll(g, -6.2 + ci2 * 2.05, (ci2 % 2 ? -1.1 : 1.0), 0.55, 0.45, '#e8fbd0', 'rgba(40,110,50,0.45)', 0.25);
+    fillEll(g, -5.6, -1.5, 1.5, 0.55, 'rgba(255,255,255,0.6)');
+    fillSparkle(g, 3.6, -0.2, 2.0, '#fff6b0', 0.95);
+    fillSparkle(g, -2.6, 0.8, 1.3, '#ffffff', 0.9);
+    g.restore();
+    fillSparkle(g, 19.4, 8.6, 2.0, '#fffbe0', 0.95);
+    fillEll(g, 12, 22.2, 6.2, 1.5, '#6d4a36');
+  } else if (sh === 'radish'){
+    /* 크리스탈무 */
+    drawLeaf(g, 12, 12.6, 2.8, 7.0, 1.9, '#3a8a9a', '#a8e8f0');
+    drawLeaf(g, 12, 12.6, 21.2, 6.8, 1.9, '#3a8a9a', '#a8e8f0');
+    drawLeaf(g, 12, 11.8, 7.4, 3.0, 1.8, '#4a9ab0', '#c8f4ff');
+    drawLeaf(g, 12, 11.8, 12, 1.2, 1.8, '#4a9ab0', '#e0faff');
+    drawLeaf(g, 12, 11.8, 16.6, 2.8, 1.8, '#4a9ab0', '#c8f4ff');
+    g.beginPath(); g.moveTo(12, 11.6); g.lineTo(17.6, 14.4); g.lineTo(15.0, 21.4); g.quadraticCurveTo(12, 22.8, 9.0, 21.4); g.lineTo(6.4, 14.4); g.closePath();
+    g.fillStyle = vgrad(g, 6.4, 11.6, 17.6, 22.0, [[0, '#ffffff'], [0.45, '#d6f0ff'], [1, '#8ab8e8']]); g.fill();
+    g.strokeStyle = '#4a6a9a'; g.lineWidth = 0.6; g.stroke();
+    g.strokeStyle = 'rgba(255,255,255,0.85)'; g.lineWidth = 0.5;
+    g.beginPath(); g.moveTo(12, 11.8); g.lineTo(12, 22.0); g.stroke();
+    g.beginPath(); g.moveTo(6.8, 14.6); g.lineTo(12, 16.4); g.lineTo(17.2, 14.6); g.stroke();
+    fillSparkle(g, 18.8, 11.2, 2.2, '#ffffff', 0.98);
+    fillSparkle(g, 5.2, 9.8, 1.4, '#e6f8ff', 0.9);
+    fillEll(g, 12, 22.4, 6.0, 1.4, '#6d4a36');
+  } else if (sh === 'eggmelon'){
+    /* 황금달걀멜론 */
+    g.strokeStyle = '#6a7a3a'; g.lineWidth = 2.0;
+    g.beginPath(); g.moveTo(1.6, 21.4); g.quadraticCurveTo(8.4, 18.4, 21.4, 20.8); g.stroke();
+    drawLeaf(g, 8.4, 11.4, 1.0, 4.2, 2.2, '#2f7a34', '#8ad85e');
+    drawLeaf(g, 14.8, 11.2, 23.2, 3.6, 2.2, '#2f7a34', '#9ade6a');
+    drawLeaf(g, 12.0, 9.6, 12.4, 0.8, 2.0, '#348438', '#b6f088');
+    fillEll(g, 12, 22.2, 8.0, 1.7, '#6d4a36');
+    g.beginPath(); g.moveTo(12, 5.6); g.bezierCurveTo(18.2, 5.6, 20.4, 13.4, 20.4, 16.6); g.bezierCurveTo(20.4, 20.4, 16.8, 22.4, 12, 22.4); g.bezierCurveTo(7.2, 22.4, 3.6, 20.4, 3.6, 16.6); g.bezierCurveTo(3.6, 13.4, 5.8, 5.6, 12, 5.6); g.closePath();
+    g.fillStyle = rgrad(g, 9.4, 10.4, 0.6, 12, 14.4, 11.6, [[0, '#fffbe0'], [0.42, '#ffd65a'], [1, '#c98a1a']]); g.fill();
+    g.strokeStyle = '#8a5a12'; g.lineWidth = 0.75; g.stroke();
+    g.save();
+    g.beginPath(); g.moveTo(12, 5.6); g.bezierCurveTo(18.2, 5.6, 20.4, 13.4, 20.4, 16.6); g.bezierCurveTo(20.4, 20.4, 16.8, 22.4, 12, 22.4); g.bezierCurveTo(7.2, 22.4, 3.6, 20.4, 3.6, 16.6); g.bezierCurveTo(3.6, 13.4, 5.8, 5.6, 12, 5.6); g.closePath(); g.clip();
+    g.strokeStyle = 'rgba(150,95,18,0.6)'; g.lineWidth = 0.55;
+    for (var ei2 = -2; ei2 <= 2; ei2++){
+      g.beginPath(); g.moveTo(12 + ei2 * 3.4, 5); g.quadraticCurveTo(12 + ei2 * 4.4, 14, 12 + ei2 * 3.2, 23); g.stroke();
+      g.beginPath(); g.moveTo(3, 10 + ei2 * 2.6); g.quadraticCurveTo(12, 12 + ei2 * 2.8, 21, 10 + ei2 * 2.6); g.stroke();
+    }
+    g.restore();
+    fillEll(g, 8.0, 9.6, 1.6, 1.8, 'rgba(255,255,255,0.75)');
+    fillSparkle(g, 18.8, 8.2, 2.2, '#fffbe0', 0.98);
+    fillSparkle(g, 4.8, 15.0, 1.5, '#fff6b0', 0.9);
+  } else if (sh === 'dragon'){
+    /* 용과호박 */
+    g.strokeStyle = '#3f8a3a'; g.lineWidth = 1.4;
+    g.beginPath(); g.moveTo(1.6, 21.0); g.quadraticCurveTo(9, 18.4, 21.6, 20.8); g.stroke();
+    drawLeaf(g, 9.2, 11.6, 1.0, 4.0, 2.2, '#2f7a34', '#8ad85e');
+    drawLeaf(g, 14.6, 11.2, 23.2, 3.4, 2.2, '#2f7a34', '#9ade6a');
+    drawLeaf(g, 11.8, 10.0, 6.4, 0.8, 2.0, '#348438', '#a2e878');
+    drawLeaf(g, 13.4, 9.6, 17.2, 0.8, 2.0, '#348438', '#b6f088');
+    fillEll(g, 12, 21.8, 8.2, 1.8, '#6d4a36');
+    g.strokeStyle = '#4f9a3d'; g.lineWidth = 0.9;
+    g.beginPath(); g.moveTo(18.4, 11.0); g.bezierCurveTo(21.8, 9.2, 22.8, 12.4, 20.8, 13.4); g.stroke();
+    g.strokeStyle = '#6a8a4a'; g.lineWidth = 2.4;
+    g.beginPath(); g.moveTo(12, 11.6); g.quadraticCurveTo(12.6, 9.4, 13.6, 8.4); g.stroke();
+    labPumpkinBody(g, 12, 16.6, 7.6, 5.9, '#ff9ad0', '#d83a8a', '#8a1a58', '#4a0e2e');
+    var sc = [[7.6, 14.2], [12, 13.2], [16.4, 14.2], [9.4, 18.0], [14.6, 18.0]];
+    for (var si2 = 0; si2 < sc.length; si2++){
+      fillEll(g, sc[si2][0], sc[si2][1], 1.6, 1.0, '#8fe06a', '#2f6a1c', 0.4);
+      fillEll(g, sc[si2][0] - 0.4, sc[si2][1] - 0.25, 0.55, 0.3, 'rgba(255,255,255,0.6)');
+    }
+    fillSparkle(g, 20.0, 9.4, 1.8, '#fffbe0', 0.95);
+    fillSparkle(g, 4.0, 13.4, 1.4, '#ffd6f4', 0.95);
+  }
+}
+
+function buildLabCropArt(def){
+  return [
+    artCanvas(artStage0),
+    artCanvas(artStage1),
+    artCanvas(function(g){ labGrowArt(g, def); }),
+    artCanvas(function(g){ labRipeArt(g, def); })
+  ];
+}
+
+/* ═══════════════ 🧪 연구소 도우미 · 해금/탭 · 저장 ═══════════════ */
+function labSeenFlag(){
+  try { return localStorage.getItem(LAB_SEEN_KEY) === '1'; } catch (e) { return false; }
+}
+function setLabSeenFlag(){
+  try { localStorage.setItem(LAB_SEEN_KEY, '1'); } catch (e) {}
+}
+function labDexKeyNow(){ return state && state.dex ? state.dex : {}; }
+var LAB_DEX_ADDED = false;
+function ensureLabDex(){
+  if (LAB_DEX_ADDED) return;
+  LAB_DEX_ADDED = true;
+  for (var i = 0; i < LAB_CROP_KEYS.length; i++){
+    var lk = LAB_CROP_KEYS[i], LD = LAB_CROPS[lk];
+    dexAdd({ id:LD.dex, cat:'lab', tier:LD.tier, item:lk, emoji:LD.emoji, name:LD.name, price:LD.sell, desc:LD.desc, hint:LD.hint });
+  }
+  DEX_TOTAL = DEX.length;
+  DEX_CATS.push({ id:'lab', title:'🧪 연구 작물', sub:'Lv.80 연구소 조합으로만 얻는 특별한 작물' });
+}
+function labItemKind(k){
+  if (EGG_KEYS.indexOf(k) >= 0 || SPECIAL_EGG_KEYS.indexOf(k) >= 0) return 'egg';
+  if (!CROPS[k]) return null;
+  return 'fruit';
+}
+function labSeedKey(k){
+  return CROP_KEYS.indexOf(k) >= 0 || k === 'flower' || LAB_CROP_KEYS.indexOf(k) >= 0;
+}
+function labMatValid(m){
+  if (!m || typeof m !== 'object' || typeof m.k !== 'string') return false;
+  if (m.t === 'seed') return labSeedKey(m.k);
+  if (m.t === 'item') return ITEM_KEYS.indexOf(m.k) >= 0;
+  return false;
+}
+function labMatKindOf(m){
+  if (!m) return null;
+  if (m.t === 'seed') return 'seed';
+  return labItemKind(m.k);
+}
+function labComboType(a, b){
+  if (!labMatValid(a) || !labMatValid(b)) return null;
+  var ka = labMatKindOf(a), kb = labMatKindOf(b);
+  if (ka === 'egg' || kb === 'egg'){
+    var other = ka === 'egg' ? kb : ka;
+    if (other === 'seed' || other === 'fruit') return 'special';
+    return null;
+  }
+  if (ka === 'seed' && kb === 'seed') return 'normal';
+  if ((ka === 'seed' && kb === 'fruit') || (ka === 'fruit' && kb === 'seed')) return 'normal';
+  return null;
+}
+function labMatOwn(m){
+  if (!m) return 0;
+  if (m.t === 'seed') return state.seeds[m.k] || 0;
+  return state.inv[m.k] || 0;
+}
+function labMatName(m){
+  if (!m) return '';
+  var c = CROPS[m.k];
+  if (!c) return '';
+  if (m.t === 'seed') return '씨앗 · ' + c.name;
+  return (labItemKind(m.k) === 'egg' ? '알 · ' : '열매 · ') + c.name;
+}
+function labMatIcon(m){
+  if (!m) return '';
+  if (m.t === 'seed' && m.k === 'flower') return pxIco('flower', 'lab-mat-ico');
+  return pxIco(m.k, 'lab-mat-ico');
+}
+function labMMSS(sec){
+  sec = Math.max(0, Math.round(sec));
+  var m = Math.floor(sec / 60), s = sec % 60;
+  return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+}
+function labEnsureState(){
+  if (!state.lab || typeof state.lab !== 'object') state.lab = { active: null, result: null };
+  if (!state.labSlot) state.labSlot = [null, null];
+  if (!state.contest || typeof state.contest !== 'object') state.contest = { records: [], counts: {} };
+  if (!Array.isArray(state.contest.records)) state.contest.records = [];
+  if (!state.contest.counts || typeof state.contest.counts !== 'object') state.contest.counts = {};
+}
+
+/* ── 숨겨진 해금 · 탭 표시 ── */
+var lastLabTabOn = null;
+function renderLabTab(){
+  var on = !!(state && state.level >= LAB_LV);
+  if (lastLabTabOn === on) return;
+  lastLabTabOn = on;
+  var tab = document.getElementById('tabLab');
+  if (tab){
+    tab.hidden = !on;
+    if (on) tab.removeAttribute('aria-hidden'); else tab.setAttribute('aria-hidden', 'true');
+  }
+  var row = document.querySelector('.ptab-row');
+  if (row) row.classList.toggle('lab-on', on);
+  if (!on && state.sheet === 'lab') closeSheet();
+  if (!on) state.labTab = 'research';
+}
+function openLabUnlock(){
+  var m = document.getElementById('labUnlock');
+  if (!m) return;
+  m.hidden = false;
+  void m.offsetWidth;
+  m.classList.add('open');
+  try { var b = document.getElementById('labUnlockGo'); if (b) b.focus({ preventScroll: true }); } catch (e) {}
+}
+function closeLabUnlock(goLab){
+  var m = document.getElementById('labUnlock');
+  if (!m || m.hidden) return;
+  m.classList.remove('open');
+  m.hidden = true;
+  if (goLab && state.level >= LAB_LV) openSheet('lab');
+}
+function labUnlockNow(){
+  if (!state || state.level < LAB_LV) return;
+  ensureLabDex();
+  setLabSeenFlag();
+  renderLabTab();
+  openLabUnlock();
+  try { SFX.levelup(); } catch (e) {}
+  refreshHUD();
+}
+function openLabSheet(){
+  if (!state || state.level < LAB_LV) return;
+  labEnsureState();
+  if (state.labTab !== 'contest') state.labTab = 'research';
+  openSheet('lab');
+}
+function tickLab(now){
+  if (!state || !state.lab) return;
+  var el = document.getElementById('labTimerTxt');
+  if (el && state.lab.active && !state.lab.result){
+    var left = Math.max(0, Math.ceil((state.lab.active.readyAt - now) / 1000));
+    var txt = '연구 진행 중… ' + labMMSS(left);
+    if (el.textContent !== txt) el.textContent = txt;
+    var fill = document.getElementById('labBarFill');
+    if (fill){
+      var p = Math.max(0, Math.min(100, (1 - (state.lab.active.readyAt - now) / LAB_RESEARCH_MS) * 100));
+      fill.style.width = p.toFixed(1) + '%';
+    }
+    if (left <= 0 && el.dataset.done !== '1'){
+      el.dataset.done = '1';
+      if (state.sheet === 'lab' && state.labTab !== 'contest') rerenderSheetKeepScroll();
+    }
+  }
+}
+
+/* ── 조합 연구 동작 ── */
+function labPickMat(t, k){
+  labEnsureState();
+  var m = { t: t, k: k };
+  if (!labMatValid(m)) return;
+  var own = labMatOwn(m);
+  if (own <= 0){ try { SFX.error(); } catch (e) {} toast('보유한 재료가 없어요', 1600); return; }
+  var same0 = !!(state.labSlot[0] && state.labSlot[0].t === t && state.labSlot[0].k === k);
+  var same1 = !!(state.labSlot[1] && state.labSlot[1].t === t && state.labSlot[1].k === k);
+  var used = (same0 ? 1 : 0) + (same1 ? 1 : 0);
+  if (!state.labSlot[0]){
+    state.labSlot[0] = m;
+  } else if (!state.labSlot[1]){
+    if (used >= own){ try { SFX.error(); } catch (e1) {} toast('보유한 ' + CROPS[k].name + ' ' + own + '개보다 더 넣을 수 없어요', 1800); return; }
+    state.labSlot[1] = m;
+  } else if (same0 || same1){
+    toast('이미 재료 칸에 들어 있어요 — 칸을 눌러 빼 주세요', 1700);
+    return;
+  } else {
+    state.labSlot[1] = m;   /* 두 칸이 가득이면 두 번째 칸을 바꿔요 */
+  }
+  try { SFX.select(); } catch (e2) {}
+  rerenderSheetKeepScroll();
+}
+function labClearSlot(idx){
+  labEnsureState();
+  idx = Number(idx) === 1 ? 1 : 0;
+  if (idx === 0){ state.labSlot[0] = state.labSlot[1]; state.labSlot[1] = null; }
+  else state.labSlot[1] = null;
+  try { SFX.select(); } catch (e) {}
+  rerenderSheetKeepScroll();
+}
+function labClearSlots(){
+  labEnsureState();
+  state.labSlot = [null, null];
+  try { SFX.select(); } catch (e) {}
+  rerenderSheetKeepScroll();
+}
+function startLabResearch(){
+  if (!state || state.level < LAB_LV) return false;
+  labEnsureState();
+  if (state.lab.active){ try { SFX.error(); } catch (e) {} toast('이미 연구가 진행 중이에요 — 결과를 먼저 확인해 주세요 🧪', 2000); return false; }
+  if (state.lab.result){ try { SFX.error(); } catch (e0) {} toast('먼저 연구 결과를 확인해 주세요!', 1800); return false; }
+  var a = state.labSlot[0], b = state.labSlot[1];
+  var combo = labComboType(a, b);
+  if (!combo){ try { SFX.error(); } catch (e1) {} toast('조합할 수 없는 재료예요 — 씨앗+씨앗 · 열매+씨앗 · 알+씨앗/열매만 가능해요', 2200); return false; }
+  var need = {};
+  var ka = a.t + ':' + a.k, kb = b.t + ':' + b.k;
+  need[ka] = (need[ka] || 0) + 1; need[kb] = (need[kb] || 0) + 1;
+  for (var nk in need){
+    var parts = nk.split(':'), m = { t: parts[0], k: parts[1] };
+    if (labMatOwn(m) < need[nk]){ try { SFX.error(); } catch (e2) {} toast('재료가 부족해요!', 1900); return false; }
+  }
+  /* 재료 소모 */
+  for (var i = 0; i < 2; i++){
+    var mm = state.labSlot[i];
+    if (!mm) continue;
+    if (mm.t === 'seed') state.seeds[mm.k] = Math.max(0, (state.seeds[mm.k] || 0) - 1);
+    else { state.inv[mm.k] = Math.max(0, (state.inv[mm.k] || 0) - 1); if (state.inv[mm.k] <= 0) delete state.inv[mm.k]; }
+  }
+  save.seeds(); save.inv();
+  var now = Date.now();
+  state.lab.active = { a: { t: a.t, k: a.k }, b: { t: b.t, k: b.k }, kind: combo, startAt: now, readyAt: now + LAB_RESEARCH_MS };
+  state.lab.result = null;
+  state.labSlot = [null, null];
+  save.lab();
+  try { SFX.upgrade(); } catch (e3) {}
+  toast('🧪 조합 연구를 시작했어요! 3분 뒤 결과를 확인해 보세요', 2200);
+  refreshAll();
+  if (state.sheet === 'lab') renderSheet();
+  return true;
+}
+function rollLabCrop(kind){
+  var keys = kind === 'special' ? LAB_SPECIAL_KEYS : LAB_NORMAL_KEYS;
+  var total = 0, i;
+  for (i = 0; i < keys.length; i++) total += LAB_CROPS[keys[i]].weight;
+  var r = Math.random() * total, acc = 0;
+  for (i = 0; i < keys.length; i++){ acc += LAB_CROPS[keys[i]].weight; if (r < acc) return keys[i]; }
+  return keys[keys.length - 1];
+}
+function claimLabResult(){
+  labEnsureState();
+  var act = state.lab.active;
+  if (!act) return null;
+  if (Date.now() < act.readyAt) return null;
+  var failRate = act.kind === 'special' ? LAB_FAIL_SPECIAL : LAB_FAIL_NORMAL;
+  var failed = Math.random() < failRate;
+  var toastMsg = '';
+  if (failed){
+    var xpGain = act.kind === 'special' ? 18 : 12;
+    state.lab.active = null;
+    state.lab.result = { ok: false, kind: act.kind, xp: xpGain };
+    save.lab();
+    addXp(xpGain);
+    save.xp();
+    try { SFX.error(); } catch (e1) {}
+    toastMsg = '🥲 연구 실패… 잡초만 남았어요 (위로 XP +' + xpGain + ')';
+    toast(toastMsg, 2300);
+  } else {
+    var key = rollLabCrop(act.kind);
+    var c = CROPS[key];
+    state.seeds[key] = Math.min(9999, (state.seeds[key] || 0) + 1);
+    save.seeds();
+    state.lab.active = null;
+    state.lab.result = { ok: true, kind: act.kind, crop: key };
+    save.lab();
+    var isNew = false;
+    try { isNew = dexDiscover(c.dex); } catch (e2) {}
+    try { SFX.levelup(); setTimeout(function(){ try { SFX.coin(); } catch (e) {} }, 150); } catch (e3) {}
+    toastMsg = '✨ 🧪 연구 성공! ' + c.emoji + ' ' + c.name + ' 씨앗 1개를 얻었어요!';
+    if (isNew) setTimeout(function(){ toast(toastMsg, 2600, 'special'); }, 1300);
+    else toast(toastMsg, 2800, 'special');
+    try { sparkleBurst(RB.x, RB.y - 36, 18); } catch (e4) {}
+  }
+  refreshAll();
+  if (state.sheet === 'lab') rerenderSheetKeepScroll();
+  return state.lab.result;
+}
+function dismissLabResult(){
+  labEnsureState();
+  if (!state.lab.result) return;
+  state.lab.result = null;
+  save.lab();
+  if (state.sheet === 'lab') rerenderSheetKeepScroll();
+  refreshHUD();
+}
+
+/* ═══════════════ 🏆 농작물 대회(품평회) ═══════════════ */
+var CONTEST_AWARDS = {
+  gold:   { id:'gold',   emoji:'🥇', name:'대상',   coins:250, xp:100, buff:600, cls:'gold' },
+  silver: { id:'silver', emoji:'🥈', name:'금상',   coins:150, xp:60,  buff:600, cls:'silver' },
+  bronze: { id:'bronze', emoji:'🥉', name:'은상',   coins:90,  xp:35,  buff:0,   cls:'bronze' },
+  part:   { id:'part',   emoji:'🏅', name:'참가상', coins:35,  xp:15,  buff:0,   cls:'part' }
+};
+var CONTEST_MAX_RECORDS = 30;
+function contestEligibleKeys(){
+  var out = [];
+  for (var i = 0; i < ITEM_KEYS.length; i++){
+    var k = ITEM_KEYS[i];
+    if ((state.inv[k] || 0) <= 0) continue;
+    if (!CROPS[k]) continue;
+    if (labItemKind(k) !== 'fruit') continue;   /* 작물·변이·꽃·연구 작물만 (알 제외) */
+    out.push(k);
+  }
+  return out;
+}
+function contestBaseScore(k){
+  var c = CROPS[k];
+  if (!c) return 0;
+  var price = c.sell || 0;
+  var priceScore = Math.min(45, Math.sqrt(Math.max(0, price)) * 2.1);
+  var tierScore = 5;
+  if (c.labCrop) tierScore = c.labTier === 'legend' ? 38 : c.labTier === 'rare' ? 26 : 18;
+  else if (c.mutantOf) tierScore = 15;
+  else if (c.flowerKey){ var ft = FLOWERS[c.flowerKey].tier; tierScore = ft === 'legend' ? 22 : ft === 'rare' ? 12 : 6; }
+  else tierScore = Math.min(10, 5 + Math.floor(price / 120));
+  return Math.round(priceScore + tierScore);
+}
+function contestScore(k){
+  return Math.min(100, contestBaseScore(k) + Math.floor(Math.random() * 23));
+}
+function contestAwardFor(score){
+  if (score >= 86) return CONTEST_AWARDS.gold;
+  if (score >= 68) return CONTEST_AWARDS.silver;
+  if (score >= 46) return CONTEST_AWARDS.bronze;
+  return CONTEST_AWARDS.part;
+}
+function contestPick(k){
+  labEnsureState();
+  if (!k || (state.inv[k] || 0) <= 0 || labItemKind(k) !== 'fruit') return;
+  state.contestSel = (state.contestSel === k) ? null : k;
+  try { SFX.select(); } catch (e) {}
+  rerenderSheetKeepScroll();
+}
+function dismissContestResult(){
+  state.contestLast = null;
+  if (state.sheet === 'lab') rerenderSheetKeepScroll();
+  refreshHUD();
+}
+function submitContest(){
+  labEnsureState();
+  if (!state || state.level < LAB_LV){ try { SFX.error(); } catch (e) {} toast('🔒 Lv.' + LAB_LV + '부터 농작물 대회에 출전할 수 있어요', 2000); return null; }
+  var k = state.contestSel;
+  if (!k || (state.inv[k] || 0) <= 0 || labItemKind(k) !== 'fruit'){
+    try { SFX.error(); } catch (e1) {}
+    toast('출전할 농작물을 먼저 골라 주세요 🏆', 1900);
+    return null;
+  }
+  var c = CROPS[k];
+  state.inv[k] = (state.inv[k] || 0) - 1;
+  if (state.inv[k] <= 0) delete state.inv[k];
+  var score = contestScore(k);
+  var aw = contestAwardFor(score);
+  state.contestSel = null;
+  state.coins += aw.coins;
+  state.stats.earned = (state.stats.earned || 0) + aw.coins;
+  if (aw.buff > 0) activateHpBuff(aw.buff);
+  addXp(aw.xp);
+  state.contest.counts[aw.id] = (state.contest.counts[aw.id] || 0) + 1;
+  var rec = { t: Date.now(), k: k, name: c.name, emoji: c.emoji, score: score, aw: aw.id };
+  state.contest.records.unshift(rec);
+  if (state.contest.records.length > CONTEST_MAX_RECORDS) state.contest.records.length = CONTEST_MAX_RECORDS;
+  state.contestLast = rec;
+  save.inv(); save.coins(); save.xp(); save.stats(); save.contest(); save.hp(); save.hpBuff();
+  try { SFX.deliver(); if (aw.id === 'gold') setTimeout(function(){ try { SFX.coin(); } catch (e) {} }, 160); } catch (e2) {}
+  try {
+    var cp = document.getElementById('coinPill');
+    if (cp){ var r = cp.getBoundingClientRect(); floatText(r.left + r.width / 2, r.top + 18, '+' + aw.coins + '🪙', 'gold'); }
+  } catch (e3) {}
+  try { sparkleBurst(RB.x, RB.y - 36, aw.id === 'gold' ? 22 : (aw.id === 'silver' ? 14 : 8)); } catch (e4) {}
+  toast(aw.emoji + ' ' + aw.name + '! ' + c.emoji + ' ' + c.name + ' 점수 ' + score + '점 · 🪙 +' + aw.coins + ' · XP +' + aw.xp + (aw.buff ? ' · 💓 HP 10분 최대 유지' : ''), 3000, aw.id === 'gold' ? 'special' : '');
+  refreshAll();
+  if (state.sheet === 'lab') rerenderSheetKeepScroll();
+  return rec;
+}
+
+/* ═══════════════ 🧪 연구소 시트 HTML ═══════════════ */
+function labDexMiniHTML(){
+  var got = 0, cells = '';
+  for (var i = 0; i < LAB_CROP_KEYS.length; i++){
+    var k = LAB_CROP_KEYS[i], c = CROPS[k], found = !!(state.dex && state.dex[c.dex]);
+    if (found) got++;
+    cells += '<div class="lab-dex-cell' + (found ? '' : ' locked') + '">' +
+      (found ? pxIco(k) : '<span class="dex-emoji silhouette" aria-hidden="true">❓</span>') +
+      '<b>' + (found ? c.name : '???') + '</b></div>';
+  }
+  return '<div class="lab-dex-mini"><div class="sec-head">🧪 연구 작물 도감 <span>' + got + ' / ' + LAB_CROP_KEYS.length + ' · 조합 성공으로만 등록</span></div><div class="lab-dex-grid">' + cells + '</div></div>';
+}
+function labMatChip(m){
+  var c = CROPS[m.k];
+  if (!c) return '';
+  var own = labMatOwn(m);
+  if (own <= 0) return '';
+  var used = 0;
+  if (state.labSlot[0] && state.labSlot[0].t === m.t && state.labSlot[0].k === m.k) used++;
+  if (state.labSlot[1] && state.labSlot[1].t === m.t && state.labSlot[1].k === m.k) used++;
+  return '<button type="button" class="lab-mat' + (used ? ' picked' : '') + '" data-labmat="' + m.t + ':' + m.k + '" aria-pressed="' + (used > 0) + '">' +
+    pxIco(m.k, 'lab-mat-ico') + '<b>' + c.name + '</b><i>×' + own + (used ? ' ✓' : '') + '</i></button>';
+}
+function labResearchHTML(){
+  labEnsureState();
+  var html = '';
+  var act = state.lab.active, res = state.lab.result;
+  if (res){
+    if (res.ok){
+      var rc = CROPS[res.crop];
+      var rt = DEX_TIERS[rc.labTier] || DEX_TIERS.common;
+      html += '<div class="lab-result ok">' +
+        '<div class="lab-res-badge">✨ 연구 성공! ✨</div>' +
+        '<div class="lab-res-art">' + pxIco(res.crop, 'lab-res-ico') + '</div>' +
+        '<b class="lab-res-name">' + rc.emoji + ' ' + rc.name + ' 씨앗 1개 획득!</b>' +
+        '<p class="lab-res-desc">' + LAB_CROPS[res.crop].desc + '</p>' +
+        '<div class="lab-res-tags"><em class="tier-badge t-' + rt.cls + '">' + rt.label + '</em><span>연구 씨앗은 상점에서 팔지 않아요 — 하단 씨앗 칸에서 골라 밭에 심어 보세요! 🌱</span></div>' +
+        '<button type="button" class="mini-btn primary lab-big-btn" data-labresultok="1">확인</button>' +
+        '</div>';
+    } else {
+      html += '<div class="lab-result fail">' +
+        '<div class="lab-res-art lab-fail-art">🥀</div>' +
+        '<b class="lab-res-name">실패했어요! 잡초만 남았어요 🥲</b>' +
+        '<p class="lab-res-desc">위로 경험치 <b>+' + (res.xp || 12) + ' XP</b>를 드렸어요. ' + (res.kind === 'special' ? '알 조합은 실패 확률이 조금 높지만, 특이종이 나오면 대박이에요!' : '알(계란·오리알·메추리알)을 섞으면 특이종에 도전할 수 있어요!') + '</p>' +
+        '<button type="button" class="mini-btn primary lab-big-btn" data-labresultok="1">확인</button>' +
+        '</div>';
+    }
+    return html + labDexMiniHTML();
+  }
+  if (act){
+    var now = Date.now();
+    var left = Math.max(0, Math.ceil((act.readyAt - now) / 1000));
+    var done = left <= 0;
+    var ann = act.kind === 'special' ? '✨ 특수 조합 (알 포함) — 특이종/전설급만 등장!' : '🌱 일반 조합 — 일반~희귀 연구 작물';
+    html += '<div class="lab-run' + (done ? ' done' : '') + '">' +
+      '<div class="lab-run-top"><span class="lab-run-tag ' + act.kind + '">' + ann + '</span></div>' +
+      '<div class="lab-run-slots"><div class="lab-run-mat">' + labMatIcon(act.a) + '<span>' + labMatName(act.a) + '</span></div><span class="lab-run-plus">＋</span><div class="lab-run-mat">' + labMatIcon(act.b) + '<span>' + labMatName(act.b) + '</span></div></div>' +
+      (done
+        ? '<div class="lab-run-done">🔔 연구가 끝났어요!</div><button type="button" class="mini-btn primary lab-big-btn" data-labclaim="1">결과 확인하기!</button>'
+        : '<div class="lab-timer" id="labTimerTxt">연구 진행 중… ' + labMMSS(left) + '</div>' +
+          '<div class="lab-bar"><i id="labBarFill" style="width:' + Math.round(Math.max(0, Math.min(100, (1 - left / (LAB_RESEARCH_MS / 1000)) * 100))) + '%"></i></div>' +
+          '<p class="lab-note">🧪 3분이 걸려요. 앱을 꺼 두면 그만큼 멈춰 있어요 (게임 시계 기준).</p>') +
+      '</div>';
+    return html + labDexMiniHTML();
+  }
+  var a = state.labSlot[0], b = state.labSlot[1];
+  var combo = labComboType(a, b);
+  html += '<div class="lab-hero">🧪 <b>조합 연구</b><br><span>재료 2칸을 골라 섞으면 3분 뒤 새로운 연구 씨앗이 나와요 (실패하면 잡초만 남아요 🥲)</span></div>';
+  html += '<div class="lab-slots">' +
+    '<button type="button" class="lab-slot' + (a ? ' on' : '') + '" data-labclearslot="0" aria-label="첫 번째 재료 칸">' + (a ? labMatIcon(a) + '<span>' + labMatName(a) + '</span><i class="lab-slot-x">✕</i>' : '<span class="lab-slot-plus">＋</span><span>첫 번째 재료</span>') + '</button>' +
+    '<span class="lab-plus">＋</span>' +
+    '<button type="button" class="lab-slot' + (b ? ' on' : '') + '" data-labclearslot="1" aria-label="두 번째 재료 칸">' + (b ? labMatIcon(b) + '<span>' + labMatName(b) + '</span><i class="lab-slot-x">✕</i>' : '<span class="lab-slot-plus">＋</span><span>두 번째 재료</span>') + '</button>' +
+    '</div>';
+  if (combo === 'special') html += '<div class="lab-combo special">✨ <b>특수 조합</b> — 알이 들어갔어요! 성공(약 62%) 시 <b>특이종/희귀·전설급</b> 연구 작물만 등장해요. 실패 약 38%</div>';
+  else if (combo === 'normal') html += '<div class="lab-combo normal">🌱 <b>일반 조합</b> — 성공(약 73%) 시 일반~희귀 연구 작물이 랜덤으로 나와요. 실패 약 27%</div>';
+  else if (a && b) html += '<div class="lab-combo bad">🚫 그 조합은 안 돼요! 씨앗+씨앗 · 열매+씨앗(일반) / 알+씨앗 · 알+열매(특수)만 조합할 수 있어요</div>';
+  else html += '<div class="lab-combo hint">💡 씨앗+씨앗 또는 열매+씨앗은 <b>일반 조합</b> · 계란·오리알·메추리알을 섞으면 <b>특수 조합</b>! (열매+열매, 알+알은 안 돼요)</div>';
+  html += '<button type="button" class="mini-btn primary lab-big-btn" data-labstart="1"' + (combo ? '' : ' disabled') + '>🧪 연구 시작하기 (3분)</button>';
+  /* 재료 목록: 씨앗 · 열매/꽃 · 알 */
+  var i, sk;
+  html += '<div class="sec-head">🌱 씨앗 <span>보유 중인 씨앗</span></div>';
+  var seedKeys = [];
+  for (i = 0; i < CROP_KEYS.length; i++) if ((state.seeds[CROP_KEYS[i]] || 0) > 0) seedKeys.push(CROP_KEYS[i]);
+  if ((state.seeds.flower || 0) > 0) seedKeys.push('flower');
+  for (i = 0; i < LAB_CROP_KEYS.length; i++) if ((state.seeds[LAB_CROP_KEYS[i]] || 0) > 0) seedKeys.push(LAB_CROP_KEYS[i]);
+  if (!seedKeys.length) html += '<p class="lab-empty">보유한 씨앗이 없어요</p>';
+  else {
+    html += '<div class="lab-mat-grid">';
+    for (i = 0; i < seedKeys.length; i++) html += labMatChip({ t:'seed', k:seedKeys[i] });
+    html += '</div>';
+  }
+  var fruitKeys = [], eggKeys = [];
+  for (i = 0; i < ITEM_KEYS.length; i++){
+    var ik = ITEM_KEYS[i];
+    if ((state.inv[ik] || 0) <= 0) continue;
+    if (labItemKind(ik) === 'egg') eggKeys.push(ik); else fruitKeys.push(ik);
+  }
+  html += '<div class="sec-head">🍓 열매 · 꽃 <span>창고에 있는 수확물</span></div>';
+  if (!fruitKeys.length) html += '<p class="lab-empty">보유한 열매가 없어요</p>';
+  else {
+    html += '<div class="lab-mat-grid">';
+    for (i = 0; i < fruitKeys.length; i++) html += labMatChip({ t:'item', k:fruitKeys[i] });
+    html += '</div>';
+  }
+  html += '<div class="sec-head">🥚 알 <span>계란·오리알·메추리알 = 특수 조합!</span></div>';
+  if (!eggKeys.length) html += '<p class="lab-empty">보유한 알이 없어요 — 🐔 축사에서 알을 주워 보세요</p>';
+  else {
+    html += '<div class="lab-mat-grid">';
+    for (i = 0; i < eggKeys.length; i++) html += labMatChip({ t:'item', k:eggKeys[i] });
+    html += '</div>';
+  }
+  return html + labDexMiniHTML();
+}
+function labContestTrophiesHTML(){
+  var ct = state.contest.counts || {};
+  var ids = ['gold','silver','bronze','part'], parts = '';
+  for (var i = 0; i < ids.length; i++){
+    var aw = CONTEST_AWARDS[ids[i]];
+    parts += '<span class="contest-trophy">' + aw.emoji + ' ' + aw.name + ' <b>×' + (ct[ids[i]] || 0) + '</b></span>';
+  }
+  return '<div class="contest-trophies">' + parts + '</div>';
+}
+function labContestRecordsHTML(){
+  var recs = (state.contest && state.contest.records) || [];
+  if (!recs.length) return '<p class="lab-empty">아직 수상 기록이 없어요 — 첫 출전을 해 보세요! 🏆</p>';
+  var html = '<div class="sec-head">📜 최근 수상 기록 <span>' + recs.length + '건</span></div>';
+  var lim = Math.min(10, recs.length);
+  for (var i = 0; i < lim; i++){
+    var r = recs[i], aw = CONTEST_AWARDS[r.aw] || CONTEST_AWARDS.part;
+    var d = new Date(r.t);
+    var time = (d.getMonth() + 1) + '/' + d.getDate() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    html += '<div class="contest-rec"><span class="contest-rec-aw ' + aw.cls + '">' + aw.emoji + ' ' + aw.name + '</span><span class="contest-rec-name">' + r.emoji + ' ' + r.name + '</span><b class="num">' + r.score + '점</b><span class="contest-rec-t num">' + time + '</span></div>';
+  }
+  return html;
+}
+function labContestHTML(){
+  labEnsureState();
+  var html = '';
+  if (state.contestLast){
+    var r = state.contestLast, aw = CONTEST_AWARDS[r.aw] || CONTEST_AWARDS.part;
+    html += '<div class="lab-result ok contest-result ' + aw.cls + '">' +
+      '<div class="lab-res-art contest-medal">' + aw.emoji + '</div>' +
+      '<div class="lab-res-badge">' + aw.emoji + ' ' + aw.name + ' 수상! 🎉</div>' +
+      '<b class="lab-res-name">' + r.emoji + ' ' + r.name + ' · <span class="num">' + r.score + '점</span></b>' +
+      '<p class="lab-res-desc">보상: 🪙 +' + aw.coins + ' · XP +' + aw.xp + (aw.buff ? ' · 💓 HP ' + Math.round(aw.buff / 60) + '분 최대 유지 버프' : '') + '</p>' +
+      '<button type="button" class="mini-btn primary lab-big-btn" data-contestok="1">확인</button>' +
+      '</div>';
+    return html + labContestTrophiesHTML() + labContestRecordsHTML();
+  }
+  var keys = contestEligibleKeys();
+  html += '<div class="lab-hero">🏆 <b>농작물 대회 (품평회)</b><br><span>창고의 작물·꽃·연구 작물 1개를 출전시켜 심사 점수를 받아요. 희귀할수록·연구 작물일수록 높은 점수! (출전한 작물 1개는 소비돼요)</span></div>';
+  html += '<div class="contest-tiers"><span>🥇 대상 86+</span><span>🥈 금상 68+</span><span>🥉 은상 46+</span><span>🏅 참가상</span></div>';
+  if (!keys.length){
+    html += '<div class="empty-note"><p>출전할 농작물이 없어요.<br>밭에서 작물을 수확하거나 🧪 연구 작물을 키워 보세요! 🌾</p></div>';
+  } else {
+    html += '<div class="sec-head">🧺 출전할 작물 고르기 <span>하나를 고르면 점수가 매겨져요</span></div><div class="lab-mat-grid contest-grid">';
+    for (var i = 0; i < keys.length; i++){
+      var k = keys[i], c = CROPS[k], have = state.inv[k] || 0;
+      var sel = state.contestSel === k;
+      var tierTag = c.labCrop ? ('연구·' + (DEX_TIERS[c.labTier] || DEX_TIERS.common).label) : c.mutantOf ? '변이' : c.flowerKey ? ('꽃·' + (DEX_TIERS[FLOWERS[c.flowerKey].tier] || DEX_TIERS.common).label) : '작물';
+      html += '<button type="button" class="lab-mat contest-mat' + (sel ? ' picked' : '') + '" data-contestpick="' + k + '" aria-pressed="' + sel + '">' +
+        pxIco(k, 'lab-mat-ico') + '<b>' + c.name + '</b><i>×' + have + ' · ' + tierTag + '</i><i>예상 ' + contestBaseScore(k) + '~' + (contestBaseScore(k) + 22) + '점</i></button>';
+    }
+    html += '</div>';
+    html += '<button type="button" class="mini-btn primary lab-big-btn" data-contestgo="1"' + (state.contestSel ? '' : ' disabled') + '>🏆 출전하기</button>';
+  }
+  return html + labContestTrophiesHTML() + labContestRecordsHTML();
+}
+function labSheetHTML(){
+  if (!state || state.level < LAB_LV) return '';
+  labEnsureState();
+  var tab = state.labTab === 'contest' ? 'contest' : 'research';
+  var html = '<div class="shop-tabs lab-tabs" role="tablist" aria-label="연구소 탭">' +
+    '<button type="button" class="shop-tab' + (tab === 'research' ? ' active' : '') + '" data-labtab="research" role="tab" aria-selected="' + (tab === 'research') + '"><span class="stab-txt">🧪 연구</span></button>' +
+    '<button type="button" class="shop-tab' + (tab === 'contest' ? ' active' : '') + '" data-labtab="contest" role="tab" aria-selected="' + (tab === 'contest') + '"><span class="stab-txt">🏆 대회</span></button>' +
+    '</div>';
+  if (tab === 'contest') return html + labContestHTML();
+  return html + labResearchHTML();
 }
 
 /* ═══════════════ 소리 (AudioContext 있을 때만, 첫 터치 뒤에만) ═══════════════ */
@@ -3331,6 +4408,13 @@ function buildSprites(){
   for (var ssi = 0; ssi < BARN_KEYS.length; ssi++){
     var ssk = BARN_KEYS[ssi], SSD = SPECIAL_EGGS[ssk];
     SP.url[SSD.key] = makeSpecialEggIcon(ssk);
+  }
+  /* 🧪 연구 작물 아트 (24×24 4단계 + 아이콘) */
+  for (var lsi2 = 0; lsi2 < LAB_CROP_KEYS.length; lsi2++){
+    var lsk3 = LAB_CROP_KEYS[lsi2];
+    var lart = buildLabCropArt(LAB_CROPS[lsk3]);
+    SP.crop[lsk3] = lart;
+    SP.url[lsk3] = lart[3].toDataURL();
   }
   SP.hudFace = null; refreshHudFace();
 
@@ -6131,6 +7215,11 @@ function onPlotTap(i){
     if (haveSeed <= 0) {
       SFX.error();
       floatText(sc.x, sc.y - 8, c.emoji + ' 씨앗 없음', 'gold small');
+      if (c.labCrop){
+        toast(c.emoji + ' ' + c.name + ' 연구 씨앗이 없어요 — 🧪 연구소 조합으로만 얻을 수 있어요!', 2200);
+        if (state.level >= LAB_LV) openSheet('lab');
+        return;
+      }
       toast(isBroke()
         ? '씨앗도 코인도 없어요! 🎁 무료 당근 씨앗 2개를 받아요'
         : (c.emoji + ' ' + c.name + ' 씨앗이 없어요 — 🛒 상점에서 구매해요!'), 2200);
@@ -6225,8 +7314,43 @@ function onPlotTap(i){
       return;
     }
 
-    /* 🥕 작물 수확: 12% 확률로 희귀 변이 등장 (일반 판매가 2.5배) */
+    /* 🧪 연구 작물 수확: 변이 없음 · 연구 도감 등록 · 연구 씨앗 전용 작물 */
     var hd = CROPS[hc];
+    if (hd.labCrop){
+      state.plots[i] = {};
+      state.stats.harvests++;
+      readySndAt[i] = 0;
+      dexDiscover(hd.dex);
+      var hdLabLegend = hd.labTier === 'legend';
+      if (state.autosell) {
+        var hdLabGain = sellPrice(hc);
+        state.coins += hdLabGain;
+        state.stats.earned += hdLabGain;
+        addXp(hd.xp);
+        SFX.harvest();
+        setTimeout(function(){ SFX.coin(); }, 130);
+        floatText(sc.x, sc.y - 8, '+' + hdLabGain + '🪙', 'gold');
+        floatText(sc.x, sc.y + 16, hd.emoji + ' ' + hd.name + ' 수확!', hdLabLegend ? 'gold small' : 'green small', 150);
+        toast((hdLabLegend ? '✨ ' : '') + '🧪 ' + hd.emoji + ' ' + hd.name + ' 수확! 바로 팔았어요 +' + hdLabGain + '🪙', hdLabLegend ? 2600 : 2200, hdLabLegend ? 'special' : '');
+        save.plots(); save.coins(); save.xp(); save.stats();
+      } else {
+        state.inv[hc] = (state.inv[hc] || 0) + 1;
+        addXp(hd.xp);
+        SFX.harvest();
+        floatText(sc.x, sc.y - 8, '+1 ' + hd.emoji, hdLabLegend ? 'gold' : 'green');
+        floatText(sc.x, sc.y + 16, 'XP +' + hd.xp, 'xp small', 150);
+        toast((hdLabLegend ? '✨ ' : '') + '🧪 ' + hd.emoji + ' ' + hd.name + ' 수확! 창고에서 ' + sellPrice(hc) + '🪙에 팔 수 있어요', hdLabLegend ? 2600 : 2200, hdLabLegend ? 'special' : '');
+        save.plots(); save.inv(); save.xp();
+        pulseBadge();
+      }
+      if (hdLabLegend) sparkleBurst(vc.x, vc.y - 4, 16);
+      rabbitWork(i, 'harvest');
+      questProgress('harvest', 1, hc);
+      refreshAll();
+      return;
+    }
+
+    /* 🥕 작물 수확: 12% 확률로 희귀 변이 등장 (일반 판매가 2.5배) */
     var mut = (Math.random() < MUTANT_RATE) ? MUTANTS[hc] : null;
     var hk = mut ? mut.key : hc;
     state.plots[i] = {};
@@ -6456,7 +7580,7 @@ function dexOwnedFromSave(){
     if (!pl || !pl.c) continue;
     if (pl.c === 'flower'){
       if (pl.f && FLOWERS[pl.f] && DEX_MAP[FLOWERS[pl.f].dex]) found[FLOWERS[pl.f].dex] = 1;
-    } else if (DEX_MAP['crop_' + pl.c]) found['crop_' + pl.c] = 1;
+    } else { var dxid = dexIdForItem(pl.c); if (dxid && DEX_MAP[dxid]) found[dxid] = 1; }
   }
   for (i = 0; i < BARN_KEYS.length; i++){
     var bk = BARN_KEYS[i];
@@ -7991,6 +9115,14 @@ function renderSeedbar(){
       (locked ? ('Lv.' + c.unlock + ' 🔒') : ('<span class="seed-own">보유 ' + own + '개</span>')) +
       '</i></span></button>';
   }
+  /* 🧪 연구 씨앗(보유 중인 것만 · 상점 판매 없음) */
+  for (var lbi = 0; lbi < LAB_CROP_KEYS.length; lbi++){
+    var lbk = LAB_CROP_KEYS[lbi], lbc = CROPS[lbk], lbOwn = state.seeds[lbk] || 0;
+    if (lbOwn <= 0) continue;
+    var lbSel = state.seed === lbk;
+    html += '<button type="button" class="seed-chip lab-seed-chip' + (lbSel ? ' selected' : '') + '" data-crop="' + lbk + '" aria-pressed="' + lbSel + '" aria-label="' + lbc.name + ' 연구 씨앗 보유 ' + lbOwn + '개">' +
+      pxIco(lbk) + '<span class="chip-txt"><b>' + lbc.name + '</b><i><span class="seed-own">보유 ' + lbOwn + '개</span></i></span></button>';
+  }
   bar.innerHTML = html;
   bar.scrollLeft = sl;
 }
@@ -8014,7 +9146,7 @@ function selectSeed(crop, closeAfter){
     if (state.sheet === 'seeds') renderSheet();
     setTimeout(closeSheet, 160);
   }
-  if ((state.seeds[crop] || 0) <= 0) toast(c.emoji + ' ' + c.name + ' 씨앗은 아직 없어요 — 🛒 상점에서 살 수 있어요!', 1800);
+  if ((state.seeds[crop] || 0) <= 0) toast(c.emoji + ' ' + c.name + ' 씨앗은 아직 없어요 — ' + (c.labCrop ? '🧪 연구소 조합으로만 얻을 수 있어요!' : '🛒 상점에서 살 수 있어요!'), 1800);
   else toast(c.emoji + ' ' + c.name + ' 씨앗을 골랐어요 (보유 ' + state.seeds[crop] + '개) — 빈 밭을 눌러 심어 보세요!', 1600);
 }
 
@@ -8176,7 +9308,8 @@ function storageHTML(){
     var c = CROPS[k];
     var unit = sellPrice(k);
     var invTag = '';
-    if (c.mutantOf) invTag = '<em class="inv-tag t-rare">변이</em>';
+    if (c.labCrop) invTag = '<em class="inv-tag t-' + (DEX_TIERS[c.labTier] || DEX_TIERS.common).cls + '">연구</em>';
+    else if (c.mutantOf) invTag = '<em class="inv-tag t-rare">변이</em>';
     else if (c.flowerKey){ var ftier = DEX_TIERS[FLOWERS[c.flowerKey].tier]; invTag = '<em class="inv-tag t-' + ftier.cls + '">' + ftier.label + '</em>'; }
     else if (c.specialEggOf) invTag = '<em class="inv-tag t-golden">특수 알</em>';
     html += '<div class="inv-card">' +
@@ -8203,6 +9336,7 @@ function isBroke(){
   if (state.coins >= 2) return false;
   for (var i = 0; i < CROP_KEYS.length; i++) if ((state.seeds[CROP_KEYS[i]] || 0) > 0) return false;
   if ((state.seeds.flower || 0) > 0) return false;
+  for (var lbi3 = 0; lbi3 < LAB_CROP_KEYS.length; lbi3++) if ((state.seeds[LAB_CROP_KEYS[lbi3]] || 0) > 0) return false;
   for (var pi = 0; pi < TOTAL_PLOTS; pi++){ var p = state.plots[pi]; if (p && p.c) return false; }
   for (var ii = 0; ii < ITEM_KEYS.length; ii++) if ((state.inv[ITEM_KEYS[ii]] || 0) > 0) return false;
   return true;
@@ -8433,6 +9567,7 @@ function hpSheetHTML(){
 function buySeed(crop, qty, btn){
   var c = CROPS[crop];
   if (!c) return;
+  if (c.labCrop){ try { SFX.error(); } catch (e0) {} toast('🧪 ' + c.name + ' 씨앗은 상점에서 살 수 없어요 — 연구소 조합으로만 얻을 수 있어요!', 2200); return; }
   if (state.level < c.unlock){ SFX.error(); toast(c.name + ' 씨앗은 Lv.' + c.unlock + '에 열려요 🔒'); return; }
   qty = Number(qty) === 5 ? 5 : 1;
   var cost = qty === 5 ? c.pack : c.seed;
@@ -8735,7 +9870,7 @@ function claimQuest(idx, btn){
   if (state.sheet === 'quests') renderSheet();
 }
 
-var SHEET_TITLES = { quests:'오늘의 할 일 ✅', orders:'손님 주문 🧾', mailbox:'📮 우편함 — 미션 배달함', tabletop:'🧺 피크닉 테이블 위 꾸미기', storage:'수확물 창고 🧺', seeds:'🛒 상점', hp:'💓 체력 회복 · 휴식', upgrades:'농장 업그레이드 ✨', barn:'축사 관리 🐔', dex:'📖 도감' };
+var SHEET_TITLES = { quests:'오늘의 할 일 ✅', orders:'손님 주문 🧾', mailbox:'📮 우편함 — 미션 배달함', tabletop:'🧺 피크닉 테이블 위 꾸미기', storage:'수확물 창고 🧺', seeds:'🛒 상점', hp:'💓 체력 회복 · 휴식', upgrades:'농장 업그레이드 ✨', barn:'축사 관리 🐔', dex:'📖 도감', lab:'🧪 연구소' };
 
 function renderSheet(){
   if (!state.sheet) return;
@@ -8755,6 +9890,7 @@ function renderSheet(){
   else if (state.sheet === 'quests') body.innerHTML = questsHTML();
   else if (state.sheet === 'barn') body.innerHTML = barnSheetHTML();
   else if (state.sheet === 'dex') body.innerHTML = dexHTML();
+  else if (state.sheet === 'lab') body.innerHTML = labSheetHTML();
 }
 function openSheet(name){
   closeChairPop();
@@ -8930,6 +10066,14 @@ function refreshHUD(){
 
   var dEl = document.getElementById('dexCount');
   if (dEl){ var dTxt = dexCount() + '/' + DEX_TOTAL; if (dEl.textContent !== dTxt) dEl.textContent = dTxt; }
+  renderLabTab();
+  var labB = document.getElementById('labBadge');
+  if (labB){
+    var labReadyN = (state.lab && (state.lab.result || (state.lab.active && Date.now() >= state.lab.active.readyAt))) ? 1 : 0;
+    var labBTxt = labReadyN ? '1' : '';
+    if (labB.textContent !== labBTxt) labB.textContent = labBTxt;
+    labB.classList.toggle('show', labReadyN > 0);
+  }
 
   var affordAny = UP_KEYS.some(function(k){
     var U = UPGRADES[k];
@@ -9085,6 +10229,7 @@ function frame(ts){
     if (now - lastBarnPersist > 8000 && state && state.barn) { lastBarnPersist = now; save.barn(); if (state.coop) save.coop(); }
     if (restState.on) restTick(now);
     tickHpBuff(now);
+    tickLab(now);
     tickMissions(now);
     if (processBarn(now)) {
       refreshAll();
@@ -9198,6 +10343,18 @@ function bindEvents(){
   document.getElementById('tabBarn').addEventListener('click', function(){ setPage('barn'); });
   var tabDexEl = document.getElementById('tabDex');
   if (tabDexEl) tabDexEl.addEventListener('click', function(){ try { SFX.select(); } catch (e) {} openSheet('dex'); });
+  /* 🧪 Lv.80 연구소 탭 · 해금 팝업 */
+  var tabLabEl = document.getElementById('tabLab');
+  if (tabLabEl) tabLabEl.addEventListener('click', function(){ try { SFX.select(); } catch (e) {} openLabSheet(); });
+  var labUnlockEl = document.getElementById('labUnlock');
+  if (labUnlockEl) {
+    labUnlockEl.addEventListener('click', function(e){ if (e.target === labUnlockEl) closeLabUnlock(false); });
+    var luOk = document.getElementById('labUnlockOk');
+    if (luOk) luOk.addEventListener('click', function(){ try { SFX.select(); } catch (e) {} closeLabUnlock(false); });
+    var luGo = document.getElementById('labUnlockGo');
+    if (luGo) luGo.addEventListener('click', function(){ try { SFX.deliver(); } catch (e) {} closeLabUnlock(true); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ var lu = document.getElementById('labUnlock'); if (lu && !lu.hidden) closeLabUnlock(false); } });
+  }
   /* 축사 마당 위 팻말(짓기·줍기·쓰다듬기) · 먹이 버튼 */
   document.getElementById('barnUi').addEventListener('click', function(e){
     var t = e.target.closest ? e.target.closest('button') : null;
@@ -9325,6 +10482,25 @@ function bindEvents(){
       toast(state.autosell ? '이제 수확하면 바로 팔아요! 🪙' : '이제 수확한 작물은 창고에 쌓여요 🧺', 1600);
       return;
     }
+    /* 🧪 연구소 · 🏆 농작물 대회 */
+    var labTabBtn = t.closest ? t.closest('[data-labtab]') : null;
+    if (labTabBtn){ state.labTab = labTabBtn.dataset.labtab === 'contest' ? 'contest' : 'research'; try { SFX.select(); } catch (e) {} renderSheet(); return; }
+    var labMatBtn = t.closest ? t.closest('[data-labmat]') : null;
+    if (labMatBtn){ var lmp = String(labMatBtn.dataset.labmat).split(':'); labPickMat(lmp[0], lmp[1]); return; }
+    var labSlotClr = t.closest ? t.closest('[data-labclearslot]') : null;
+    if (labSlotClr){ labClearSlot(labSlotClr.dataset.labclearslot); return; }
+    var labStartBtn = t.closest ? t.closest('[data-labstart]') : null;
+    if (labStartBtn){ startLabResearch(); return; }
+    var labClaimBtn = t.closest ? t.closest('[data-labclaim]') : null;
+    if (labClaimBtn){ claimLabResult(); return; }
+    var labResOk = t.closest ? t.closest('[data-labresultok]') : null;
+    if (labResOk){ dismissLabResult(); return; }
+    var ctPickBtn = t.closest ? t.closest('[data-contestpick]') : null;
+    if (ctPickBtn){ contestPick(ctPickBtn.dataset.contestpick); return; }
+    var ctGoBtn = t.closest ? t.closest('[data-contestgo]') : null;
+    if (ctGoBtn){ submitContest(); return; }
+    var ctOkBtn = t.closest ? t.closest('[data-contestok]') : null;
+    if (ctOkBtn){ dismissContestResult(); return; }
   });
 
   window.addEventListener('resize', function(){
@@ -10319,7 +11495,7 @@ function startFurnRest(it){
 }
 
 /* ── 🧺 피크닉 테이블 위에 농작물·꽃 올려 꾸미기 ── */
-var TABLE_TOP_KEYS = CROP_KEYS.concat(FLOWER_ITEM_KEYS);
+var TABLE_TOP_KEYS = CROP_KEYS.concat(FLOWER_ITEM_KEYS, LAB_CROP_KEYS);
 function tableById(id){
   var pl = (state.deco && state.deco.placed) || [];
   for (var i = 0; i < pl.length; i++) if (pl[i].id === id) return pl[i];
@@ -10423,6 +11599,7 @@ function startFarm(){
   processBarn(Date.now(), false);     /* 자리 비운 사이 부화·성장 반영 (알림 포함) */
   try { if (sessionStorage.getItem('farm_page') === 'barn') PAGE = 'barn'; } catch (e) {}
   applyPageUI();
+  renderLabTab();
   CAM_X = 0; CAM_Y = 0;                       /* 처음 열면 본 마당 정중앙(서쪽 -160 ~ 동쪽 480의 한가운데) */
   resizeScene();
   layoutHotspots();
@@ -10431,6 +11608,13 @@ function startFarm(){
   refreshCharUI();
   bindEvents();
   renderSignGuests();
+  renderLabTab();
+  if (state.labPending){
+    state.labPending = false;
+    setTimeout(function(){
+      if (state.level >= LAB_LV){ ensureLabDex(); setLabSeenFlag(); openLabUnlock(); }
+    }, 420);
+  }
   if (PAGE === 'barn'){ RB.x = 160; RB.y = Math.min(VH - 60, 300); RB.facing = 1; }
   else { RB.x = 160; RB.y = 172; RB.facing = 1; }
   positionBubble();
@@ -10512,6 +11696,18 @@ window.__farmRB = function(){ return { x: RB.x, y: RB.y, mode: RB.mode, speed: R
 window.__farmRestState = function(){ return { on: restState.on, heal: restState.heal, furnId: restState.furnId, label: restState.label }; };
 window.__farmChairPop = function(){ return { open: isChairPopOpen(), id: chairPopId }; };
 window.__farmDecoPending = function(){ return state.decoPending; };
+/* 🧪 연구소 · 🏆 대회 테스트 훅 */
+window.__farmLab = function(){ return { unlocked: state.level >= LAB_LV, seen: labSeenFlag(), active: state.lab ? state.lab.active : null, result: state.lab ? state.lab.result : null, tab: state.labTab, slot: state.labSlot ? state.labSlot.slice() : [null, null], combo: labComboType(state.labSlot ? state.labSlot[0] : null, state.labSlot ? state.labSlot[1] : null) }; };
+window.__farmLabDefs = function(){ return LAB_CROPS; };
+window.__farmLabKeys = function(){ return { normal: LAB_NORMAL_KEYS.slice(), special: LAB_SPECIAL_KEYS.slice() }; };
+window.__farmLabStart = startLabResearch;
+window.__farmLabClaim = claimLabResult;
+window.__farmLabAddXp = addXp;
+window.__farmLabStartMs = LAB_RESEARCH_MS;
+window.__farmLabFail = function(){ return { normal: LAB_FAIL_NORMAL, special: LAB_FAIL_SPECIAL }; };
+window.__farmContest = function(){ return state.contest; };
+window.__farmContestScore = contestScore;
+window.__farmContestSubmit = submitContest;
 
 /* 비밀번호 게이트가 열리기 전에는 게임을 시작하지 않고 기다린다 */
 var bfBooted = false;
