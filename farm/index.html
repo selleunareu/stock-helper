@@ -1140,28 +1140,36 @@ var HP_ITEM_KEYS = ['drink', 'lunch'];
 var COLS = 6, ROWS = 6, NPLOTS = COLS * ROWS;   /* 밭 6×6 = 36칸 (앞 4줄 24칸 + 아래 2줄 12칸 확장) */
 
 /* 6번째 칸(인덱스 5)부터 잡초·돌멩이·나무 그루터기 — kind: weed | rock | stump (cost 0이면 무료)
-   앞 4줄(0~23) 24칸 + 아래 새로 붙인 5번째 줄(24~29, Lv.24 해금) · 6번째 줄(30~35, Lv.28 해금) */
+   0~4번 칸(첫 5칸)은 Lv.1 기본 오픈 · 5번 칸부터는 lvl(밭 해금 레벨표)대로 잠겼다가 열린다
+   Lv.2: 5~7 · Lv.3: 8~10 · Lv.5: 11~13 · Lv.7: 14~16 · Lv.9: 17~19 · Lv.12: 20~23
+   5번째 줄(24~29) Lv.24 · 6번째 줄(30~35) Lv.28 */
 var OBSTACLES = [
   null, null, null, null, null,
-  { kind:'weed',  cost:0,    coin:4,  xp:3 },
-  { kind:'weed',  cost:0,    coin:4,  xp:3 },
-  { kind:'weed',  cost:20,   coin:6,  xp:4 },
-  { kind:'rock',  cost:30,   coin:8,  xp:4 },
-  { kind:'weed',  cost:38,   coin:8,  xp:5 },
-  { kind:'rock',  cost:52,   coin:10, xp:5 },
-  { kind:'stump', cost:72,   coin:12, xp:6 },
-  { kind:'rock',  cost:96,   coin:14, xp:7 },
-  { kind:'stump', cost:125,  coin:16, xp:8 },
-  { kind:'rock',  cost:155,  coin:18, xp:9 },
-  { kind:'stump', cost:195,  coin:20, xp:10 },
-  { kind:'rock',  cost:240,  coin:22, xp:11 },
-  { kind:'stump', cost:290,  coin:24, xp:12 },
-  { kind:'rock',  cost:350,  coin:26, xp:13 },
-  { kind:'stump', cost:420,  coin:28, xp:14 },
-  { kind:'rock',  cost:500,  coin:30, xp:15 },
-  { kind:'stump', cost:590,  coin:32, xp:16 },
-  { kind:'rock',  cost:690,  coin:34, xp:17 },
-  { kind:'stump', cost:800,  coin:36, xp:18 },
+  /* Lv.2 — 5~7번 칸 (인덱스 5~7) */
+  { kind:'weed',  cost:0,    lvl:2,  coin:4,  xp:3 },
+  { kind:'weed',  cost:0,    lvl:2,  coin:4,  xp:3 },
+  { kind:'weed',  cost:20,   lvl:2,  coin:6,  xp:4 },
+  /* Lv.3 — 8~10번 칸 (인덱스 8~10) */
+  { kind:'rock',  cost:30,   lvl:3,  coin:8,  xp:4 },
+  { kind:'weed',  cost:38,   lvl:3,  coin:8,  xp:5 },
+  { kind:'rock',  cost:52,   lvl:3,  coin:10, xp:5 },
+  /* Lv.5 — 11~13번 칸 (인덱스 11~13) */
+  { kind:'stump', cost:72,   lvl:5,  coin:12, xp:6 },
+  { kind:'rock',  cost:96,   lvl:5,  coin:14, xp:7 },
+  { kind:'stump', cost:125,  lvl:5,  coin:16, xp:8 },
+  /* Lv.7 — 14~16번 칸 (인덱스 14~16) */
+  { kind:'rock',  cost:155,  lvl:7,  coin:18, xp:9 },
+  { kind:'stump', cost:195,  lvl:7,  coin:20, xp:10 },
+  { kind:'rock',  cost:240,  lvl:7,  coin:22, xp:11 },
+  /* Lv.9 — 17~19번 칸 (인덱스 17~19) */
+  { kind:'stump', cost:290,  lvl:9,  coin:24, xp:12 },
+  { kind:'rock',  cost:350,  lvl:9,  coin:26, xp:13 },
+  { kind:'stump', cost:420,  lvl:9,  coin:28, xp:14 },
+  /* Lv.12 — 20~23번 칸 (인덱스 20~23, 앞 4줄 완성) */
+  { kind:'rock',  cost:500,  lvl:12, coin:30, xp:15 },
+  { kind:'stump', cost:590,  lvl:12, coin:32, xp:16 },
+  { kind:'rock',  cost:690,  lvl:12, coin:34, xp:17 },
+  { kind:'stump', cost:800,  lvl:12, coin:36, xp:18 },
   /* 5번째 줄 (25~30번 칸, 인덱스 24~29) — Lv.24 해금 */
   { kind:'weed',  cost:950,  lvl:24, coin:40, xp:22 },
   { kind:'rock',  cost:1060, lvl:24, coin:42, xp:23 },
@@ -1179,9 +1187,19 @@ var OBSTACLES = [
 ];
 function obstacleFor(i){ return OBSTACLES[i] || null; }
 function obstacleName(kind){ return kind === 'rock' ? '작은 돌멩이' : kind === 'stump' ? '나무 그루터기' : '잡초'; }
-/* 아래 2줄 밭 해금 레벨: 5번째 줄(24~29) Lv.24 · 6번째 줄(30~35) Lv.28 */
-function plotUnlockLv(i){ if (i >= 30) return 28; if (i >= 24) return 24; return 0; }
-function isPlotLevelLocked(i){ var lv = plotUnlockLv(i); return lv > 0 && state.level < lv; }
+/* 밭 해금 레벨표 (OBSTACLES[i].lvl): 0~4 Lv.1 기본 · 5~7 Lv.2 · 8~10 Lv.3 · 11~13 Lv.5 · 14~16 Lv.7
+   17~19 Lv.9 · 20~23 Lv.12 · 24~29 Lv.24(5번째 줄) · 30~35 Lv.28(6번째 줄) */
+function plotUnlockLv(i){
+  if (i < 5 || i >= NPLOTS) return 0;            /* 0~4번 칸(첫 5칸)은 Lv.1 기본 오픈 */
+  var ob = OBSTACLES[i];
+  return (ob && ob.lvl) ? ob.lvl : 0;
+}
+/* 레벨표가 낮아져도 이미 개간했거나 작물을 심은 칸(state.plots[i] !== null)은 잠그지 않는다 */
+function isPlotLevelLocked(i){
+  if (state.plots && state.plots[i]) return false;
+  var lv = plotUnlockLv(i);
+  return lv > 0 && state.level < lv;
+}
 /* 꽃 씨앗은 Lv.20 해금 — 단, 그 전에 받아 둔 보유분은 그대로 쓸 수 있다 */
 function seedLocked(crop){
   var c = CROPS[crop];
@@ -1380,7 +1398,7 @@ var state = {
   coins: 30,
   xp: 0,
   level: 1,
-  plots: freshPlots(),             /* 36칸: 0~4 빈 밭, 5~23 잡초·돌·그루터기, 24~35 아래 2줄(Lv.24/28) */
+  plots: freshPlots(),             /* 36칸: 0~4 빈 밭, 5~35 잡초·돌·그루터기(레벨표대로 Lv.2~28 해금) */
   inv: {},
   orders: null,
   upgrades: { can:0, speed:0, price:0, order:0, coop:0, duck:0, quail:0 },
@@ -1570,8 +1588,16 @@ function onLevelUp(before){
     if (state.level >= LB.lv && before < LB.lv) toast('Lv.' + LB.lv + ' 달성! 🐔 축사 탭에서 ' + LB.name + '을(를) 지을 수 있어요 ' + LB.emoji, 2600);
   }
   if (before < 20 && state.level >= 20) toast('🌸 Lv.20 달성! 수수께끼 꽃 씨앗이 열렸어요 — 플레이 중 가끔 1~3개씩 깜짝 입고돼요', 2800);
-  if (before < 24 && state.level >= 24) toast('🌾 Lv.24 달성! 밭 5번째 줄이 열렸어요 — 코인으로 개간해 보세요', 2600);
-  if (before < 28 && state.level >= 28) toast('🌾 Lv.28 달성! 밭 6번째 줄이 열렸어요 — 코인으로 개간해 보세요', 2600);
+  /* 밭 해금: 새로 열리는 레벨(2·3·5·7·9·12·24·28)에 도달하면 그 레벨에 열린 밭 칸 수를 알린다 */
+  var openedPlots = 0, plotLvHit = 0;
+  for (var pk = 0; pk < NPLOTS; pk++){
+    var plv = plotUnlockLv(pk);
+    if (plv > before && plv <= state.level && state.plots[pk] === null){
+      openedPlots++;
+      if (plv > plotLvHit) plotLvHit = plv;
+    }
+  }
+  if (openedPlots > 0) toast('🌾 Lv.' + plotLvHit + ' 달성! 밭 ' + openedPlots + '칸이 열렸어요 — 코인으로 개간해 보세요', 2600);
   /* 새 레벨의 보너스 미션 열기 (이전 레벨 보너스 미션은 새 미션으로 갱신) */
   state.lvQuest = makeLvQuest(state.level);
   if (state.lvQuest) {
@@ -4497,7 +4523,7 @@ function leafBurst(x, y){
   }
 }
 
-/* ═══════════════ 토끼: 축 처진 귀 롭이어가 마당을 걷는다 ═══════════════ */
+/* ═══════════════ 토끼: 롭이어가 마당을 걷는다 ═══════════════ */
 var RB = {
   x: 160, y: 172, facing: 1, path: [], speed: 46, mode: 'idle', wait: 1800,
   job: null, queue: [], pendingWalk: null, act: null, dist: 0, sayCd: 4200,
@@ -4943,7 +4969,7 @@ function drawStumpArt(g, cx, cy, scale){
 }
 
 /* 잠긴(잡초·돌·그루터기) 밭 타일 */
-/* 아래 2줄 밭(Lv.24 / Lv.28) 잠금 칸: 자물쇠 + 필요 레벨 */
+/* 레벨 잠금 밭 칸(5~35번): 자물쇠 + 필요 레벨 (Lv.2 ~ Lv.28) */
 function drawLockedPlotTile(x, y, idx, now){
   var g = sctx;
   fillRR(g, x + 0.8, y + 0.8, CW - 1.6, CH - 1.6, 5, vgrad(g, 0, y, 0, y + CH, [[0, '#6f7b58'], [0.55, '#5c6848'], [1, '#4c583c']]), '#2f3a26', 1.2);
@@ -5483,7 +5509,7 @@ function onPlotTap(i){
   if (p === null) {
     if (isPlotLevelLocked(i)) {
       SFX.error();
-      toast('🔒 ' + (i >= 30 ? '6번째 줄' : '5번째 줄') + ' 밭은 Lv.' + plotUnlockLv(i) + '부터 열려요 (지금 Lv.' + state.level + ')', 1900);
+      toast('🔒 Lv.' + plotUnlockLv(i) + '가 되면 개간할 수 있어요 (지금 Lv.' + state.level + ')', 1900);
       floatText(sc.x, sc.y - 8, '🔒 Lv.' + plotUnlockLv(i), 'gold small');
       return;
     }
