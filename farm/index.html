@@ -829,16 +829,41 @@ html.bf-locked .bf-lock,.bf-lock.bf-show{display:flex;}
 .cfm-no{background:#fbf0d2;color:#5b3a22;box-shadow:0 3px 0 #c9a45f;}
 .cfm-yes{background:#c0392b;color:#fff;text-shadow:1px 1px 0 #7a1f16;box-shadow:0 3px 0 #7a1f16;}
 .cfm-actions button:active{transform:translateY(2px);box-shadow:0 1px 0 #1c0f0a;}
-.scroll-hint{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:3;padding:3px 10px;font-size:10px;line-height:1.3;color:#fff3d6;background:rgba(40,24,14,.78);border:1px solid #c9a45f;pointer-events:none;white-space:nowrap;animation:hintBob 1.6s infinite;}
+.scroll-hint{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:3;max-width:calc(100% - 20px);overflow:hidden;text-overflow:ellipsis;padding:3px 10px;font-size:10px;line-height:1.3;color:#fff3d6;background:rgba(40,24,14,.78);border:1px solid #c9a45f;pointer-events:none;white-space:nowrap;animation:hintBob 1.6s infinite;transition:opacity .16s;}
 @keyframes hintBob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,3px);}}
 .yard{touch-action:none;}
 .app[data-page="barn"] .scroll-hint{display:none !important;}
+/* 토스트가 떠 있는 동안에는 마당 힌트를 잠시 숨겨 서로 겹치지 않게 */
+body.toast-on .scroll-hint{opacity:0;animation:none;}
+/* 🗺️ Lv.50 땅 사기 탭 */
+.shop-tab .stab-txt{min-width:0;overflow:hidden;text-overflow:ellipsis;}
+.land-hero{margin:0 0 9px;padding:9px 10px;background:#fbf0d2;border:2px solid #8a5a34;box-shadow:0 3px 0 #c9a45f;font-size:12px;line-height:1.55;color:#3a2418;text-align:center;word-break:keep-all;}
+.land-hero.ok{background:#fff7df;border-color:#b86a1c;box-shadow:0 3px 0 #e0a23a;}
+.land-hero span{display:block;margin-top:2px;font-size:10.5px;color:#6b4326;}
+.land-card{display:flex;align-items:center;gap:8px;padding:8px 10px;margin-bottom:8px;background:#fbf0d2;border:2px solid #8a5a34;box-shadow:0 3px 0 #c9a45f;}
+.land-card.owned{background:#eef6dc;border-color:#4e7a2e;box-shadow:0 3px 0 #a9c987;}
+.land-card.next{background:#fff7df;border-color:#b86a1c;box-shadow:0 3px 0 #e0a23a;}
+.land-card.locked{filter:grayscale(.55) brightness(.95);}
+.land-map{flex:none;display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(6,1fr);gap:1.5px;width:26px;height:46px;padding:2px;background:#5e3f30;border:2px solid #33201a;box-shadow:0 2px 0 rgba(0,0,0,.3);}
+.land-map i{display:block;background:#a87d64;border:1px solid #6a4738;}
+.land-card.owned .land-map{background:#4a3024;}
+.land-card.owned .land-map i{background:#94694f;}
+.land-card.locked .land-map i{background:#7c8a62;border-color:#55643f;}
+.land-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
+.land-info b{font-size:12px;color:#3a2418;}
+.land-info b em{font-style:normal;font-size:10.5px;color:#8a4a1a;}
+.land-info span{font-size:10px;line-height:1.4;color:#6b4326;word-break:keep-all;}
+.land-own{flex:none;font-size:10.5px;font-weight:bold;color:#2f6a1c;white-space:nowrap;padding:6px 7px;background:#dff0c8;border:2px solid #4e7a2e;}
+.land-lock{flex:none;font-size:10.5px;font-weight:bold;color:#8a4a1a;white-space:nowrap;padding:8px 7px;background:#f3e3bd;border:2px solid #8a5a34;box-shadow:0 3px 0 #c9a45f;}
+.land-card .fc-buy{min-width:88px;min-height:44px;padding:4px 6px;font-size:11px;}
+.land-note{margin:6px 0 0;padding:2px 4px 6px;font-size:10.5px;line-height:1.5;color:#6b4326;text-align:center;word-break:keep-all;}
+@media (max-width:340px){ .land-card{padding:7px 8px;gap:6px;} .land-card .fc-buy{min-width:80px;} }
 </style>
 <style id="farm-mission-deco-style">
 /* ═══════════════ 📮 우편함 미션 배달함 · 🪑 가구 자유 배치 · 💓 HP 최대 유지 버프 ═══════════════ */
-.shop-tabs{gap:5px;}
-.shop-tab{padding:6px 4px;font-size:12.5px;white-space:nowrap;}
-@media (max-width:340px){ .shop-tab{font-size:11px;padding:6px 2px;} }
+.shop-tabs{gap:4px;}
+.shop-tab{min-width:0;padding:6px 2px;font-size:12px;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:3px;}
+@media (max-width:340px){ .shop-tab{font-size:10.5px;padding:6px 1px;gap:2px;} }
 .ms-card{padding:9px 10px;margin-bottom:9px;background:#fbf0d2;border:2px solid #8a5a34;box-shadow:0 3px 0 #c9a45f;}
 .ms-card.new{background:#fff7df;border-color:#b86a1c;box-shadow:0 3px 0 #e0a23a,inset 0 0 0 2px #ffe9a8;}
 .ms-card.ready{background:#fff3c8;border-color:#c2570f;box-shadow:0 3px 0 #c2570f;}
@@ -1038,6 +1063,7 @@ html.bf-locked .bf-lock,.bf-lock.bf-show{display:flex;}
 </div>
 
 <div class="app" id="app">
+
 
   <!-- 상단 HUD -->
   <header class="hud">
@@ -1316,6 +1342,22 @@ var HP_ITEMS = {
 var HP_ITEM_KEYS = ['drink', 'lunch'];
 var COLS = 6, ROWS = 6, NPLOTS = COLS * ROWS;   /* 밭 6×6 = 36칸 (앞 4줄 24칸 + 아래 2줄 12칸 확장) */
 
+/* 🗺️ Lv.50 땅 사기 — 가로 확장 밭 구역 4개 (구역당 2×6=12칸 · 총 +48칸 → 최대 84칸)
+   미구매 구역은 마당 좌우에 말뚝·팻말로 경계만 있어고, 구매하면 바로 경작 밭이 된다. */
+var LAND_LV = 50;
+var LAND_ZONES = [
+  { id:'east1', name:'동쪽 밭 구역 1', short:'동쪽 1', side:'E', x0: 336,  cost: 12000, base: 36, cols:2, rows:6, hint:'동쪽 마당 안쪽' },
+  { id:'east2', name:'동쪽 밭 구역 2', short:'동쪽 2', side:'E', x0: 408,  cost: 25000, base: 48, cols:2, rows:6, hint:'동쪽 마당 바깥쪽' },
+  { id:'west1', name:'서쪽 밭 구역 1', short:'서쪽 1', side:'W', x0: -76,  cost: 40000, base: 60, cols:2, rows:6, hint:'서쪽 마당 안쪽' },
+  { id:'west2', name:'서쪽 밭 구역 2', short:'서쪽 2', side:'W', x0: -148, cost: 60000, base: 72, cols:2, rows:6, hint:'서쪽 마당 바깥쪽' }
+];
+var LAND_PLOTS = 48, TOTAL_PLOTS = NPLOTS + LAND_PLOTS;
+function landZoneById(id){ for (var i = 0; i < LAND_ZONES.length; i++) if (LAND_ZONES[i].id === id) return LAND_ZONES[i]; return null; }
+function landOwned(z){ return !!(z && state && state.land && state.land.indexOf(z.id) >= 0); }
+function zoneOfPlot(i){ for (var k = 0; k < LAND_ZONES.length; k++){ var z = LAND_ZONES[k]; if (i >= z.base && i < z.base + z.cols * z.rows) return z; } return null; }
+function nextLandZone(){ for (var i = 0; i < LAND_ZONES.length; i++){ if (!landOwned(LAND_ZONES[i])) return LAND_ZONES[i]; } return null; }
+function landPlotCount(){ var n = NPLOTS; for (var i = 0; i < LAND_ZONES.length; i++){ if (landOwned(LAND_ZONES[i])) n += LAND_ZONES[i].cols * LAND_ZONES[i].rows; } return n; }
+
 /* 6번째 칸(인덱스 5)부터 잡초·돌멩이·나무 그루터기 — kind: weed | rock | stump (cost 0이면 무료)
    0~4번 칸(첫 5칸)은 Lv.1 기본 오픈 · 5번 칸부터는 lvl(밭 해금 레벨표)대로 잠겼다가 열린다
    Lv.2: 5~7 · Lv.3: 8~10 · Lv.5: 11~13 · Lv.7: 14~16 · Lv.9: 17~19 · Lv.12: 20~23
@@ -1526,7 +1568,7 @@ var K = {
   coop:'farm_coop', weeds:'farm_weeds', quests:'farm_quests', lvquest:'farm_lv_quest',
   barn:'farm_barn', hp:'farm_hp', seeds:'farm_seeds', items:'farm_items', dex:'farm_dex',
   flowerStock:'farm_flower_stock', clock:'farm_clock',
-  missions:'farm_missions', hpBuff:'farm_hp_buff', deco:'farm_deco'
+  missions:'farm_missions', hpBuff:'farm_hp_buff', deco:'farm_deco', land:'farm_land'
 };
 
 /* ═══════════════ 저장 도우미 ═══════════════ */
@@ -1560,7 +1602,8 @@ var save = {
   dex:      function(){ writeJSON(K.dex, state.dex); },
   missions: function(){ if (state.missions) writeJSON(K.missions, state.missions); },
   hpBuff:   function(){ writeJSON(K.hpBuff, { until: state.hpBuffUntil || 0 }); },
-  deco:     function(){ if (state.deco) writeJSON(K.deco, state.deco); }
+  deco:     function(){ if (state.deco) writeJSON(K.deco, state.deco); },
+  land:     function(){ writeJSON(K.land, state.land || []); }
 };
 
 /* ═══════════════ 상태 ═══════════════ */
@@ -1572,7 +1615,7 @@ function todayKey(){
 
 function freshPlots(){
   var arr = [];
-  for (var i = 0; i < NPLOTS; i++) arr.push(i < 5 ? {} : null);   /* 신규 시작: 앞 5칸만 열림, 나머지는 잡초·돌 */
+  for (var i = 0; i < TOTAL_PLOTS; i++) arr.push(i < 5 ? {} : null);   /* 신규 시작: 앞 5칸만 열림, 나머지는 잡초·돌(36~83은 땅 사기 확장 구역) */
   return arr;
 }
 var state = {
@@ -1602,6 +1645,7 @@ var state = {
   dex: {},
   missions: null,
   hpBuffUntil: 0,
+  land: [],                        /* 🗺️ Lv.50 땅 사기로 구매한 구역 id (순서대로 east1→east2→west1→west2) */
   deco: { inv: {}, placed: [], seq: 0 },
   decoMode: false, decoPending: null, decoMoveId: null, decoSelId: null, tableEditId: null,
   seedFocus: null
@@ -1788,6 +1832,7 @@ function onLevelUp(before){
     if (state.level >= LB.lv && before < LB.lv) toast('Lv.' + LB.lv + ' 달성! 🐔 축사 탭에서 ' + LB.name + '을(를) 지을 수 있어요 ' + LB.emoji, 2600);
   }
   if (before < 20 && state.level >= 20) toast('🌸 Lv.20 달성! 수수께끼 꽃 씨앗이 열렸어요 — 플레이 중 가끔 1~3개씩 깜짝 입고돼요', 2800);
+  if (before < LAND_LV && state.level >= LAND_LV) toast('🗺️ Lv.50 달성! 상점 🗺️ 땅 탭에서 옆 땅을 사서 밭을 84칸까지 넓힐 수 있어요', 2800);
   /* 밭 해금: 새로 열리는 레벨(2·3·5·7·9·12·24·28)에 도달하면 그 레벨에 열린 밭 칸 수를 알린다 */
   var openedPlots = 0, plotLvHit = 0;
   for (var pk = 0; pk < NPLOTS; pk++){
@@ -1910,7 +1955,7 @@ function loadState(){
   if (Array.isArray(pl) && pl.length >= 9) {
     /* 기존 3×3(9칸) 저장값 호환: 0~5는 바로 심을 수 있는 밭, 6~23은 앞 9칸을 이어받고 새 잡초/돌 칸으로 추가 */
     var np = freshPlots();
-    for (var pi = 0; pi < NPLOTS; pi++) {
+    for (var pi = 0; pi < TOTAL_PLOTS; pi++) {
       if (pi >= pl.length) { np[pi] = null; continue; }
       var pv = pl[pi];
       if (pv === null) { np[pi] = pi < 5 ? {} : null; continue; }
@@ -1920,12 +1965,37 @@ function loadState(){
         if (pv.c === 'flower' && pv.f && FLOWERS[pv.f]) np[pi].f = pv.f;   /* 이미 개화한 꽃 저장값 */
         if (pv.fb) np[pi].fb = 1;   /* 꽃 2배 성장 물주기 사용 여부 */
       } else if (pv && typeof pv === 'object') {
-        np[pi] = {};
+        np[pi] = pi < NPLOTS ? {} : null;   /* 확장 구역(36~83)은 작물이 심긴 칸만 유지 */
       } else {
         np[pi] = null;
       }
     }
     state.plots = np;
+  }
+
+  /* 🗺️ Lv.50 땅 사기(farm_land): 구매한 구역을 순서대로 복원하고, 산 구역은 바로 경작 밭(빈 흙)으로 연다 */
+  state.land = [];
+  var ldRaw = readJSON(K.land);
+  if (Array.isArray(ldRaw)) {
+    for (var lz = 0; lz < LAND_ZONES.length; lz++) {
+      var LZ = LAND_ZONES[lz];
+      if (ldRaw.indexOf(LZ.id) >= 0) state.land.push(LZ.id);
+      else break;   /* 순차 구매만 인정 */
+    }
+  }
+  if (!state.plots || state.plots.length < TOTAL_PLOTS) {
+    var padPlots = freshPlots();
+    for (var ppi = 0; ppi < TOTAL_PLOTS; ppi++) if (pl && ppi < pl.length) padPlots[ppi] = state.plots[ppi];
+    state.plots = padPlots;
+  }
+  for (var lzi = 0; lzi < LAND_ZONES.length; lzi++) {
+    var LZ2 = LAND_ZONES[lzi];
+    var lzN = LZ2.cols * LZ2.rows;
+    for (var lpi = 0; lpi < lzN; lpi++) {
+      var lidx = LZ2.base + lpi;
+      if (landOwned(LZ2)) { if (!state.plots[lidx] || typeof state.plots[lidx] !== 'object') state.plots[lidx] = {}; }
+      else state.plots[lidx] = null;
+    }
   }
 
   var inv = readJSON(K.inv);
@@ -2298,14 +2368,16 @@ function toast(text, ms, cls){
 function nextToast(){
   var el = document.getElementById('toast');
   var item = toastQueue.shift();
-  if (!item) { toastBusy = false; el.classList.remove('show'); return; }
+  if (!item) { toastBusy = false; el.classList.remove('show'); document.body.classList.remove('toast-on'); return; }
   toastBusy = true;
   el.className = 'toast' + (item.cls ? ' ' + item.cls : '');
   el.textContent = item.text;
   el.classList.add('show');
+  document.body.classList.add('toast-on');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(function(){
     el.classList.remove('show');
+    document.body.classList.remove('toast-on');
     setTimeout(nextToast, 230);
   }, item.ms);
 }
@@ -3597,7 +3669,10 @@ window.__farmCurChar = function(){ return CUR_CHAR; };
    · 집(창고)· 숲 · 보관 상자 · 우체통 · 허수아비 · 밭 둔덕 · 연못 · 울타리 · 꽃밭
    ═══════════════════════════════════════════════════════════════ */
 var VW = 320, VH = 480;
+var WL = -160, WR = 480, WW = WR - WL;           /* 가로 확장 마당: 서쪽 -160 ~ 본 마당 0..320 ~ 동쪽 480 (640) */
+var CAM_X = 0, SCROLL_X_MIN = WL, SCROLL_X_MAX = WR - VW;   /* 카메라 x 범위 -160..160 · 시작은 0(본 마당 정중앙) */
 var WH = 480, SCROLL_MAX = 0, CAM_Y = 0;         /* 월드 높이 WH = VH + 아래 2줄 밭 스크롤 여유 · 카메라 y */
+function clampCamX(v){ return Math.max(SCROLL_X_MIN, Math.min(SCROLL_X_MAX, v)); }
 var RS = 3;                                      /* 캔버스 렌더 배율: 320 × 3 = 960px 폭 고해상도 */
 var PX0 = 70, PY0 = 190, CW = 30, CH = 30;       /* 밭 1칸 30×30 · 6×6 = 180×180 (36칸) */
 var PATH_TOP = PY0 + ROWS * CH + 8;              /* 아래 흙길 — 밭 아래 2줄만큼 내려감 (378) */
@@ -3623,20 +3698,27 @@ var bgCanvas = document.createElement('canvas');
 
 function placeEl(el, x, y, w, h){
   if (!el) return;
-  el.style.left = (x / VW * 100) + '%';
-  el.style.top = (y / VH * 100) + '%';
-  el.style.width = (w / VW * 100) + '%';
-  el.style.height = (h / VH * 100) + '%';
+  el.style.left = (x / WW * 100) + '%';
+  el.style.top = (y / WH * 100) + '%';
+  el.style.width = (w / WW * 100) + '%';
+  el.style.height = (h / WH * 100) + '%';
 }
 function placeCenter(el, cx, cy, w, h){
   if (!el) return;
-  el.style.left = (cx / VW * 100) + '%';
-  el.style.top = (cy / VH * 100) + '%';
-  el.style.width = (w / VW * 100) + '%';
-  el.style.height = (h / VH * 100) + '%';
+  el.style.left = ((cx - w / 2) / WW * 100) + '%';
+  el.style.top = ((cy - h / 2) / WH * 100) + '%';
+  el.style.width = (w / WW * 100) + '%';
+  el.style.height = (h / WH * 100) + '%';
 }
 
 function layoutHotspots(){
+  /* #hotspots는 월드 크기(WW×WH)의 레이어이고 applyScrollVisual에서 카메라만큼 translate한다 */
+  var hs = document.getElementById('hotspots');
+  if (hs){
+    hs.style.right = 'auto'; hs.style.bottom = 'auto';
+    hs.style.width = (WW / VW * 100) + '%';
+    hs.style.height = (WH / VH * 100) + '%';
+  }
   placeEl(document.getElementById('houseTag'), 78, 4, 156, 148);
   placeEl(document.getElementById('chestTag'), 246, 86, 70, 50);
   placeEl(document.getElementById('orderTag'), 246, 130, 62, 58);
@@ -3647,8 +3729,8 @@ function resizeScene(){
   var rect = yardEl.getBoundingClientRect();
   var cw = Math.max(1, rect.width), ch = Math.max(1, rect.height);
   VH = Math.max(372, Math.min(560, Math.round(ch / cw * VW)));
-  if (PAGE === 'barn') { SCROLL_MAX = 0; WH = VH; CAM_Y = 0; }
-  else { applyLayoutForVH(); CAM_Y = Math.max(0, Math.min(SCROLL_MAX, CAM_Y)); }
+  if (PAGE === 'barn') { SCROLL_MAX = 0; WH = VH; CAM_Y = 0; CAM_X = 0; }
+  else { applyLayoutForVH(); CAM_X = clampCamX(CAM_X); CAM_Y = Math.max(0, Math.min(SCROLL_MAX, CAM_Y)); }
   sceneEl.width = VW * RS; sceneEl.height = VH * RS;
   sctx.imageSmoothingEnabled = true;
   if (window.innerWidth >= 700) document.documentElement.setAttribute('data-wide', '');
@@ -3657,7 +3739,8 @@ function resizeScene(){
   layoutHotspots();
   if (RB.x !== undefined) {
     var vBottom = PAGE === 'barn' ? VH : WH;
-    RB.x = Math.max(14, Math.min(VW - 14, RB.x));
+    var rxMin = PAGE === 'barn' ? 14 : WL + 12, rxMax = PAGE === 'barn' ? VW - 14 : WR - 12;
+    RB.x = Math.max(rxMin, Math.min(rxMax, RB.x));
     RB.y = Math.max(PAGE === 'barn' ? 190 : 150, Math.min(vBottom - (PAGE === 'barn' ? 22 : 8), RB.y));
   }
   applyScrollVisual();
@@ -3895,6 +3978,25 @@ function applyLayoutForVH(){
       { x: 292, y: PATH_TOP + 12 }, { x: 300, y: GARDEN_TOP + 36 }
     ];
     for (var i = 0; i < rp.length; i++) ROAM_PTS.push(rp[i]);
+    /* 🗺️ 땅을 산 확장 구역 주변 산책길 추가 */
+    if (typeof state !== 'undefined' && state.land) {
+      if (landOwned(LAND_ZONES[0]) || landOwned(LAND_ZONES[1])) {
+        var ePts = [
+          { x: 330, y: PY0 - 14 }, { x: 398, y: PY0 - 14 }, { x: 468, y: PY0 - 14 },
+          { x: 336, y: PATH_TOP + 13 }, { x: 404, y: PATH_TOP + 13 }, { x: 470, y: PATH_TOP + 13 },
+          { x: 356, y: PATH_TOP - 28 }, { x: 440, y: PATH_TOP - 28 }
+        ];
+        for (var ep = 0; ep < ePts.length; ep++) ROAM_PTS.push(ePts[ep]);
+      }
+      if (landOwned(LAND_ZONES[2]) || landOwned(LAND_ZONES[3])) {
+        var wPts = [
+          { x: -150, y: PY0 - 14 }, { x: -82, y: PY0 - 14 }, { x: -14, y: PY0 - 14 },
+          { x: -150, y: PATH_TOP + 13 }, { x: -80, y: PATH_TOP + 13 }, { x: -14, y: PATH_TOP + 13 },
+          { x: -112, y: PATH_TOP - 28 }, { x: -40, y: PATH_TOP - 28 }
+        ];
+        for (var wp = 0; wp < wPts.length; wp++) ROAM_PTS.push(wPts[wp]);
+      }
+    }
   }
   if (WEED_SPOTS && WEED_SPOTS.length >= 12) {
     WEED_SPOTS[8] = { x: 302, y: PY0 + 66 };
@@ -3904,12 +4006,111 @@ function applyLayoutForVH(){
   }
 }
 
+/* ═══════════════ 🗺️ 가로 확장 마당 배경 (서쪽 -160 ~ 본 마당 0..320 ~ 동쪽 480) ═══════════════ */
+function strokeWorldDirtBand(g, x0, x1, y0, y1, VH_){
+  g.save();
+  g.fillStyle = vgrad(g, 0, 0, 0, VH_, [[0, '#dcaa74'], [0.38, '#d29f6a'], [1, '#c8935f']]);
+  g.fillRect(x0, y0, x1 - x0, y1 - y0);
+  g.lineCap = 'round';
+  g.strokeStyle = 'rgba(84,64,36,0.16)'; g.lineWidth = 9;
+  g.beginPath(); g.moveTo(x0 + 6, y0); g.lineTo(x1 - 6, y0); g.moveTo(x0 + 6, y1); g.lineTo(x1 - 6, y1); g.stroke();
+  g.strokeStyle = 'rgba(140,96,56,0.5)'; g.lineWidth = 3.4;
+  g.beginPath(); g.moveTo(x0 + 6, y0); g.lineTo(x1 - 6, y0); g.moveTo(x0 + 6, y1); g.lineTo(x1 - 6, y1); g.stroke();
+  g.restore();
+}
+function drawLandZoneBackdrop(g, z, rr, rint){
+  var w = z.cols * CW, h = z.rows * CH, x = z.x0, y = PY0;
+  if (landOwned(z)){
+    /* 구매한 구역: 본 밭과 같은 흙 둔덕 */
+    softEll(g, x + w / 2, y + h + 2.5, w * 0.62, 7, 'rgba(30,20,10,0.34)');
+    fillRR(g, x - 5, y - 5, w + 10, h + 10, 9, vgrad(g, 0, y - 5, 0, y + h + 5, [[0, '#7a5340'], [0.5, '#5e3f30'], [1, '#4a3024']]), '#33201a', 2);
+    strokeRR(g, x - 2.6, y - 2.6, w + 5.2, h + 5.2, 6.5, 'rgba(160,112,84,0.55)', 1.4);
+    for (var k = 0; k < 90; k++){
+      var qx = x - 2 + rr() * (w + 4), qy = y - 2 + rr() * (h + 4);
+      if (qx > x + 1.5 && qx < x + w - 1.5 && qy > y + 1.5 && qy < y + h - 1.5) continue;
+      fillEll(g, qx, qy, 0.5 + rr() * 0.5, 0.4 + rr() * 0.35, rr() < 0.5 ? 'rgba(154,110,84,0.7)' : 'rgba(50,32,22,0.6)');
+    }
+    return;
+  }
+  /* 미구매 확장 부지: 은은한 초지 + 말뚝·밧줄 경계 + Lv.50 땅 사기 팻말 */
+  g.save();
+  softEll(g, x + w / 2, y + h / 2, w * 0.72, h * 0.55, 'rgba(255,246,200,0.10)');
+  fillRR(g, x - 3, y - 3, w + 6, h + 6, 10, 'rgba(70,104,52,0.16)', 'rgba(64,44,24,0.4)', 1.3);
+  g.setLineDash([3, 3]);
+  for (var r = 0; r < z.rows; r++){
+    for (var c = 0; c < z.cols; c++){
+      strokeRR(g, x + c * CW + 3.5, y + r * CH + 3.5, CW - 7, CH - 7, 5, 'rgba(255,246,214,0.34)', 1.0);
+    }
+  }
+  g.setLineDash([]);
+  var posts = [[x - 2, y - 2], [x + w + 2, y - 2], [x - 2, y + h + 2], [x + w + 2, y + h + 2]];
+  g.strokeStyle = 'rgba(120,84,44,0.55)'; g.lineWidth = 1.2;
+  for (var pi2 = 0; pi2 < 2; pi2++){
+    var a = posts[pi2], b = posts[pi2 + 2];
+    g.beginPath(); g.moveTo(a[0], a[1] - 8);
+    g.quadraticCurveTo((a[0] + b[0]) / 2, Math.max(a[1], b[1]) - 8 + (pi2 === 0 ? 2 : 0), b[0], b[1] - 8);
+    g.stroke();
+  }
+  for (var pj = 0; pj < 4; pj++){
+    var p = posts[pj];
+    fillRR(g, p[0] - 2.2, p[1] - 11, 4.4, 13, 1.6, vgrad(g, 0, p[1] - 11, 0, p[1] + 2, [[0, '#d8b07a'], [1, '#9a7040']]), '#3a2416', 0.9);
+    fillEll(g, p[0], p[1] - 11, 2.2, 1.4, '#e8c894', '#3a2416', 0.7);
+  }
+  /* 가운데 팻말 */
+  var cx = x + w / 2, cy = y + h / 2 + 2;
+  var nz = nextLandZone();
+  var canNow = state.level >= LAND_LV && nz && nz.id === z.id;
+  g.strokeStyle = '#4a2e18'; g.lineWidth = 3.4; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(cx, cy + 24); g.lineTo(cx, cy + 4); g.stroke();
+  g.strokeStyle = '#8a5a34'; g.lineWidth = 1.6;
+  g.beginPath(); g.moveTo(cx, cy + 24); g.lineTo(cx, cy + 4); g.stroke();
+  fillRR(g, cx - 32, cy - 17, 64, 25, 3, vgrad(g, 0, cy - 17, 0, cy + 8, [[0, canNow ? '#f6d68a' : '#d9b27a'], [1, canNow ? '#d9a44c' : '#a87c4c']]), '#3a2416', 1.4);
+  fillEll(g, cx - 27, cy - 13, 1.2, 1.2, '#5b3a22');
+  fillEll(g, cx + 27, cy - 13, 1.2, 1.2, '#5b3a22');
+  g.fillStyle = '#3a2418'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = 'bold 8px "Galmuri11", sans-serif';
+  g.fillText(z.short, cx, cy - 9);
+  g.font = 'bold 6.5px "Galmuri11", sans-serif';
+  g.fillStyle = canNow ? '#7a2f10' : '#5b3a22';
+  g.fillText(canNow ? '땅 사기 가능!' : 'Lv.50 땅 사기', cx, cy + 1);
+  g.textAlign = 'start'; g.textBaseline = 'alphabetic';
+  g.restore();
+}
+function drawLandExtensionBackdrop(g, rr, rint, VH_){
+  /* 위 흙길·아래 흙길을 확장 마당 끝까지 이어 붙인다 */
+  strokeWorldDirtBand(g, WL + 10, WR - 10, PY0 - 14, PY0 + 4, VH_);
+  strokeWorldDirtBand(g, WL + 10, WR - 10, PATH_TOP - 3, PATH_TOP + PATH_H + 4, VH_);
+  for (var i = 0; i < LAND_ZONES.length; i++) drawLandZoneBackdrop(g, LAND_ZONES[i], rr, rint);
+}
+function drawLandExtensionScatter(g, rr, rint, VH_){
+  function freeSpot(x, y){
+    if (y > PY0 - 22 && y < PY0 + 8) return false;
+    if (y > PATH_TOP - 8 && y < GARDEN_TOP + 4) return false;
+    for (var i = 0; i < LAND_ZONES.length; i++){
+      var z = LAND_ZONES[i], w = z.cols * CW, h = z.rows * CH;
+      if (x > z.x0 - 10 && x < z.x0 + w + 10 && y > PY0 - 10 && y < PY0 + h + 10) return false;
+    }
+    return true;
+  }
+  function extX(){ var s = rr(); return s < 0.5 ? WL + 4 + rr() * (-WL - 8) : 324 + rr() * (WR - 328); }
+  var att = 0, placed = 0;
+  while (placed < 46 && att < 800){ att++; var tx = extX(), ty = rint(8, WH - 4); if (!freeSpot(tx, ty)) continue; drawTuftArt(g, tx, ty, 0.92); placed++; }
+  att = 0; placed = 0;
+  while (placed < 44 && att < 1000){
+    att++; var fx = extX(), fy = rint(10, WH - 4); if (!freeSpot(fx, fy)) continue;
+    if (rr() < 0.16) { drawMushroomArt(g, fx, fy, 0.95); placed++; continue; }
+    drawFlowerArt(g, fx, fy, placed, 0.95);
+    if (rr() < 0.42) drawFlowerArt(g, fx + rint(5, 10), fy + rint(-3, 3), placed + 2, 0.85);
+    placed++;
+  }
+}
+
 /* ═══════════════ 정적 배경 그리기 ═══════════════ */
 function buildBackground(){
   var _visH = VH; VH = WH;                       /* 월드 높이(스크롤 포함) 기준으로 정원·배경을 그린다 */
-  bgCanvas.width = VW * RS; bgCanvas.height = VH * RS;
+  bgCanvas.width = WW * RS; bgCanvas.height = VH * RS;
   var g = bgCanvas.getContext('2d');
-  g.setTransform(RS, 0, 0, RS, 0, 0);
+  g.setTransform(RS, 0, 0, RS, -WL * RS, 0);     /* 월드 좌표(WL..WR)를 그대로 캔버스에 그린다 */
   g.imageSmoothingEnabled = true;
   g.lineJoin = 'round'; g.lineCap = 'round';
   var seed = 20261221;
@@ -3919,14 +4120,14 @@ function buildBackground(){
 
   /* ── 1. 잔디 바탕 (부드러운 그라데이션 + 풀결) ── */
   g.fillStyle = vgrad(g, 0, 0, 0, VH, [[0, '#90bf63'], [0.4, '#7fb056'], [0.75, '#73a44d'], [1, '#6a9b47']]);
-  g.fillRect(0, 0, VW, VH);
-  for (var i = 0; i < 26; i++){
-    var px_ = rint(0, VW), py_ = rint(0, VH), prx = rint(20, 52);
+  g.fillRect(WL, 0, WW, VH);
+  for (var i = 0; i < 52; i++){
+    var px_ = rint(WL, WR), py_ = rint(0, VH), prx = rint(20, 52);
     softEll(g, px_, py_, prx, prx * (0.42 + rr() * 0.2), i % 2 ? 'rgba(165,210,112,0.34)' : 'rgba(92,138,68,0.3)');
   }
   /* 풀결 (짧은 곡선 잎) */
-  for (i = 0; i < 760; i++){
-    var gx = rr() * VW, gy = rr() * VH, gh_ = 1.6 + rr() * 2.4, gl = (rr() - 0.5) * 2.2;
+  for (i = 0; i < 1700; i++){
+    var gx = WL + rr() * WW, gy = rr() * VH, gh_ = 1.6 + rr() * 2.4, gl = (rr() - 0.5) * 2.2;
     g.strokeStyle = ['rgba(88,134,64,0.55)', 'rgba(150,196,104,0.55)', 'rgba(112,160,80,0.55)', 'rgba(170,212,120,0.45)'][Math.floor(rr() * 4)];
     g.lineWidth = 0.75;
     g.beginPath(); g.moveTo(gx, gy); g.quadraticCurveTo(gx + gl * 0.3, gy - gh_ * 0.6, gx + gl, gy - gh_); g.stroke();
@@ -3934,6 +4135,8 @@ function buildBackground(){
 
   /* ── 2. 흙마당 · 오른쪽 흙길 · 아래 흙길 ── */
   drawDirtAreas(g, rr, rint, VH);
+  /* ── 2-b. 가로 확장 마당: 위·아래 흙길 연결 + 확장 구역 밭둑/말뚝/팻말 ── */
+  drawLandExtensionBackdrop(g, rr, rint, VH);
 
   /* ── 3. 좌측 숲 ── */
   softEll(g, 26, 106, 52, 24, 'rgba(46,78,32,0.42)');
@@ -4005,6 +4208,8 @@ function buildBackground(){
     if (rr() < 0.45) drawFlowerArt(g, qx + rint(5, 10), qy + rint(-3, 3), placed + 2, 0.85);
     placed++;
   }
+  /* ── 9. 확장 마당 풀·꽃 ── */
+  drawLandExtensionScatter(g, rr, rint, VH);
   VH = _visH;
 }
 
@@ -4805,7 +5010,7 @@ var RB = {
   job: null, queue: [], pendingWalk: null, act: null, dist: 0, sayCd: 4200,
   lastLine: -1, tapHoe: false, wetUntil: [], workSound: 0
 };
-for (var rbi = 0; rbi < NPLOTS; rbi++) RB.wetUntil.push(0);
+for (var rbi = 0; rbi < TOTAL_PLOTS; rbi++) RB.wetUntil.push(0);
 var RB_ROAM_LINES = ['딸기 달콤하겠다~', '물 좀 줄까?', '톡톡 톡톡~', '손님이 기다려~', '오늘 날씨 좋다~', '산책하기 좋은 날!', '씨앗 심을까?', '기지개 쭉~', '꼬꼬 한번 볼까?'];
 /* 💬 가끔 걷거나 쉴 때 띄우는 랜덤 긍정·위로 한마디 (18종) */
 var RB_CHEER_LINES = [
@@ -4839,9 +5044,19 @@ var LANE_R = PX0 + COLS * CW + 10;   /* 260: 밭 오른쪽 흙길 */
 
 function dist2(ax, ay, bx, by){ var dx = ax - bx, dy = ay - by; return dx * dx + dy * dy; }
 function dist(ax, ay, bx, by){ return Math.sqrt(dist2(ax, ay, bx, by)); }
+function plotCellPos(i){
+  if (i < NPLOTS){
+    var col = i % COLS, row = (i / COLS) | 0;
+    return { x: PX0 + col * CW, y: PY0 + row * CH };
+  }
+  var z = zoneOfPlot(i);
+  if (!z) return { x: PX0, y: PY0 };
+  var li = i - z.base, lc = li % z.cols, lr = (li / z.cols) | 0;
+  return { x: z.x0 + lc * CW, y: PY0 + lr * CH };
+}
 function plotCenter(i){
-  var col = i % COLS, row = (i / COLS) | 0;
-  return { x: PX0 + col * CW + CW / 2, y: PY0 + row * CH + CH / 2 };
+  var p = plotCellPos(i);
+  return { x: p.x + CW / 2, y: p.y + CH / 2 };
 }
 function workPoint(i){
   var c = plotCenter(i);
@@ -4851,17 +5066,25 @@ function jobTarget(job){
   if (job && job.pt) return job.pt;
   return workPoint(job ? job.i : 0);
 }
+function zoneBlockRect(z){ return { x0: z.x0 - 2, y0: PY0 - 2, x1: z.x0 + z.cols * CW + 2, y1: PY0 + z.rows * CH + 2 }; }
+function walkBlocks(){
+  var arr = [BLOCK];
+  for (var i = 0; i < LAND_ZONES.length; i++){ if (landOwned(LAND_ZONES[i])) arr.push(zoneBlockRect(LAND_ZONES[i])); }
+  return arr;
+}
 function clampWalkPt(x, y){
   var minY = PAGE === 'barn' ? 190 : 152;
   var maxY = PAGE === 'barn' ? (VH - 22) : (WH - 8);
-  x = Math.max(14, Math.min(VW - 14, x));
+  var minX = PAGE === 'barn' ? 14 : WL + 12;
+  var maxX = PAGE === 'barn' ? (VW - 14) : (WR - 12);
+  x = Math.max(minX, Math.min(maxX, x));
   y = Math.max(minY, Math.min(maxY, y));
   var pd = PAGE === 'barn' ? BARN_POND : POND;
   if (pd) {
     var nx = (x - pd.cx) / (pd.rx + 6), ny = (y - pd.cy) / (pd.ry + 6);
     if (nx * nx + ny * ny < 1) {
       var ang = Math.atan2(ny, nx);
-      x = Math.max(14, Math.min(VW - 14, pd.cx + Math.cos(ang) * (pd.rx + 14)));
+      x = Math.max(minX, Math.min(maxX, pd.cx + Math.cos(ang) * (pd.rx + 14)));
       y = Math.max(minY, Math.min(maxY, pd.cy + Math.sin(ang) * (pd.ry + 12)));
     }
   }
@@ -4898,14 +5121,15 @@ function positionBubble(){
   var rect = yardEl.getBoundingClientRect();
   if (!rect.width) return;
   var sc = rect.width / VW;
+  var camX = PAGE === 'barn' ? 0 : CAM_X;
   var cam = PAGE === 'barn' ? 0 : CAM_Y;
   var half = 78;
-  var cx = Math.min(rect.width - half, Math.max(half, RB.x * sc));
+  var cx = Math.min(rect.width - half, Math.max(half, (RB.x - camX) * sc));
   var by = (RB.y - cam) * sc;
   var top = Math.max(30, by - 56 * sc - 4);
   bubbleEl.style.left = cx + 'px';
   bubbleEl.style.top = top + 'px';
-  bubbleEl.style.visibility = (by < 8 || by > rect.height + 10) ? 'hidden' : '';
+  bubbleEl.style.visibility = (by < 8 || by > rect.height + 10 || (RB.x - camX) * sc < -20 || (RB.x - camX) * sc > rect.width + 20) ? 'hidden' : '';
 }
 function rabbitSay(text, ms){
   bubbleEl.textContent = text;
@@ -4944,17 +5168,27 @@ function segHitsRect(x0, y0, x1, y1, r){
   return true;
 }
 function nearestOutside(p){
-  if (!(p.x > BLOCK.x0 && p.x < BLOCK.x1 && p.y > BLOCK.y0 && p.y < BLOCK.y1)) return null;
-  var dT = p.y - BLOCK.y0, dB = BLOCK.y1 - p.y, dL = p.x - BLOCK.x0, dR = BLOCK.x1 - p.x;
-  var m = Math.min(dT, dB, dL, dR);
-  if (m === dT) return { x: p.x, y: LANE_T };
-  if (m === dB) return { x: p.x, y: LANE_B };
-  if (m === dL) return { x: LANE_L, y: p.y };
-  return { x: LANE_R, y: p.y };
+  var bl = walkBlocks();
+  for (var bi = 0; bi < bl.length; bi++){
+    var b = bl[bi];
+    if (!(p.x > b.x0 && p.x < b.x1 && p.y > b.y0 && p.y < b.y1)) continue;
+    var dT = p.y - b.y0, dB = b.y1 - p.y, dL = p.x - b.x0, dR = b.x1 - p.x;
+    var m = Math.min(dT, dB, dL, dR);
+    if (m === dT) return { x: p.x, y: LANE_T };
+    if (m === dB) return { x: p.x, y: LANE_B };
+    if (m === dL) return { x: b.x0 - 8, y: p.y };
+    return { x: b.x1 + 8, y: p.y };
+  }
+  return null;
+}
+function segHitsAnyBlock(x0, y0, x1, y1){
+  var bl = walkBlocks();
+  for (var i = 0; i < bl.length; i++) if (segHitsRect(x0, y0, x1, y1, bl[i])) return true;
+  return false;
 }
 function routeToTarget(tx, ty){
   if (PAGE === 'barn') { RB.path = [{ x: tx, y: ty }]; return; }   /* 축사 마당은 막힌 데 없는 초원 */
-  /* 밭 둔덕을 가로지르지 않게, 위·아래·왼쪽·오른쪽 길 중 겹치지 않는 가장 짧은 길로 */
+  /* 밭 둔덕(본 밭 + 구매한 확장 구역)을 가로지르지 않게, 위·아래 길과 우회로 중 겹치지 않는 가장 짧은 길로 */
   var prefix = [], suffix = [];
   var s = { x: RB.x, y: RB.y };
   var ex = nearestOutside(s);
@@ -4962,22 +5196,29 @@ function routeToTarget(tx, ty){
   var t = { x: tx, y: ty };
   var ex2 = nearestOutside(t);
   if (ex2) { suffix.unshift({ x: tx, y: ty }); t = ex2; }
-  var r = BLOCK, sx = s.x, sy = s.y;
+  var sx = s.x, sy = s.y;
   var path;
-  if (!segHitsRect(sx, sy, t.x, t.y, r)) {
+  if (!segHitsAnyBlock(sx, sy, t.x, t.y)) {
     path = [{ x: t.x, y: t.y }];
   } else {
+    var r = BLOCK;
     var TL = { x: LANE_L, y: LANE_T }, TR = { x: LANE_R, y: LANE_T };
     var BL = { x: LANE_L, y: LANE_B }, BR = { x: LANE_R, y: LANE_B };
     var cands = [
-      [TL, TR], [TR, TL], [BL, BR], [BR, BL], [TL, BL], [BL, TL], [TR, BR], [BR, TR]
+      [TL, TR], [TR, TL], [BL, BR], [BR, BL], [TL, BL], [BL, TL], [TR, BR], [BR, TR],
+      [{ x: sx, y: LANE_T }, { x: t.x, y: LANE_T }],
+      [{ x: sx, y: LANE_B }, { x: t.x, y: LANE_B }]
     ];
+    var bl = walkBlocks(), minX = Infinity, maxX = -Infinity;
+    for (var bi = 0; bi < bl.length; bi++){ minX = Math.min(minX, bl[bi].x0 - 8); maxX = Math.max(maxX, bl[bi].x1 + 8); }
+    cands.push([{ x: minX, y: sy }, { x: minX, y: t.y }]);
+    cands.push([{ x: maxX, y: sy }, { x: maxX, y: t.y }]);
     var best = null, bestLen = Infinity;
     for (var c = 0; c < cands.length; c++) {
       var a = cands[c][0], b = cands[c][1];
-      if (segHitsRect(sx, sy, a.x, a.y, r)) continue;
-      if (segHitsRect(a.x, a.y, b.x, b.y, r)) continue;
-      if (segHitsRect(b.x, b.y, t.x, t.y, r)) continue;
+      if (segHitsAnyBlock(sx, sy, a.x, a.y)) continue;
+      if (segHitsAnyBlock(a.x, a.y, b.x, b.y)) continue;
+      if (segHitsAnyBlock(b.x, b.y, t.x, t.y)) continue;
       var len = dist(sx, sy, a.x, a.y) + dist(a.x, a.y, b.x, b.y) + dist(b.x, b.y, t.x, t.y);
       if (len < bestLen) { bestLen = len; best = [{ x: a.x, y: a.y }, { x: b.x, y: b.y }, { x: t.x, y: t.y }]; }
     }
@@ -5165,7 +5406,7 @@ function drawBunny(ts, now){
 
 /* ═══════════════ 밭 그리기 (캔버스) — 부드러운 그림체 흙·작물 ═══════════════ */
 var readySndAt = [];
-for (var rsi = 0; rsi < NPLOTS; rsi++) readySndAt.push(0);
+for (var rsi = 0; rsi < TOTAL_PLOTS; rsi++) readySndAt.push(0);
 
 function drawSoilTile(x, y, idx, wet){
   var g = sctx;
@@ -5316,9 +5557,14 @@ function drawDropBits(x, y, s){
 
 function drawPlotTile(i, now){
   var g = sctx;
-  var col = i % COLS, row = (i / COLS) | 0;
-  var x = PX0 + col * CW, y = PY0 + row * CH;
+  var cell = plotCellPos(i);
+  var x = cell.x, y = cell.y;
   var p = state.plots[i];
+  if (i >= NPLOTS) {
+    var z = zoneOfPlot(i);
+    if (!z || !landOwned(z)) return;               /* 아직 사지 않은 확장 구역은 안 그린다 */
+    if (p === null || p === undefined) { drawSoilTile(x, y, i, false); return; }
+  }
   if (p === null) {
     if (isPlotLevelLocked(i)) { drawLockedPlotTile(x, y, i, now); return; }
     var ob = obstacleFor(i) || { kind: 'weed', cost: 0 };
@@ -5551,13 +5797,13 @@ function drawScene(ts, now){
     drawParts();
     return;
   }
-  /* 밭 마당: 카메라 CAM_Y 만큼 위로 밀어 그린다 (아래 2줄 밭은 스크롤하면 보임) */
+  /* 밭 마당: 카메라 (CAM_X, CAM_Y) 만큼 밀어 그린다 (상하·좌우 2D 자유 스크롤) */
   sctx.save();
   sctx.beginPath(); sctx.rect(0, 0, VW, VH); sctx.clip();
-  sctx.translate(0, -CAM_Y);
-  sctx.drawImage(bgCanvas, 0, 0, VW, WH);
+  sctx.translate(-CAM_X, -CAM_Y);
+  sctx.drawImage(bgCanvas, WL, 0, WW, WH);
   drawAmbient(now);
-  for (var i = 0; i < NPLOTS; i++) drawPlotTile(i, now);
+  for (var i = 0; i < TOTAL_PLOTS; i++) drawPlotTile(i, now);
   drawYardWeeds(now);
   if (state.decoMode) drawDecoOverlay(now);
   drawFurnitureLayer(now, 'back', RB.y);
@@ -5595,27 +5841,31 @@ function drawRestFx(now){
 function yardToVirtual(clientX, clientY){
   var rect = yardEl.getBoundingClientRect();
   if (!rect.width || !rect.height) return null;
-  return { x: (clientX - rect.left) / rect.width * VW, y: (clientY - rect.top) / rect.height * VH + (PAGE === 'barn' ? 0 : CAM_Y) };
+  if (PAGE === 'barn') return { x: (clientX - rect.left) / rect.width * VW, y: (clientY - rect.top) / rect.height * VH };
+  return { x: (clientX - rect.left) / rect.width * VW + CAM_X, y: (clientY - rect.top) / rect.height * VH + CAM_Y };
 }
 function vToScreen(vx, vy){
   var r = yardEl.getBoundingClientRect();
-  return { x: r.left + vx / VW * r.width, y: r.top + (vy - (PAGE === 'barn' ? 0 : CAM_Y)) / VH * r.height };
+  if (PAGE === 'barn') return { x: r.left + vx / VW * r.width, y: r.top + vy / VH * r.height };
+  return { x: r.left + (vx - CAM_X) / VW * r.width, y: r.top + (vy - CAM_Y) / VH * r.height };
 }
-/* ── 밭 마당 세로 스크롤 (아래 2줄 밭 보기) ── */
-var yardDrag = { on: false, id: null, y0: 0, cam0: 0, moved: false, lock: false };
+/* ── 밭 마당 2D 자유 스크롤 (상하 + 좌우) ── */
+var yardDrag = { on: false, id: null, x0: 0, y0: 0, camX0: 0, camY0: 0, moved: false, lock: false };
 function yardDragDown(e){
   if (e.pointerType === 'mouse' && e.button !== 0) return;
   if (e.target && e.target.closest && e.target.closest('#barnUi, #restChip, #decoChip, #decoBar')) return;
-  yardDrag.on = true; yardDrag.id = e.pointerId; yardDrag.y0 = e.clientY; yardDrag.cam0 = CAM_Y; yardDrag.moved = false;
+  yardDrag.on = true; yardDrag.id = e.pointerId; yardDrag.x0 = e.clientX; yardDrag.y0 = e.clientY;
+  yardDrag.camX0 = CAM_X; yardDrag.camY0 = CAM_Y; yardDrag.moved = false;
 }
 function yardDragMove(e){
   if (!yardDrag.on || e.pointerId !== yardDrag.id) return;
   var r = yardEl.getBoundingClientRect();
-  var rawDy = e.clientY - yardDrag.y0;
-  if (!yardDrag.moved && Math.abs(rawDy) < 7) return;
+  var rawDx = e.clientX - yardDrag.x0, rawDy = e.clientY - yardDrag.y0;
+  if (!yardDrag.moved && Math.abs(rawDx) < 7 && Math.abs(rawDy) < 7) return;
   yardDrag.moved = true;
-  var dy = rawDy * (VH / Math.max(1, r.height));
-  CAM_Y = Math.max(0, Math.min(SCROLL_MAX, yardDrag.cam0 - dy));
+  var k = VW / Math.max(1, r.width);
+  CAM_X = clampCamX(yardDrag.camX0 - rawDx * k);
+  CAM_Y = Math.max(0, Math.min(SCROLL_MAX, yardDrag.camY0 - rawDy * k));
   applyScrollVisual();
 }
 function yardDragEnd(e){
@@ -5629,12 +5879,28 @@ function applyScrollVisual(){
   var r = yardEl.getBoundingClientRect();
   var sc = r.width / VW;
   var hs = document.getElementById('hotspots');
-  if (hs) hs.style.transform = 'translateY(' + (-CAM_Y * sc) + 'px)';
+  if (hs) hs.style.transform = 'translate(' + (-CAM_X * sc) + 'px,' + (-CAM_Y * sc) + 'px)';
   var sh = document.getElementById('scrollHint');
-  if (sh) sh.style.display = (PAGE === 'field' && SCROLL_MAX > 0 && CAM_Y < SCROLL_MAX - 8) ? '' : 'none';
+  if (sh) {
+    var canD = PAGE === 'field' && SCROLL_MAX > 0 && CAM_Y < SCROLL_MAX - 8;
+    var canL = PAGE === 'field' && CAM_X > SCROLL_X_MIN + 8;
+    var canR = PAGE === 'field' && CAM_X < SCROLL_X_MAX - 8;
+    var txt = '';
+    if (PAGE === 'field') {
+      if (canL && canR) txt = canD ? '▼ ◀ ▶ 밀어서 마당을 둘러보세요' : '◀ ▶ 좌우로 밀면 넓은 마당이 있어요';
+      else if (canD && canR) txt = '▼ ▶ 밀면 밭과 동쪽 마당이 있어요';
+      else if (canD && canL) txt = '▼ ◀ 밀면 밭과 서쪽 마당이 있어요';
+      else if (canD) txt = '▼ 아래로 밀면 밭이 더 있어요';
+      else if (canR) txt = '▶ 오른쪽으로 밀면 동쪽 마당이 있어요';
+      else if (canL) txt = '◀ 왼쪽으로 밀면 서쪽 마당이 있어요';
+    }
+    if (txt){ if (sh.textContent !== txt) sh.textContent = txt; sh.style.display = ''; }
+    else sh.style.display = 'none';
+  }
   positionBubble();
 }
 function setCamY(v){ CAM_Y = Math.max(0, Math.min(SCROLL_MAX, v)); applyScrollVisual(); }
+function setCamX(v){ CAM_X = clampCamX(v); applyScrollVisual(); }
 var OBJ_HITS = [
   { id: 'well',  x0: 0,   y0: 230, x1: 62,  y1: 306 },
   { id: 'chest', x0: 242, y0: 80,  x1: 318, y1: 139 },
@@ -5650,13 +5916,34 @@ function objectAt(vx, vy){
 }
 function fieldIndexAt(vx, vy){
   var pad = 6;   /* 둔덕(5px)까지 눌리는 여유 */
-  if (vx < PX0 - pad || vx > PX0 + COLS * CW + pad) return -1;
-  if (vy < PY0 - pad || vy > PY0 + ROWS * CH + pad) return -1;
-  var col = Math.floor((vx - PX0) / CW);
-  var row = Math.floor((vy - PY0) / CH);
-  col = Math.max(0, Math.min(COLS - 1, col));
-  row = Math.max(0, Math.min(ROWS - 1, row));
-  return row * COLS + col;
+  if (vy >= PY0 - pad && vy <= PY0 + ROWS * CH + pad) {
+    if (vx >= PX0 - pad && vx <= PX0 + COLS * CW + pad) {
+      var col = Math.floor((vx - PX0) / CW);
+      var row = Math.floor((vy - PY0) / CH);
+      col = Math.max(0, Math.min(COLS - 1, col));
+      row = Math.max(0, Math.min(ROWS - 1, row));
+      return row * COLS + col;
+    }
+    for (var zi = 0; zi < LAND_ZONES.length; zi++){
+      var z = LAND_ZONES[zi];
+      if (!landOwned(z)) continue;
+      var zw = z.cols * CW;
+      if (vx < z.x0 - pad || vx > z.x0 + zw + pad) continue;
+      var lc = Math.floor((vx - z.x0) / CW), lr = Math.floor((vy - PY0) / CH);
+      lc = Math.max(0, Math.min(z.cols - 1, lc));
+      lr = Math.max(0, Math.min(z.rows - 1, lr));
+      return z.base + lr * z.cols + lc;
+    }
+  }
+  return -1;
+}
+/* 아직 사지 않은 확장 밭 구역(탭하면 잠금 안내) */
+function landZoneAt(vx, vy){
+  for (var zi = 0; zi < LAND_ZONES.length; zi++){
+    var z = LAND_ZONES[zi], zw = z.cols * CW, zh = z.rows * CH;
+    if (vx >= z.x0 - 6 && vx <= z.x0 + zw + 6 && vy >= PY0 - 6 && vy <= PY0 + zh + 6) return z;
+  }
+  return null;
 }
 function weedIndexAt(vx, vy){
   if (!state.weeds) return -1;
@@ -5696,12 +5983,20 @@ function onYardPointerUp(e){
   if (wi >= 0) { clearYardWeed(wi); return; }
   var fi = fieldIndexAt(v.x, v.y);
   if (fi >= 0) { onPlotTap(fi); return; }
+  /* 아직 사지 않은 확장 밭 구역을 탭하면 잠금/구매 안내 */
+  var lzTap = landZoneAt(v.x, v.y);
+  if (lzTap && !landOwned(lzTap)){
+    try { SFX.error(); } catch (e) {}
+    if (state.level < LAND_LV) toast('🔒 ' + lzTap.name + ' — Lv.' + LAND_LV + ' 달성 후 상점 🗺️ 땅 탭에서 살 수 있어요!', 2200);
+    else toast('🗺️ ' + lzTap.name + ' — 상점 🗺️ 땅 탭에서 코인으로 살 수 있어요!', 2200);
+    return;
+  }
   walkToTap(v.x, v.y);
 }
 
 function countDryPlots(){
   var n = 0;
-  for (var i = 0; i < NPLOTS; i++){
+  for (var i = 0; i < TOTAL_PLOTS; i++){
     var p = state.plots[i];
     if (p && p.c && p.d) n++;
   }
@@ -6156,7 +6451,7 @@ function dexOwnedFromSave(){
     k = ITEM_KEYS[i];
     if ((state.inv[k] || 0) > 0){ id = dexIdForItem(k); if (id && DEX_MAP[id]) found[id] = 1; }
   }
-  for (i = 0; i < NPLOTS; i++){
+  for (i = 0; i < TOTAL_PLOTS; i++){
     var pl = state.plots[i];
     if (!pl || !pl.c) continue;
     if (pl.c === 'flower'){
@@ -6967,7 +7262,7 @@ function setPage(page){
   closeChairPop();
   if (page === 'barn' && state.decoMode) exitDecoMode(true);
   PAGE = page;
-  CAM_Y = 0;
+  CAM_X = 0; CAM_Y = 0;
   try { sessionStorage.setItem('farm_page', page); } catch (e) {}
   RB.queue.length = 0; RB.job = null; RB.act = null; RB.pendingWalk = null; RB.path = [];
   RB.mode = 'idle'; RB.wait = 1000;
@@ -7908,7 +8203,7 @@ function isBroke(){
   if (state.coins >= 2) return false;
   for (var i = 0; i < CROP_KEYS.length; i++) if ((state.seeds[CROP_KEYS[i]] || 0) > 0) return false;
   if ((state.seeds.flower || 0) > 0) return false;
-  for (var pi = 0; pi < NPLOTS; pi++){ var p = state.plots[pi]; if (p && p.c) return false; }
+  for (var pi = 0; pi < TOTAL_PLOTS; pi++){ var p = state.plots[pi]; if (p && p.c) return false; }
   for (var ii = 0; ii < ITEM_KEYS.length; ii++) if ((state.inv[ITEM_KEYS[ii]] || 0) > 0) return false;
   return true;
 }
@@ -7930,15 +8225,71 @@ function hpItemsHTML(){
   return html;
 }
 
+/* ═══════════════ 🗺️ Lv.50 땅 사기 탭 ═══════════════ */
+function landHTML(){
+  var lvOK = state.level >= LAND_LV;
+  var nxt = nextLandZone();
+  var ownedN = landPlotCount();
+  var html = '<div class="land-hero' + (lvOK ? ' ok' : '') + '">' +
+    (lvOK
+      ? '🗺️ <b>땅 사기</b> — 코인으로 옆 땅을 사서 밭을 더 넓혀요!<br><span>지금 내 밭 <b>' + ownedN + '칸</b> / 최대 <b>' + TOTAL_PLOTS + '칸</b> · 구역당 +12칸(2×6)</span>'
+      : '🔒 <b>Lv.' + LAND_LV + ' 달성 시 옆 땅을 사서 더 넓게 농사지을 수 있어요!</b><br><span>지금 Lv.' + state.level + ' · 내 밭 ' + ownedN + '칸 / 최대 ' + TOTAL_PLOTS + '칸</span>') +
+    '</div>';
+  for (var i = 0; i < LAND_ZONES.length; i++){
+    var z = LAND_ZONES[i], own = landOwned(z), isNext = !!(nxt && nxt.id === z.id);
+    var canLv = lvOK && isNext;
+    var afford = state.coins >= z.cost;
+    var cls = own ? ' owned' : (!lvOK ? ' locked' : (isNext ? ' next' : ' locked'));
+    var map = '<span class="land-map" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>';
+    var info = '<div class="land-info"><b>' + z.name + ' <em>+12칸 · 2×6</em></b><span>' +
+      (own ? '밭 12칸이 열려 있어요 — 마당을 ' + (z.side === 'E' ? '오른쪽' : '왼쪽') + '으로 밀어 확인해 보세요 🌾'
+           : (z.hint + ' · 사면 바로 씨앗을 심고 물을 줄 수 있는 밭 12칸이 열려요!')) + '</span></div>';
+    var right;
+    if (own) right = '<span class="land-own">✓ 내 땅</span>';
+    else if (!lvOK) right = '<span class="land-lock">🔒 Lv.' + LAND_LV + '<br>' + fmt(z.cost) + coinIco() + '</span>';
+    else if (isNext) right = '<button type="button" class="mini-btn primary fc-buy' + (afford ? '' : ' short') + '" data-buyland="' + z.id + '">사기 <b>' + fmt(z.cost) + coinIco() + '</b></button>';
+    else right = '<span class="land-lock">🔒 이전 구역<br>먼저 · ' + fmt(z.cost) + coinIco() + '</span>';
+    html += '<div class="land-card' + cls + '" data-land="' + z.id + '">' + map + info + right + '</div>';
+  }
+  html += '<p class="land-note">' + (lvOK
+    ? '구역은 동쪽 1 → 동쪽 2 → 서쪽 1 → 서쪽 2 순으로 열려요. 산 땅은 밭 12칸으로 바로 경작할 수 있어요 🌱'
+    : 'Lv.' + LAND_LV + '가 되면 상점 🗺️ 땅 탭에서 옆 땅을 차례로 살 수 있어요!') + '</p>';
+  return html;
+}
+function buyLand(id, btn){
+  var z = landZoneById(id);
+  if (!z) return;
+  if (landOwned(z)){ toast('이미 내 땅이에요 🗺️'); return; }
+  if (state.level < LAND_LV){ try { SFX.error(); } catch (e) {} toast('🔒 Lv.' + LAND_LV + ' 달성 시 옆 땅을 사서 더 넓게 농사지을 수 있어요!', 2200); return; }
+  var nxt = nextLandZone();
+  if (!nxt || nxt.id !== z.id){ try { SFX.error(); } catch (e) {} toast('앞 구역부터 차례로 살 수 있어요 🗺️', 2000); return; }
+  if (state.coins < z.cost){ try { SFX.error(); } catch (e) {} toast('코인이 ' + fmt(z.cost - state.coins) + '개 더 필요해요 🪙', 2000); return; }
+  state.coins -= z.cost;
+  state.land.push(z.id);
+  for (var i = z.base; i < z.base + z.cols * z.rows; i++){ if (!state.plots[i] || typeof state.plots[i] !== 'object') state.plots[i] = {}; }
+  save.coins(); save.land(); save.plots();
+  try { SFX.unlock(); } catch (e) {}
+  try { SFX.coin(); } catch (e) {}
+  if (btn){ var r = btn.getBoundingClientRect(); floatText(r.left + r.width / 2, r.top, '+12칸 🌾', 'gold'); }
+  buildBackground();          /* 새 밭둑·열린 구역 바로 반영 */
+  applyScrollVisual();
+  refreshAll();
+  refreshHUD();
+  toast('🗺️ ' + z.name + '을(를) 샀어요! 밭 12칸이 열렸어요 (+12칸 · 총 ' + landPlotCount() + '칸)' +
+    (z.side === 'E' ? ' — 오른쪽으로 밀어 보세요 ▶' : ' — 왼쪽으로 밀어 보세요 ◀'), 2800, 'special');
+}
+
 function seedsHTML(){
   var focusK = state.seedFocus || '';
   state.seedFocus = null;
-  var tab = state.shopTab === 'food' ? 'food' : (state.shopTab === 'furn' ? 'furn' : 'seeds');
+  var tab = state.shopTab === 'food' ? 'food' : (state.shopTab === 'furn' ? 'furn' : (state.shopTab === 'land' ? 'land' : 'seeds'));
   var html = '<div class="shop-tabs" role="tablist" aria-label="상점 탭">' +
-    '<button type="button" class="shop-tab' + (tab === 'seeds' ? ' active' : '') + '" data-shoptab="seeds" role="tab" aria-selected="' + (tab === 'seeds') + '">🌱 씨앗</button>' +
-    '<button type="button" class="shop-tab' + (tab === 'food' ? ' active' : '') + '" data-shoptab="food" role="tab" aria-selected="' + (tab === 'food') + '">🍔 음식</button>' +
-    '<button type="button" class="shop-tab' + (tab === 'furn' ? ' active' : '') + '" data-shoptab="furn" role="tab" aria-selected="' + (tab === 'furn') + '">🪑 가구</button>' +
+    '<button type="button" class="shop-tab' + (tab === 'seeds' ? ' active' : '') + '" data-shoptab="seeds" role="tab" aria-selected="' + (tab === 'seeds') + '" aria-label="씨앗"><span class="stab-txt">🌱 씨앗</span></button>' +
+    '<button type="button" class="shop-tab' + (tab === 'food' ? ' active' : '') + '" data-shoptab="food" role="tab" aria-selected="' + (tab === 'food') + '" aria-label="음식"><span class="stab-txt">🍔 음식</span></button>' +
+    '<button type="button" class="shop-tab' + (tab === 'furn' ? ' active' : '') + '" data-shoptab="furn" role="tab" aria-selected="' + (tab === 'furn') + '" aria-label="가구"><span class="stab-txt">🪑 가구</span></button>' +
+    '<button type="button" class="shop-tab' + (tab === 'land' ? ' active' : '') + '" data-shoptab="land" role="tab" aria-selected="' + (tab === 'land') + '" aria-label="땅 사기"><span class="stab-txt">🗺️ 땅</span></button>' +
     '</div>';
+  if (tab === 'land') return html + landHTML();
   if (tab === 'furn') return html + furnitureHTML();
   if (tab === 'food'){
     html += '<div class="sec-head">🍔 음식 · 💓 HP 회복 아이템 <span>사서 보관하거나 바로 사용해요</span></div>' + hpItemsHTML();
@@ -8675,9 +9026,9 @@ function refreshHUD(){
     return;
   }
   var emptyN = 0, dryN = 0, readyN = 0, blockN = 0;
-  for (var pi = 0; pi < NPLOTS; pi++) {
+  for (var pi = 0; pi < TOTAL_PLOTS; pi++) {
     var pp = state.plots[pi];
-    if (pp === null) blockN++;
+    if (pp === null) { if (pi < NPLOTS) blockN++; }
     else if (!pp.c) emptyN++;
     else if (pp.d) dryN++;
     else if (now >= pp.r) readyN++;
@@ -8722,7 +9073,7 @@ function frame(ts){
   drawScene(ts, now);
   if (now - lastDom > 140) {
     lastDom = now;
-    for (var i = 0; i < NPLOTS; i++) {
+    for (var i = 0; i < TOTAL_PLOTS; i++) {
       var p = state.plots[i];
       if (p && p.c && !p.d && now >= p.r && readySndAt[i] !== p.r) {
         readySndAt[i] = p.r;
@@ -8855,15 +9206,21 @@ function bindEvents(){
     if (t.dataset.feed) { openBarnFeedSheet(t.dataset.feed); return; }
   });
 
-  /* 밭 마당 세로 스크롤 (손가락으로 살짝 밀면 아래 2줄 밭이 보인다) */
+  /* 밭 마당 2D 자유 스크롤 (손가락으로 상하·좌우로 밀기) */
   yardEl.addEventListener('pointerdown', function(e){ if (PAGE === 'field') yardDragDown(e); });
   yardEl.addEventListener('pointermove', function(e){ if (PAGE === 'field') yardDragMove(e); });
   yardEl.addEventListener('pointerup', function(e){ yardDragEnd(e); });
   yardEl.addEventListener('pointercancel', function(e){ yardDragEnd(e); });
   yardEl.addEventListener('wheel', function(e){
-    if (PAGE !== 'field' || SCROLL_MAX <= 0) return;
+    if (PAGE !== 'field') return;
+    if (SCROLL_MAX <= 0 && SCROLL_X_MAX <= SCROLL_X_MIN) return;
     var wr = yardEl.getBoundingClientRect();
-    setCamY(CAM_Y + e.deltaY * (VH / Math.max(1, wr.height)));
+    var k = VW / Math.max(1, wr.width);
+    var dx = e.deltaX || 0, dy = e.deltaY || 0;
+    if (e.shiftKey && dx === 0) { dx = dy; dy = 0; }
+    CAM_X = clampCamX(CAM_X + dx * k);
+    CAM_Y = Math.max(0, Math.min(SCROLL_MAX, CAM_Y + dy * k));
+    applyScrollVisual();
     try { e.preventDefault(); } catch (err) {}
   }, { passive: false });
 
@@ -8918,7 +9275,9 @@ function bindEvents(){
     var dfurnBtn = t.closest ? t.closest('[data-dumpfurn]') : null;
     if (dfurnBtn) { askDumpFurnFromInv(dfurnBtn.dataset.dumpfurn); return; }
     var stBtn = t.closest ? t.closest('[data-shoptab]') : null;
-    if (stBtn) { var stt = stBtn.dataset.shoptab; state.shopTab = (stt === 'food' || stt === 'furn') ? stt : 'seeds'; SFX.select(); renderSheet(); return; }
+    if (stBtn) { var stt = stBtn.dataset.shoptab; state.shopTab = (stt === 'food' || stt === 'furn' || stt === 'land') ? stt : 'seeds'; SFX.select(); renderSheet(); return; }
+    var blBtn = t.closest ? t.closest('[data-buyland]') : null;
+    if (blBtn) { buyLand(blBtn.dataset.buyland, blBtn); return; }
     var bsBtn = t.closest ? t.closest('[data-buyseed]') : null;
     if (bsBtn) { buySeed(bsBtn.dataset.buyseed, Number(bsBtn.dataset.qty), bsBtn); return; }
     var bfSeedBtn = t.closest ? t.closest('[data-buyflower]') : null;
@@ -9551,15 +9910,22 @@ function exitDecoMode(quiet){
   updateDecoUI();
   if (!quiet) toast('🪑 꾸미기 모드를 끝냈어요');
 }
-/* 배치 금지 구역: 집·보관함·우편함·밭·우물·허수아비·연못·화면 밖 */
+/* 배치 금지 구역: 집·보관함·우편함·밭·우물·허수아비·연못·확장 밭 구역·월드 밖 */
 function decoBlocked(x, y){
-  if (x < 12 || x > VW - 12 || y < 170 || y > WH - 6) return true;
-  if (x > 44 && x < 252 && y < 170) return true;                                     /* 집 */
-  if (x > 244 && y < 198) return true;                                               /* 보관함·우편함 */
-  if (x > PX0 - 9 && x < PX0 + COLS * CW + 9 && y > PY0 - 9 && y < PY0 + ROWS * CH + 9) return true;   /* 밭 */
-  if (x < 68 && y > 210 && y < 308) return true;                                     /* 우물 */
-  if (x > 250 && y > 172 && y < 262) return true;                                    /* 허수아비·오른쪽 흙길 */
-  if (POND){ var nx = (x - POND.cx) / (POND.rx + 14), ny = (y - POND.cy) / (POND.ry + 14); if (nx * nx + ny * ny < 1) return true; }
+  if (x < WL + 12 || x > WR - 12 || y < 170 || y > WH - 6) return true;
+  /* 🗺️ 확장 밭 구역(미구매 부지·구매 밭 모두) */
+  for (var lz = 0; lz < LAND_ZONES.length; lz++){
+    var z = LAND_ZONES[lz], zw = z.cols * CW, zh = z.rows * CH;
+    if (x > z.x0 - 9 && x < z.x0 + zw + 9 && y > PY0 - 9 && y < PY0 + zh + 9) return true;
+  }
+  if (x > 0 && x < VW){
+    if (x > 44 && x < 252 && y < 170) return true;                                     /* 집 */
+    if (x > 244 && y < 198) return true;                                               /* 보관함·우편함 */
+    if (x > PX0 - 9 && x < PX0 + COLS * CW + 9 && y > PY0 - 9 && y < PY0 + ROWS * CH + 9) return true;   /* 밭 */
+    if (x < 68 && y > 210 && y < 308) return true;                                     /* 우물 */
+    if (x > 250 && y > 172 && y < 262) return true;                                    /* 허수아비·오른쪽 흙길 */
+    if (POND){ var nx = (x - POND.cx) / (POND.rx + 14), ny = (y - POND.cy) / (POND.ry + 14); if (nx * nx + ny * ny < 1) return true; }
+  }
   return false;
 }
 function decoHitAt(vx, vy){
@@ -9850,7 +10216,7 @@ function drawDecoOverlay(now){
   g.save();
   g.fillStyle = 'rgba(255,248,214,' + Math.max(0.2, pulse).toFixed(3) + ')';
   for (var yy = 172; yy < WH - 8; yy += 13){
-    for (var xx = 14; xx < VW - 14; xx += 13){
+    for (var xx = WL + 14; xx < WR - 14; xx += 13){
       if (decoBlocked(xx, yy)) continue;
       g.fillRect(xx - 1.2, yy - 1.2, 2.4, 2.4);
     }
@@ -10057,6 +10423,7 @@ function startFarm(){
   processBarn(Date.now(), false);     /* 자리 비운 사이 부화·성장 반영 (알림 포함) */
   try { if (sessionStorage.getItem('farm_page') === 'barn') PAGE = 'barn'; } catch (e) {}
   applyPageUI();
+  CAM_X = 0; CAM_Y = 0;                       /* 처음 열면 본 마당 정중앙(서쪽 -160 ~ 동쪽 480의 한가운데) */
   resizeScene();
   layoutHotspots();
   renderSeedbar();
@@ -10100,9 +10467,20 @@ window.__farmPetBarn = petBarn;
 window.__farmProcessBarn = processBarn;
 window.__farmHarvestBarn = harvestBarn;
 window.__farmCam = function(v){ if (typeof v === 'number') setCamY(v); return CAM_Y; };
+window.__farmCamX = function(v){ if (typeof v === 'number') setCamX(v); return CAM_X; };
+window.__farmSetCam = function(x, y){ if (typeof x === 'number') CAM_X = clampCamX(x); if (typeof y === 'number') CAM_Y = Math.max(0, Math.min(SCROLL_MAX, y)); applyScrollVisual(); return { x: CAM_X, y: CAM_Y }; };
+window.__farmViewport = function(){ return { x0: WL, x1: WR, w: WW, camX: CAM_X, camY: CAM_Y, xMin: SCROLL_X_MIN, xMax: SCROLL_X_MAX, yMax: SCROLL_MAX }; };
+window.__farmLand = function(){ return state.land || []; };
+window.__farmLandZones = function(){ return LAND_ZONES; };
+window.__farmNextLand = function(){ return nextLandZone(); };
+window.__farmLandPlotCount = landPlotCount;
+window.__farmTotalPlots = function(){ return TOTAL_PLOTS; };
+window.__farmBuyLand = buyLand;
+window.__farmPlotCenter = plotCenter;
+window.__farmFieldIndexAt = fieldIndexAt;
 window.__farmScrollMax = function(){ return SCROLL_MAX; };
 window.__farmWorldH = function(){ return WH; };
-window.__farmLayout = function(){ return { PY0: PY0, PATH_TOP: PATH_TOP, GARDEN_TOP: GARDEN_TOP, WH: WH, VH: VH, SCROLL_MAX: SCROLL_MAX }; };
+window.__farmLayout = function(){ return { PY0: PY0, PATH_TOP: PATH_TOP, GARDEN_TOP: GARDEN_TOP, WH: WH, VH: VH, SCROLL_MAX: SCROLL_MAX, WL: WL, WR: WR, WW: WW, CAM_X: CAM_X, VW: VW }; };
 window.__farmPlotUnlockLv = plotUnlockLv;
 window.__farmIsPlotLocked = isPlotLevelLocked;
 window.__farmSaveClock = saveClock;
